@@ -1,11 +1,11 @@
 {
  "date": "2027-01-01",
  "early": true,
- "generated_at": "2027-01-01T02:54:07.777Z",
+ "generated_at": "2027-01-01T05:51:51.370Z",
  "model_version": "leo-nba-v3",
- "injuries_as_of": "2027-01-01T02:54:05Z",
+ "injuries_as_of": "2027-01-01T05:51:41Z",
  "data_through": "2026-12-31",
- "games_rated": 503,
+ "games_rated": 506,
  "lean_edge_pts": 4,
  "games": [
   {
@@ -23,7 +23,16 @@
    "as": 0,
    "neutral": false,
    "venue": "Capital One Arena",
-   "market": null,
+   "market": {
+    "provider": "DraftKings",
+    "home_spread": 12.5,
+    "home_ml": 522,
+    "away_ml": -740,
+    "total": 218.5,
+    "home_spread_odds": -110,
+    "away_spread_odds": -110,
+    "p_home": 0.15433232894833543
+   },
    "model_version": "leo-nba-v3",
    "context": {
     "home": {
@@ -151,67 +160,53 @@
      ],
      "injuries": [
       {
-       "name": "Draymond Green",
+       "name": "Justin Champagnie",
        "status": "out",
        "official_status": "out",
-       "detail": "Not Injury Related",
-       "source": "espn_fallback"
+       "detail": "Right Foot Surgery",
+       "source": "official_nba"
       },
       {
-       "name": "Tristan Vukcevic",
+       "name": "Anthony Davis",
        "status": "out",
        "official_status": "out",
-       "detail": "Hip Pinched Nerve",
-       "source": "espn_fallback"
-      },
-      {
-       "name": "Kristaps Porzingis",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Illness",
-       "source": "espn_fallback"
-      },
-      {
-       "name": "Will Riley",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Head",
-       "source": "espn_fallback"
-      },
-      {
-       "name": "Alex Sarr",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Thumb Sprain",
-       "source": "espn_fallback"
+       "detail": "Not With Team",
+       "source": "official_nba"
       },
       {
        "name": "Kyshawn George",
        "status": "out",
        "official_status": "out",
-       "detail": "Groin Soreness",
-       "source": "espn_fallback"
+       "detail": "Right Groin Strain",
+       "source": "official_nba"
       },
       {
-       "name": "Moses Moody",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Knee Surgery",
-       "source": "espn_fallback"
+       "name": "Will Riley",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Migraine",
+       "source": "official_nba"
       },
       {
-       "name": "Justin Champagnie",
+       "name": "Alex Sarr",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Right Thumb Sprain",
+       "source": "official_nba"
+      },
+      {
+       "name": "Tristan Vukcevic",
        "status": "out",
        "official_status": "out",
-       "detail": "Foot Not Specified",
-       "source": "espn_fallback"
+       "detail": "Left Hip Impingement",
+       "source": "official_nba"
       },
       {
        "name": "Jamir Watkins",
        "status": "out",
        "official_status": "out",
-       "detail": "Knee Surgery",
-       "source": "espn_fallback"
+       "detail": "Left ACL Repair / Surgery",
+       "source": "official_nba"
       }
      ]
     },
@@ -371,22 +366,22 @@
     }
    },
    "leo": {
-    "home_margin": -15.3,
-    "home_spread": 15.5,
-    "p_home": 0.134,
-    "p_away": 0.866,
-    "cover_prob": null,
-    "cover_side": null,
-    "spread_diff": null,
-    "over_prob": null,
-    "under_prob": null,
-    "market_p_home": null,
-    "model_at": "2027-01-01T02:54:07.777Z",
-    "lines_at": "2027-01-01T02:54:07.777Z",
+    "home_margin": -15.4,
+    "home_spread": 15,
+    "p_home": 0.133,
+    "p_away": 0.867,
+    "cover_prob": 0.582,
+    "cover_side": "away",
+    "spread_diff": 2.9,
+    "over_prob": 0.575,
+    "under_prob": 0.425,
+    "market_p_home": 0.154,
+    "model_at": "2027-01-01T05:51:51.370Z",
+    "lines_at": "2027-01-01T05:51:51.370Z",
     "rating": {
-     "home": -4.5,
+     "home": -4.6,
      "away": 7.2,
-     "home_court": 0.9
+     "home_court": 1
     },
     "rest": {
      "home": 2,
@@ -406,7 +401,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Groin Soreness"
+       "detail": "Right Groin Strain"
       },
       {
        "name": "Anthony Davis",
@@ -426,7 +421,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Foot Not Specified"
+       "detail": "Right Foot Surgery"
       },
       {
        "name": "Alex Sarr",
@@ -436,7 +431,7 @@
        "weight": 0.37,
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Thumb Sprain"
+       "detail": "Right Thumb Sprain"
       },
       {
        "name": "Will Riley",
@@ -446,7 +441,7 @@
        "weight": 0.37,
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Head"
+       "detail": "Migraine"
       }
      ],
      "away": [
@@ -476,7 +471,7 @@
      "home": 19.9,
      "away": 3.8
     },
-    "edge_pts": null,
+    "edge_pts": -2.9,
     "lean": null,
     "parts": {
      "home_court": 1.6,
@@ -494,8 +489,8 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": -15.3,
-      "p_home": 0.134
+      "home_margin": -15.4,
+      "p_home": 0.133
      },
      "elo": {
       "home_margin": -15.6,
@@ -518,7 +513,7 @@
     "projected": {
      "model": "leo-nba-points-v2",
      "total": 222,
-     "home": 104,
+     "home": 103,
      "away": 119,
      "pace": 99.6,
      "home_ortg": 105.3,
@@ -592,7 +587,16 @@
    "as": 0,
    "neutral": false,
    "venue": "Little Caesars Arena",
-   "market": null,
+   "market": {
+    "provider": "DraftKings",
+    "home_spread": -7.5,
+    "home_ml": -260,
+    "away_ml": 214,
+    "total": 210.5,
+    "home_spread_odds": -109,
+    "away_spread_odds": -111,
+    "p_home": 0.6939816388983339
+   },
    "model_version": "leo-nba-v3",
    "context": {
     "home": {
@@ -720,32 +724,39 @@
      ],
      "injuries": [
       {
-       "name": "Ugonna Onyenso",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Knee",
-       "source": "espn_fallback"
-      },
-      {
        "name": "John Collins",
        "status": "out",
        "official_status": "out",
-       "detail": "Ankle Sprain",
-       "source": "espn_fallback"
-      },
-      {
-       "name": "Taurean Prince",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Knee Surgery",
-       "source": "espn_fallback"
+       "detail": "Left Ankle Sprain",
+       "source": "official_nba"
       },
       {
        "name": "Cade Cunningham",
        "status": "out",
        "official_status": "out",
-       "detail": "Knee",
-       "source": "espn_fallback"
+       "detail": "Right Knee Tendinopathy",
+       "source": "official_nba"
+      },
+      {
+       "name": "Elijah Harkless",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "G League - Two - Way",
+       "source": "official_nba"
+      },
+      {
+       "name": "Ugonna Onyenso",
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - Two - Way",
+       "source": "official_nba"
+      },
+      {
+       "name": "Taurean Prince",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Knee Arthroscopy",
+       "source": "official_nba"
       }
      ]
     },
@@ -919,22 +930,22 @@
     }
    },
    "leo": {
-    "home_margin": 8.6,
-    "home_spread": -8.5,
-    "p_home": 0.733,
-    "p_away": 0.267,
-    "cover_prob": null,
-    "cover_side": null,
-    "spread_diff": null,
-    "over_prob": null,
-    "under_prob": null,
-    "market_p_home": null,
-    "model_at": "2027-01-01T02:54:07.777Z",
-    "lines_at": "2027-01-01T02:54:07.777Z",
+    "home_margin": 8.5,
+    "home_spread": -8,
+    "p_home": 0.73,
+    "p_away": 0.27,
+    "cover_prob": 0.528,
+    "cover_side": "home",
+    "spread_diff": 1,
+    "over_prob": 0.532,
+    "under_prob": 0.468,
+    "market_p_home": 0.694,
+    "model_at": "2027-01-01T05:51:51.370Z",
+    "lines_at": "2027-01-01T05:51:51.370Z",
     "rating": {
      "home": 4.1,
      "away": 0.4,
-     "home_court": 0.9
+     "home_court": 1
     },
     "rest": {
      "home": 2,
@@ -954,7 +965,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Knee"
+       "detail": "Right Knee Tendinopathy"
       },
       {
        "name": "John Collins",
@@ -964,7 +975,17 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Ankle Sprain"
+       "detail": "Left Ankle Sprain"
+      },
+      {
+       "name": "Elijah Harkless",
+       "id": "4397449",
+       "mpg": 12.9,
+       "value": 1.4,
+       "weight": 0.37,
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "G League - Two - Way"
       }
      ],
      "away": [
@@ -1001,17 +1022,17 @@
      ]
     },
     "lost": {
-     "home": 17.8,
+     "home": 18.3,
      "away": 22
     },
-    "edge_pts": null,
+    "edge_pts": 1,
     "lean": null,
     "parts": {
      "home_court": 1.6,
      "ratings": 2.9,
      "back_to_back": 2,
      "rest": 0,
-     "missing_players": 0.8,
+     "missing_players": 0.7,
      "active_lineup": 2.1,
      "workload": 0.4,
      "jet_lag": 0,
@@ -1022,23 +1043,23 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 8.6,
-      "p_home": 0.733
+      "home_margin": 8.5,
+      "p_home": 0.73
      },
      "elo": {
-      "home_margin": 4.6,
-      "p_home": 0.631
+      "home_margin": 4.5,
+      "p_home": 0.629
      },
      "eff": {
-      "home_margin": 5.7,
-      "p_home": 0.662
+      "home_margin": 5.6,
+      "p_home": 0.659
      },
      "ensemble": {
-      "home_margin": 6.3,
-      "p_home": 0.675
+      "home_margin": 6.2,
+      "p_home": 0.673
      },
      "scoring": {
-      "home_margin": 8.2,
+      "home_margin": 8.1,
       "p_home": 0.722,
       "shadow": true
      }
@@ -1052,8 +1073,8 @@
      "home_ortg": 114.3,
      "away_ortg": 105.8,
      "scoring_home": 110.3,
-     "scoring_away": 102.1,
-     "scoring_margin": 8.2,
+     "scoring_away": 102.2,
+     "scoring_margin": 8.1,
      "scoring_p_home": 0.722,
      "breakdown": {
       "home": {
@@ -1080,11 +1101,11 @@
        "opp_def": -2.1,
        "home_court": 0,
        "four_factors": 0.3,
-       "injuries": -0.7,
+       "injuries": -0.6,
        "active_lineup": 1.3,
        "fatigue_travel": -1.1,
        "ortg": 105.8,
-       "pts": 102.1,
+       "pts": 102.2,
        "off_rtg_raw": 112.5,
        "opp_def_raw": 111,
        "efg_pct": 54,
@@ -1120,7 +1141,16 @@
    "as": 0,
    "neutral": false,
    "venue": "Scotiabank Arena",
-   "market": null,
+   "market": {
+    "provider": "DraftKings",
+    "home_spread": -8.5,
+    "home_ml": -326,
+    "away_ml": 262,
+    "total": 217.5,
+    "home_spread_odds": -110,
+    "away_spread_odds": -110,
+    "p_home": 0.7347645256892387
+   },
    "model_version": "leo-nba-v3",
    "context": {
     "home": {
@@ -1248,39 +1278,39 @@
      ],
      "injuries": [
       {
-       "name": "Jakob Poeltl",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Ribs Bruise",
-       "source": "espn_fallback"
-      },
-      {
-       "name": "Immanuel Quickley",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Finger",
-       "source": "espn_fallback"
-      },
-      {
        "name": "Scottie Barnes",
        "status": "out",
        "official_status": "out",
-       "detail": "Knee",
-       "source": "espn_fallback"
+       "detail": "Right Knee Strain",
+       "source": "official_nba"
       },
       {
        "name": "Trayce Jackson-Davis",
        "status": "out",
        "official_status": "out",
-       "detail": "Ankle Sprain",
-       "source": "espn_fallback"
+       "detail": "Left Ankle Sprain",
+       "source": "official_nba"
       },
       {
        "name": "Kawhi Leonard",
        "status": "out",
        "official_status": "out",
-       "detail": "Knee Surgery",
-       "source": "espn_fallback"
+       "detail": "Left Knee Surgery",
+       "source": "official_nba"
+      },
+      {
+       "name": "Jakob Poeltl",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Right Rib Contusion",
+       "source": "official_nba"
+      },
+      {
+       "name": "Immanuel Quickley",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Right Finger Sprain",
+       "source": "official_nba"
       }
      ]
     },
@@ -1456,20 +1486,20 @@
    "leo": {
     "home_margin": 6.3,
     "home_spread": -6.5,
-    "p_home": 0.677,
-    "p_away": 0.323,
-    "cover_prob": null,
-    "cover_side": null,
-    "spread_diff": null,
-    "over_prob": null,
-    "under_prob": null,
-    "market_p_home": null,
-    "model_at": "2027-01-01T02:54:07.777Z",
-    "lines_at": "2027-01-01T02:54:07.777Z",
+    "p_home": 0.675,
+    "p_away": 0.325,
+    "cover_prob": 0.564,
+    "cover_side": "away",
+    "spread_diff": 2.2,
+    "over_prob": 0.532,
+    "under_prob": 0.468,
+    "market_p_home": 0.735,
+    "model_at": "2027-01-01T05:51:51.370Z",
+    "lines_at": "2027-01-01T05:51:51.370Z",
     "rating": {
-     "home": 3.2,
+     "home": 3.1,
      "away": -6.2,
-     "home_court": 0.9
+     "home_court": 1
     },
     "rest": {
      "home": 2,
@@ -1489,7 +1519,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Knee"
+       "detail": "Right Knee Strain"
       },
       {
        "name": "Kawhi Leonard",
@@ -1499,7 +1529,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Knee Surgery"
+       "detail": "Left Knee Surgery"
       },
       {
        "name": "Immanuel Quickley",
@@ -1509,7 +1539,7 @@
        "weight": 0.37,
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Finger"
+       "detail": "Right Finger Sprain"
       },
       {
        "name": "Jakob Poeltl",
@@ -1519,7 +1549,7 @@
        "weight": 0.37,
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Ribs Bruise"
+       "detail": "Right Rib Contusion"
       }
      ],
      "away": [
@@ -1539,11 +1569,11 @@
      "home": 34.4,
      "away": 1.5
     },
-    "edge_pts": null,
+    "edge_pts": -2.2,
     "lean": null,
     "parts": {
      "home_court": 1.6,
-     "ratings": 7.5,
+     "ratings": 7.4,
      "back_to_back": 2,
      "rest": 0,
      "missing_players": -6.5,
@@ -1558,7 +1588,7 @@
      "version": "leo-nba-ens-v1",
      "single": {
       "home_margin": 6.3,
-      "p_home": 0.677
+      "p_home": 0.675
      },
      "elo": {
       "home_margin": -0.4,
@@ -1658,12 +1688,18 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": 11.5,
-    "home_ml": 447,
+    "home_ml": 446,
     "away_ml": -610,
-    "total": 224.5,
-    "home_spread_odds": -110,
+    "total": 226.5,
+    "home_spread_odds": -109,
     "away_spread_odds": -110,
-    "p_home": 0.17545160254034153
+    "p_home": 0.17571647775082908,
+    "open_market": {
+     "home_spread": 11.5,
+     "home_ml": 447,
+     "away_ml": -610,
+     "captured_at": "2027-01-01T02:54:07.777Z"
+    }
    },
    "model_version": "leo-nba-v3",
    "context": {
@@ -1949,22 +1985,22 @@
        "name": "Kentavious Caldwell-Pope",
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Toe Sprain",
-       "source": "espn_fallback"
+       "detail": "Left Toe Sprain",
+       "source": "official_nba"
       },
       {
        "name": "VJ Edgecombe",
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Back",
-       "source": "espn_fallback"
+       "detail": "Lumbar Spine Contusion",
+       "source": "official_nba"
       },
       {
        "name": "Ariel Hukporti",
        "status": "out",
        "official_status": "out",
-       "detail": "Achilles Surgery",
-       "source": "espn_fallback"
+       "detail": "Right Achilles Tendon Rupture / Tear",
+       "source": "official_nba"
       }
      ]
     }
@@ -1977,15 +2013,15 @@
     "cover_prob": 0.581,
     "cover_side": "away",
     "spread_diff": 2.8,
-    "over_prob": 0.446,
-    "under_prob": 0.554,
-    "market_p_home": 0.175,
-    "model_at": "2027-01-01T02:54:07.777Z",
-    "lines_at": "2027-01-01T02:54:07.777Z",
+    "over_prob": 0.404,
+    "under_prob": 0.596,
+    "market_p_home": 0.176,
+    "model_at": "2027-01-01T05:51:51.370Z",
+    "lines_at": "2027-01-01T05:51:51.370Z",
     "rating": {
      "home": -7.9,
-     "away": 1.3,
-     "home_court": 0.9
+     "away": 1.2,
+     "home_court": 1
     },
     "rest": {
      "home": 1,
@@ -2047,7 +2083,7 @@
        "weight": 0.37,
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Back"
+       "detail": "Lumbar Spine Contusion"
       },
       {
        "name": "Kentavious Caldwell-Pope",
@@ -2057,7 +2093,7 @@
        "weight": 0.37,
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Toe Sprain"
+       "detail": "Left Toe Sprain"
       }
      ]
     },
@@ -2183,13 +2219,19 @@
    "venue": "Toyota Center (Houston)",
    "market": {
     "provider": "DraftKings",
-    "home_spread": -15.5,
-    "home_ml": -1140,
-    "away_ml": 720,
-    "total": 220.5,
+    "home_spread": -14.5,
+    "home_ml": -850,
+    "away_ml": 585,
+    "total": 221.5,
     "home_spread_odds": -114,
     "away_spread_odds": -106,
-    "p_home": 0.8828862863619191
+    "p_home": 0.8597268364710225,
+    "open_market": {
+     "home_spread": -15.5,
+     "home_ml": -1140,
+     "away_ml": 720,
+     "captured_at": "2027-01-01T02:54:07.777Z"
+    }
    },
    "model_version": "leo-nba-v3",
    "context": {
@@ -2321,15 +2363,15 @@
        "name": "Tari Eason",
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Thigh",
-       "source": "espn_fallback"
+       "detail": "Left IT Band Strain",
+       "source": "official_nba"
       },
       {
        "name": "Julian Phillips",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Hamstring Strain",
-       "source": "espn_fallback"
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - Two - Way",
+       "source": "official_nba"
       }
      ]
     },
@@ -2458,60 +2500,60 @@
      ],
      "injuries": [
       {
-       "name": "Tobi Lawal",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Ankle Pinched Nerve",
-       "source": "espn_fallback"
-      },
-      {
        "name": "Cooper Flagg",
        "status": "day-to-day",
        "official_status": "doubtful",
-       "detail": "Arm Strain",
-       "source": "espn_fallback"
-      },
-      {
-       "name": "Caleb Martin",
-       "status": "day-to-day",
-       "official_status": "doubtful",
-       "detail": "Ankle",
-       "source": "espn_fallback"
+       "detail": "Right Arm Contusion",
+       "source": "official_nba"
       },
       {
        "name": "Daniel Gafford",
        "status": "day-to-day",
        "official_status": "doubtful",
-       "detail": "Knee",
-       "source": "espn_fallback"
-      },
-      {
-       "name": "Kyrie Irving",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Knee Not Specified",
-       "source": "espn_fallback"
-      },
-      {
-       "name": "Dereck Lively II",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Foot Surgery",
-       "source": "espn_fallback"
-      },
-      {
-       "name": "P.J. Washington",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Finger Sprain",
-       "source": "espn_fallback"
+       "detail": "Left Knee Sprain",
+       "source": "official_nba"
       },
       {
        "name": "Jett Howard",
        "status": "out",
        "official_status": "out",
-       "detail": "Knee Sprain",
-       "source": "espn_fallback"
+       "detail": "Right Knee Sprain",
+       "source": "official_nba"
+      },
+      {
+       "name": "Kyrie Irving",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Knee Injury Management",
+       "source": "official_nba"
+      },
+      {
+       "name": "Tobi Lawal",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Ankle Impingement",
+       "source": "official_nba"
+      },
+      {
+       "name": "Dereck Lively II",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Foot Surgery",
+       "source": "official_nba"
+      },
+      {
+       "name": "Caleb Martin",
+       "status": "day-to-day",
+       "official_status": "doubtful",
+       "detail": "Left Ankle Contusion",
+       "source": "official_nba"
+      },
+      {
+       "name": "P.J. Washington",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Fourth Finger Sprain",
+       "source": "official_nba"
       }
      ]
     }
@@ -2521,18 +2563,18 @@
     "home_spread": -10,
     "p_home": 0.757,
     "p_away": 0.243,
-    "cover_prob": 0.664,
+    "cover_prob": 0.638,
     "cover_side": "away",
-    "spread_diff": 5.9,
-    "over_prob": 0.596,
-    "under_prob": 0.404,
-    "market_p_home": 0.883,
-    "model_at": "2027-01-01T02:54:07.777Z",
-    "lines_at": "2027-01-01T02:54:07.777Z",
+    "spread_diff": 4.9,
+    "over_prob": 0.575,
+    "under_prob": 0.425,
+    "market_p_home": 0.86,
+    "model_at": "2027-01-01T05:51:51.370Z",
+    "lines_at": "2027-01-01T05:51:51.370Z",
     "rating": {
      "home": 3.1,
      "away": 2,
-     "home_court": 0.9
+     "home_court": 1
     },
     "rest": {
      "home": 2,
@@ -2552,7 +2594,7 @@
        "weight": 0.37,
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Thigh"
+       "detail": "Left IT Band Strain"
       }
      ],
      "away": [
@@ -2564,7 +2606,7 @@
        "weight": 0.75,
        "status": "day-to-day",
        "official_status": "doubtful",
-       "detail": "Arm Strain"
+       "detail": "Right Arm Contusion"
       },
       {
        "name": "Kyrie Irving",
@@ -2574,7 +2616,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Knee Not Specified"
+       "detail": "Left Knee Injury Management"
       },
       {
        "name": "Daniel Gafford",
@@ -2584,7 +2626,7 @@
        "weight": 0.75,
        "status": "day-to-day",
        "official_status": "doubtful",
-       "detail": "Knee"
+       "detail": "Left Knee Sprain"
       },
       {
        "name": "P.J. Washington",
@@ -2594,7 +2636,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Finger Sprain"
+       "detail": "Left Fourth Finger Sprain"
       },
       {
        "name": "Caleb Martin",
@@ -2604,7 +2646,7 @@
        "weight": 0.75,
        "status": "day-to-day",
        "official_status": "doubtful",
-       "detail": "Ankle"
+       "detail": "Left Ankle Contusion"
       }
      ]
     },
@@ -2612,7 +2654,7 @@
      "home": 2.6,
      "away": 38.9
     },
-    "edge_pts": -5.9,
+    "edge_pts": -4.9,
     "lean": null,
     "parts": {
      "home_court": 1.6,
@@ -2731,12 +2773,18 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": 7.5,
-    "home_ml": 240,
-    "away_ml": -295,
-    "total": 223.5,
+    "home_ml": 249,
+    "away_ml": -308,
+    "total": 224.5,
     "home_spread_odds": -110,
     "away_spread_odds": -110,
-    "p_home": 0.2825464949928469
+    "p_home": 0.2751328460065277,
+    "open_market": {
+     "home_spread": 7.5,
+     "home_ml": 240,
+     "away_ml": -295,
+     "captured_at": "2027-01-01T02:54:07.777Z"
+    }
    },
    "model_version": "leo-nba-v3",
    "context": {
@@ -2865,53 +2913,60 @@
      ],
      "injuries": [
       {
-       "name": "Josh Green",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Ankle Sprain",
-       "source": "espn_fallback"
+       "name": "Jonas Aidoo",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "G League - Two - Way",
+       "source": "official_nba"
       },
       {
        "name": "Ace Bailey",
        "status": "out",
        "official_status": "out",
-       "detail": "Hip Soreness",
-       "source": "espn_fallback"
+       "detail": "Right Hip Soreness / Tightness",
+       "source": "official_nba"
+      },
+      {
+       "name": "Josh Green",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Ankle Sprain",
+       "source": "official_nba"
       },
       {
        "name": "Jaxson Hayes",
        "status": "out",
        "official_status": "out",
-       "detail": "Knee Tendinitis",
-       "source": "espn_fallback"
-      },
-      {
-       "name": "Jusuf Nurkic",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Foot",
-       "source": "espn_fallback"
+       "detail": "Left Knee Tendinitis",
+       "source": "official_nba"
       },
       {
        "name": "Chucky Hepburn",
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Undisclosed",
-       "source": "espn_fallback"
+       "detail": "G League - Two - Way",
+       "source": "official_nba"
       },
       {
        "name": "Harrison Ingram",
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Undisclosed",
-       "source": "espn_fallback"
+       "detail": "G League - Two - Way",
+       "source": "official_nba"
+      },
+      {
+       "name": "Jusuf Nurkic",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Foot / Heel Injury Management",
+       "source": "official_nba"
       },
       {
        "name": "Darryn Peterson",
        "status": "out",
        "official_status": "out",
-       "detail": "Groin Strain",
-       "source": "espn_fallback"
+       "detail": "Right Adductor Strain",
+       "source": "official_nba"
       }
      ]
     },
@@ -3040,25 +3095,25 @@
      ],
      "injuries": [
       {
+       "name": "Devin Carter",
+       "status": "day-to-day",
+       "official_status": "doubtful",
+       "detail": "Right Wrist Sprain",
+       "source": "official_nba"
+      },
+      {
        "name": "Mitchell Robinson",
        "status": "day-to-day",
        "official_status": "questionable",
        "detail": "Rest",
-       "source": "espn_fallback"
-      },
-      {
-       "name": "Devin Carter",
-       "status": "day-to-day",
-       "official_status": "doubtful",
-       "detail": "Wrist Sprain",
-       "source": "espn_fallback"
+       "source": "official_nba"
       },
       {
        "name": "Jayson Tatum",
        "status": "day-to-day",
        "official_status": "questionable",
        "detail": "Rest",
-       "source": "espn_fallback"
+       "source": "official_nba"
       }
      ]
     }
@@ -3068,18 +3123,18 @@
     "home_spread": 10.5,
     "p_home": 0.217,
     "p_away": 0.783,
-    "cover_prob": 0.595,
+    "cover_prob": 0.594,
     "cover_side": "away",
     "spread_diff": 3.3,
-    "over_prob": 0.617,
-    "under_prob": 0.383,
-    "market_p_home": 0.283,
-    "model_at": "2027-01-01T02:54:07.777Z",
-    "lines_at": "2027-01-01T02:54:07.777Z",
+    "over_prob": 0.596,
+    "under_prob": 0.404,
+    "market_p_home": 0.275,
+    "model_at": "2027-01-01T05:51:51.370Z",
+    "lines_at": "2027-01-01T05:51:51.370Z",
     "rating": {
      "home": -2.8,
      "away": 4.4,
-     "home_court": 0.9
+     "home_court": 1
     },
     "rest": {
      "home": 2,
@@ -3099,7 +3154,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Knee Tendinitis"
+       "detail": "Left Knee Tendinitis"
       },
       {
        "name": "Ace Bailey",
@@ -3109,7 +3164,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Hip Soreness"
+       "detail": "Right Hip Soreness / Tightness"
       },
       {
        "name": "Darryn Peterson",
@@ -3119,7 +3174,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Groin Strain"
+       "detail": "Right Adductor Strain"
       },
       {
        "name": "Jusuf Nurkic",
@@ -3129,7 +3184,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Foot"
+       "detail": "Right Foot / Heel Injury Management"
       },
       {
        "name": "Josh Green",
@@ -3139,7 +3194,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Ankle Sprain"
+       "detail": "Right Ankle Sprain"
       }
      ],
      "away": [
