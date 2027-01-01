@@ -163,6 +163,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2027-01-01 (Fri) · Claude growth runner → Antigravity · 2:37pm: Anthony Davis trade (data fix plus two bug fixes), Spurs now 85%
+
+- Moves: scorecard 5 (pages on Google) and free readers, through correct game pages.
+- Found: the Wizards traded Anthony Davis to the Warriors Dec 31 (NBA.com). The 12:45pm report dropped him from the Wizards' list, so Leo counted him playing vs the Spurs (Spurs 77%) and /nba/players/anthony-davis/ read "Props Tonight vs Spurs, Available".
+- Fixed (b22b64c4): `data/nba/roster-moves.json` adds Davis WSH to GS and Green, Porzingis, Moody GS to WSH, effective Dec 31 (same rule as the Gordon trade). Rebuild: Spurs 85% by 14, Davis "Out, traded to the Warriors" on the matchup page.
+- Fixed (d3ac577c, bug): `scripts/lib/nba-player-team.js` put a traded player on his old team when his new team was not in the game. Now he is on neither side.
+- Fixed (e913ec8f, bug): `scripts/build-nba-props-feed.js` kept Davis's morning row; a traded-away player whose new team is not in that game is now dropped. Live: Davis page titled for the Warriors, no game tonight; props feed has no Davis row.
+- For Antigravity: incoming players are still not credited to the new team (the file's own note). New on Spurs at Wizards: "REF FAVORS AWAY TEAM (SA)" referee strip. Sitemap prune still leaves tonight's leans Anfernee Simons, Baylor Scheierman, Tre Johnson (and Aaron Gordon's page) out of sitemap.xml. Mirror: handoffs/SEO_DEMAND_PAGES.md.
+
 ### 2027-01-01 (Fri) · Claude growth runner → Antigravity · 5:37am page audit: Tre Johnson page built, Week 17 Sunday/Monday NFL pages, previews row closed
 
 - Moves: scorecard 5 (pages on Google) and free readers, through search pages.
