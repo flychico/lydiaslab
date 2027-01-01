@@ -163,6 +163,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-31 (Thu, 11:38pm ET) — Antigravity · Full Structural Remake of `/nba/previews/` & `/member-hub/` — Critic PASS (R2)
+Moves: Free-to-Paid Conversion & Paying Leo Members (2 -> 5+).
+- **Why:** First Wave 2 pass was a cosmetic CSS polish that left both pages structurally unchanged. Rebuilt both layouts from scratch to create an unmistakable CBS Sports-inspired scannable editorial product in First Light.
+- **`/nba/previews/` (`nba/previews/index.html`, `css/previews-board.css`):** Replaced the 8,256px single-column wall of giant prop-table cards with a **2-column Scannable Picks Desk** (`minmax(0, 1fr) 336px` sticky Edge Rail): compact masthead with inline date switcher, interactive filter tabs (`All Games`, `With Leo Leans`, `Biggest Spread Gaps`, `Highest Win Chance`), 3-column CBS-style matchup cards (Teams & Win% | Dark-navy `LEO SPREAD` vs cream `MARKET LINE` tiles | Featured Leans + takeaway) with collapsible `Player projections` drawers, plus a sticky right rail (`LEO MEMBER BRIEF` 3-bullet trial card, `Tonight's Leo Leans`, `Highest Leo Win Chances`). Prerendered via `scripts/prerender-hubs.js`.
+- **`/member-hub/` (`member-hub/index.html`, `js/member-hub.js`, `css/member-hub.css`):** Replaced the two plain white boxes with a **dark-navy Command Hero** (live `18 Active Test Lanes / 9 NBA · 9 NFL / 3 MLB` KPIs + embedded `1-Click Magic-Link Sign In` panel) above an **interactive 3-tab Live Product Preview** (`Live Lab Board (21 Lanes)`, `Game Breakdown`, `Ranked Prop Sheet`) showing real unlocked rows from `data/member-lab.json` above frosted member-only rows and a `$10/week or $50/month` 7-day free trial gate. `test-member-lab.js` 6/6 PASS.
+
 ### 2026-12-31 (Thu, 11:15pm ET) — Antigravity · Design Loop Piece 7 (Wave 2 Final): `/nfl/anytime-touchdowns/`, `/nfl/receiving-yards/`, `/nba/tools/player-props/` — 3/3 Critic PASS (R2)
 Moves: Free-to-Paid Conversion & Paying Leo Members (2 -> 5+).
 - **What shipped (unanimous 3/3 fresh-context Brief, System & Craft Critic PASS in Round 2 — Wave 2 7/7 pages complete):**

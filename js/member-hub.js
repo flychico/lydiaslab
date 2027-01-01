@@ -54,37 +54,49 @@
   }
 
   function renderLoggedOut(labData) {
-    const sum = (labData && labData.summary) || null;
-    const liveCountsNote = sum
-      ? `Currently tracking ${sum.private_test} active private test lanes (${sum.by_sport.nba} NBA, ${sum.by_sport.nfl} NFL) plus ${sum.by_sport.mlb} MLB lanes queued for Opening Day 2027.`
-      : "Tracking every NBA, NFL, and MLB betting lane privately against the 200-result proof bar.";
+    const sum = (labData && labData.summary) || { total_lanes: 21, private_test: 18, by_sport: { nba: 9, nfl: 9, mlb: 3 } };
+    const lanes = (labData && Array.isArray(labData.lanes)) ? labData.lanes : [];
+    const previewLanes = lanes.filter(l => !l.offseason).slice(0, 6);
+    const unlockedRows = previewLanes.slice(0, 2);
+    const gatedRows = previewLanes.slice(2, 6);
 
-    const signInCard = MEMBER_AUTH_ENABLED ? `
-        <section class="mh-card" aria-label="Member sign in">
-          <h2>Member Sign In</h2>
-          <p class="mh-note">No password needed. Enter the email tied to your PayPal membership (or the delivery email you registered).</p>
-          <div class="mh-steps" aria-label="How sign in works">
-            <div class="mh-step"><b>1. Enter email</b>Use your PayPal or registered email.</div>
-            <div class="mh-step"><b>2. Click 1-click link</b>Arrives in your inbox in seconds.</div>
-            <div class="mh-step"><b>3. Stay signed in</b>Works across the site for 7 days.</div>
-          </div>
-          <form class="mh-form" id="mh-login-form">
-            <input type="email" id="mh-email" required autocomplete="email" placeholder="member@email.com" aria-label="Member email">
-            <button type="submit" class="mh-btn" id="mh-send-btn">Email Sign-In Link &rarr;</button>
-          </form>
-          <div class="mh-msg" id="mh-msg" role="status"></div>
-          <div class="mh-signin-foot">
-            <div class="mh-trust-row"><span>7-day session</span><span>No password needed</span><span>Phone &amp; desktop</span></div>
-            <p class="mh-help">Don&rsquo;t see the link? Check spam or promotions, or write to <a href="mailto:support@ndhorizon.com">support@ndhorizon.com</a>.</p>
-          </div>
-        </section>
+    const laneRowHtml = (l, blurred) => {
+      const sp = String(l.sport || "nba").toUpperCase();
+      const cur = Number((l.progress && l.progress.current) || l.decided || 0);
+      const tgt = Number((l.progress && l.progress.target) || 200);
+      const pct = Math.min(100, Math.round((cur / Math.max(1, tgt)) * 100));
+      const uVal = Number(l.units || 0);
+      const uTxt = (uVal > 0 ? "+" : "") + uVal.toFixed(2) + "u";
+      const uCls = uVal > 0 ? "pos" : uVal < 0 ? "neg" : "";
+      return `<tr class="${blurred ? "mh-pv-blur" : ""}"${blurred ? ' aria-hidden="true"' : ""}>
+        <td><span class="mh-pv-sp ${sp.toLowerCase()}">${esc(sp)}</span> <strong>${esc(l.label || l.lane || "Lane")}</strong></td>
+        <td class="num">${esc(l.record || (l.won + "-" + l.lost))}</td>
+        <td class="num"><span class="mh-pv-u ${uCls}">${esc(uTxt)}</span></td>
+        <td class="num"><div class="mh-pv-prog"><span>${cur} / ${tgt}</span><i><b style="width:${pct}%"></b></i></div></td>
+        <td class="num"><span class="mh-pv-st">${esc(l.status_label || "Private test")}</span></td>
+      </tr>`;
+    };
+
+    const signInPanel = MEMBER_AUTH_ENABLED ? `
+      <div class="mh-cmd-signin" aria-label="Member sign in">
+        <div class="mh-cmd-si-head">
+          <span class="mh-cmd-si-eye">Returning Members</span>
+          <h2>1-Click Magic-Link Sign In</h2>
+          <p>No password needed. Enter your PayPal or registered email and we send an instant sign-in link (stays active 7 days).</p>
+        </div>
+        <form class="mh-form" id="mh-login-form">
+          <input type="email" id="mh-email" required autocomplete="email" placeholder="member@email.com" aria-label="Member email">
+          <button type="submit" class="mh-btn gold" id="mh-send-btn">Email Sign-In Link &rarr;</button>
+        </form>
+        <div class="mh-msg" id="mh-msg" role="status"></div>
+        <div class="mh-cmd-si-foot">Need help? <a href="mailto:support@ndhorizon.com">support@ndhorizon.com</a> &middot; Works on phone &amp; desktop</div>
+      </div>
     ` : `
-        <section class="mh-card" aria-label="Member sign in status">
-          <h2>Member Sign In Opens Soon</h2>
-          <p class="mh-note">Web sign-in for the Leo Member Hub is being connected now. While it is being set up, active members receive every NBA and NFL Member Brief by email before lines move.</p>
-          <p style="font-size:.82rem;color:#475569;line-height:1.55;margin:0 0 14px">Already a member and want to update your delivery email? Write to <a href="mailto:support@ndhorizon.com" style="color:#1A2535;font-weight:700">support@ndhorizon.com</a>.</p>
-          <a href="/nba/previews/" class="mh-btn">See Today&rsquo;s NBA Board &rarr;</a>
-        </section>
+      <div class="mh-cmd-signin" aria-label="Member sign in status">
+        <h2>Member Sign In Opens Soon</h2>
+        <p>Active members receive every NBA and NFL Member Brief by email before lines move.</p>
+        <a href="/nba/previews/" class="mh-btn gold">See Today&rsquo;s NBA Board &rarr;</a>
+      </div>
     `;
 
     ROOT.innerHTML = `
@@ -100,33 +112,128 @@
         </div>
       </div>
 
-      <header class="mh-hero">
-        <div>
-          <p class="mh-eyebrow">Leo Members</p>
-          <h1 class="mh-title">Member Hub</h1>
-          <p class="mh-sub">Nightly NBA game breakdowns, injury step-ups, trap warnings, projection sheets, and the live Lab tracker across NFL, NBA, and MLB.</p>
-        </div>
-      </header>
-
-      <div class="mh-gate-grid">
-        ${signInCard}
-
-        <section class="mh-card mh-join-card" aria-label="What is inside">
-          <h2>Inside the Hub</h2>
-          <p class="mh-note">${esc(liveCountsNote)}</p>
-          <ul class="mh-perk-list">
-            <li><b>Game Breakdowns</b>Every NBA matchup before tip: spread, pace, blowout watch, who is out, who gets the minutes, 2 to 3 clean props, and trap lines to skip.</li>
-            <li><b>Live Lab Board</b>Every NBA, NFL, and MLB lane tracked privately: record, units, line movement, and progress toward 200 graded results.</li>
-            <li><b>Sheets &amp; Briefs</b>Full NBA and NFL projection sheets, active trend spots, referee crew splits, and morning miss reviews.</li>
-          </ul>
-          <div class="mh-join-actions">
-            <a href="/membership/#join" class="mh-btn gold" data-leo-trial-cta="member_hub_gate">Start 7-day free trial ($10/week or $50/month after) &rarr;</a>
-            <a href="/membership/#samples" class="mh-sample-link">Read a sample brief &rarr;</a>
+      <section class="mh-cmd-hero" aria-label="Leo Member Hub overview and sign in">
+        <div class="mh-cmd-left">
+          <p class="mh-cmd-eye">Leo Member Desk &middot; NFL &middot; NBA &middot; MLB</p>
+          <h1 class="mh-cmd-title">Inside the Leo Member Hub</h1>
+          <p class="mh-cmd-sub">Every nightly game breakdown, injury step-up, trap line to skip, ranked prop sheet, and our live ${sum.total_lanes}-lane model Lab in one desk.</p>
+          <div class="mh-cmd-stats">
+            <div class="mh-cmd-stat"><b>${sum.private_test}</b><span>Active Test Lanes</span></div>
+            <div class="mh-cmd-stat"><b>${sum.by_sport.nba} NBA &middot; ${sum.by_sport.nfl} NFL</b><span>Live Every Slate</span></div>
+            <div class="mh-cmd-stat"><b>${sum.by_sport.mlb} MLB</b><span>Returns Mar 25, 2027</span></div>
           </div>
-          <p class="mh-legal">21+. Informational analysis only, not betting advice. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</p>
-        </section>
-      </div>
+          <div class="mh-cmd-ctas">
+            <a href="/membership/#join" class="mh-btn gold" data-leo-trial-cta="member_hub_hero">Start 7-day free trial ($10/wk or $50/mo) &rarr;</a>
+            <a href="/membership/#samples" class="mh-cmd-link">Read a sample brief &rarr;</a>
+          </div>
+        </div>
+        ${signInPanel}
+      </section>
+
+      <section class="mh-showcase" aria-label="Interactive preview of the Member Hub">
+        <div class="mh-sc-head">
+          <div>
+            <p class="mh-eyebrow">Live Product Preview</p>
+            <h2 class="mh-sc-title">See What Members Unlock Tonight</h2>
+          </div>
+          <div class="mh-sc-tabs" role="tablist" aria-label="Preview tabs">
+            <button type="button" class="mh-sc-tab active" data-pv-tab="lab" role="tab" aria-selected="true">Live Lab Board (${sum.total_lanes} Lanes)</button>
+            <button type="button" class="mh-sc-tab" data-pv-tab="brief" role="tab" aria-selected="false">Game Breakdown</button>
+            <button type="button" class="mh-sc-tab" data-pv-tab="sheet" role="tab" aria-selected="false">Ranked Prop Sheet</button>
+          </div>
+        </div>
+
+        <div class="mh-sc-panel active" data-pv-panel="lab">
+          <div class="mh-pv-table-wrap">
+            <table class="mh-pv-tbl">
+              <thead><tr><th>Model Lane</th><th class="num">Record</th><th class="num">Units</th><th class="num">200-Result Proof Bar</th><th class="num">Status</th></tr></thead>
+              <tbody>
+                ${unlockedRows.map(l => laneRowHtml(l, false)).join("")}
+                ${gatedRows.map(l => laneRowHtml(l, true)).join("")}
+              </tbody>
+            </table>
+            <div class="mh-pv-gate">
+              <div class="mh-pv-gate-box">
+                <span class="mh-pv-gate-eye">Member-Only Live Lab</span>
+                <h3>Unlock all ${sum.total_lanes} live lanes across NFL, NBA, and MLB</h3>
+                <p>Track real-time win/loss units, closing line movement, and which lanes are clearing the 200-result bar before they go public.</p>
+                <div class="mh-pv-gate-actions">
+                  <a href="/membership/#join" class="mh-btn gold" data-leo-trial-cta="member_hub_lab_gate">Start 7-day free trial ($10/week or $50/month after) &rarr;</a>
+                  <a href="/membership/#samples" class="mh-sample-link">Read a sample brief &rarr;</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mh-sc-panel" data-pv-panel="brief" hidden>
+          <div class="mh-pv-brief-grid">
+            <div class="mh-pv-brief-card">
+              <span class="mh-pv-tag open">Unlocked Preview &middot; Injury Step-Up</span>
+              <h3>How a Member Game Breakdown Reads</h3>
+              <p>Every NBA and NFL matchup arrives before lines move with projected pace, blowout risk, confirmed out players, who absorbs the usage, and 2 to 3 clean prop spots.</p>
+              <div class="mh-pv-callout"><b>Rotation Step-Up Flag:</b> When a starting ball-handler sits, Leo recalculates usage and minutes for the backup creator and compares it directly against the posted line.</div>
+            </div>
+            <div class="mh-pv-brief-card gated">
+              <span class="mh-pv-tag gold">Members Only &middot; Trap Lines to Skip</span>
+              <h3>Tonight&rsquo;s Red-Flag Traps &amp; Top 3 Clean Props</h3>
+              <div class="mh-pv-blur-block" aria-hidden="true">
+                <p>Trap Warning: Blowout risk +14.5 margin with starter minutes capped in Q4. Skip Over on high-usage wing despite recent L5 average.</p>
+                <p>Clean Spot #1: Under 22.5 PRA (-111) | Leo projects 19.3 | Line moved 1.0 pt toward Leo.</p>
+              </div>
+              <a href="/membership/#join" class="mh-btn gold" style="width:100%">Unlock tonight&rsquo;s breakdowns (7 days free) &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mh-sc-panel" data-pv-panel="sheet" hidden>
+          <div class="mh-pv-table-wrap">
+            <table class="mh-pv-tbl">
+              <thead><tr><th>Player</th><th>Market</th><th class="num">Leo Proj</th><th class="num">Market Line</th><th class="num">Gap</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Aaron Gordon</strong> <span class="dim">Clippers</span></td><td>Under PRA</td><td class="num"><b>19.3</b></td><td class="num">22.5 (-111)</td><td class="num"><span class="mh-pv-u pos">+3.2 edge</span></td></tr>
+                <tr class="mh-pv-blur" aria-hidden="true"><td><strong>Member Spot #2</strong> <span class="dim">NBA</span></td><td>Over REB</td><td class="num"><b>11.4</b></td><td class="num">10.5 (-121)</td><td class="num"><span class="mh-pv-u pos">+0.9 edge</span></td></tr>
+                <tr class="mh-pv-blur" aria-hidden="true"><td><strong>Member Spot #3</strong> <span class="dim">NBA</span></td><td>Under AST</td><td class="num"><b>6.3</b></td><td class="num">7.5 (-148)</td><td class="num"><span class="mh-pv-u pos">+1.2 edge</span></td></tr>
+                <tr class="mh-pv-blur" aria-hidden="true"><td><strong>Member Spot #4</strong> <span class="dim">NFL WR1</span></td><td>Over REC YDS</td><td class="num"><b>84.2</b></td><td class="num">69.5 (-115)</td><td class="num"><span class="mh-pv-u pos">+14.7 yds</span></td></tr>
+              </tbody>
+            </table>
+            <div class="mh-pv-gate">
+              <div class="mh-pv-gate-box">
+                <span class="mh-pv-gate-eye">Nightly Ranked Sheets</span>
+                <h3>Get the full ranked sheet before lines move</h3>
+                <p>Sorted by model gap with injury tags, max playable price, and 1-click slip copy inside the Hub.</p>
+                <div class="mh-pv-gate-actions">
+                  <a href="/membership/#join" class="mh-btn gold">Start 7-day free trial ($10/week or $50/month after) &rarr;</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mh-trust-grid" aria-label="Membership assurances">
+        <div class="mh-trust-card"><b>Cancel in 1 click anytime</b><span>$0 for 7 days, then $10/week or $50/month. No long-term commitment.</span></div>
+        <div class="mh-trust-card"><b>Publicly graded, wins &amp; losses</b><span>Every official call is frozen before tip or kickoff and logged in public.</span></div>
+        <div class="mh-trust-card"><b>21+ &middot; Responsible play</b><span>Analysis only, not betting advice. Call 1-800-MY-RESET (1-800-697-3738).</span></div>
+      </section>
     `;
+
+    // Wire preview tabs
+    ROOT.querySelectorAll("[data-pv-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-pv-tab");
+        ROOT.querySelectorAll("[data-pv-tab]").forEach(b => {
+          const on = b === btn;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        ROOT.querySelectorAll("[data-pv-panel]").forEach(p => {
+          const on = p.getAttribute("data-pv-panel") === key;
+          p.classList.toggle("active", on);
+          p.hidden = !on;
+        });
+      });
+    });
 
     if (!MEMBER_AUTH_ENABLED) return;
 
@@ -134,7 +241,6 @@
     const emailEl = document.getElementById("mh-email");
     const btn = document.getElementById("mh-send-btn");
     const msg = document.getElementById("mh-msg");
-    if (emailEl && window.innerWidth >= 768) emailEl.focus();
 
     form.addEventListener("submit", async e => {
       e.preventDefault();
