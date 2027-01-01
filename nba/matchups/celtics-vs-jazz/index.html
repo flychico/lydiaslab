@@ -308,7 +308,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Jazz</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>21.6</b></div>
-        <div class="vl-num"><small>Line</small><b>19.5 (-114)</b></div>
+        <div class="vl-num"><small>Line</small><b>19.5 (-106)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+2.1</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="laurimarkkanen|pts" style="margin-top:8px"></div>
@@ -336,7 +336,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Celtics</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>7.8</b></div>
-        <div class="vl-num"><small>Line</small><b>9.5 (-122)</b></div>
+        <div class="vl-num"><small>Line</small><b>9.5 (-123)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-1.7</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="baylorscheierman|pts" style="margin-top:8px"></div>
@@ -854,7 +854,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910240","tip_utc":"2027-01-02T02:30:00.000Z","player":"Lauri Markkanen","market":"pts","side":"over","line":19.5,"price":-114},{"game_id":"401910240","tip_utc":"2027-01-02T02:30:00.000Z","player":"Keyonte George","market":"pts","side":"over","line":18.5,"price":-115},{"game_id":"401910240","tip_utc":"2027-01-02T02:30:00.000Z","player":"Baylor Scheierman","market":"pts","side":"under","line":9.5,"price":-122}];
+  const leanCalls = [{"game_id":"401910240","tip_utc":"2027-01-02T02:30:00.000Z","player":"Lauri Markkanen","market":"pts","side":"over","line":19.5,"price":-106},{"game_id":"401910240","tip_utc":"2027-01-02T02:30:00.000Z","player":"Keyonte George","market":"pts","side":"over","line":18.5,"price":-115},{"game_id":"401910240","tip_utc":"2027-01-02T02:30:00.000Z","player":"Baylor Scheierman","market":"pts","side":"under","line":9.5,"price":-123}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
