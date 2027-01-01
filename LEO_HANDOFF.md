@@ -157,6 +157,16 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-31 (Thu, 9:35pm ET) — Antigravity · Design Loop Piece 2: NFL, NBA & MLB Scoreboards (`css/scoreboard-upgrade.css`, `nfl/scoreboard/`, `nba/scoreboard/`, `scoreboard/`, `js/app.js`) — 3/3 Critic PASS
+Moves: Free-to-Paid Conversion & Paying Leo Members (2 -> 5+).
+- **Scoreboards Remake (3-Sport Parity, prerendered via `scripts/prerender-hubs.js`):** Upgraded all 3 scoreboards through the 3-critic Design Loop (`Brief`, `System`, `Craft`) to unanimous **3/3 PASS** in Round 4 (Craft Critic confirmed ours beats the CBS Sports reference bar across all 6 mechanisms).
+- **What changed:**
+  - **Above-the-fold game cards (`firstCardTop: 325px` across NFL, NBA, MLB desktop; `453px` on NBA mobile):** Borderless First Light editorial header + single-line 3-sport Proof & Conversion Strip (`48px`) + compact filter bar, moving `#test-leans`, `#marquee-strip`, `.kpis`, and `.honest` cleanly below `#games`.
+  - **Preserved Lynold's favorite per-game leans summary across all sports:** Each game card surfaces ML/spread/total reads, officiating splits, and inline player prop leans (now injected into NFL game cards from `/data/nfl/test-leans/<date>.json` too, matching NBA!).
+  - **Integrated equal-height Member Brief Unlock Card (`.sb-unlock-card`):** Embedded in Row 1 across NBA, NFL, and MLB with an internal Verified Public Record block (`cardH === unlockH` pixel-exact, flush `[150, 1290]` edges on single-game slates, explicitly stating `7 day free trial, then $10/week or $50/month`).
+  - **Nav & Copy Guardrails:** Removed duplicate top-level `Double-Doubles` link in `js/app.js` (fixed NBA desktop `Join from $10` clipping); replaced all team codes in prose (`SA`, `ATL`, `CLE`, `IND`, `DEN`, `CIN`, `BAL`, `BKN`) with full team names; added `(47 of 50 graded)` on NBA ML Picks Season; fixed MLB 2027 offseason guard to default cleanly to the completed 2026 World Series archive (`2026-10-28`) with zero em-dashes and zero internal odds-access warnings; deduplicated footer email form on scoreboards.
+- **Next:** Piece 3 (`membership/index.html`) and Piece 4 (Picks & Props Hubs).
+
 ### 2026-12-31 (Thu, 9:18pm ET) — Antigravity · Design Loop Piece 1: Homepage Remake (`index.html`) — 3/3 Critic PASS
 Moves: Free-to-Paid Conversion & Paying Leo Members (2 -> 5+).
 - **Homepage Remake (`index.html`, prerendered via `scripts/prerender-hubs.js /`):** Rebuilt the homepage through the 3-critic Design Loop (`Brief`, `System`, `Craft`) against `cbssports.com/nba/picks/` using the First Light palette and EB Garamond + Onest typography. Unanimous **3/3 PASS** in Round 4 (Craft Critic confirmed ours beats the reference bar).

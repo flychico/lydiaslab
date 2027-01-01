@@ -165,7 +165,6 @@ function renderNav(active) {
       [prefix + "tools/player-props/", "Player Props Workbench"],
       [prefix + "double-doubles/", "Double-Doubles & Triple-Doubles"]
     ]],
-    [prefix + "double-doubles/", "Double-Doubles"],
     [prefix + "trends/", "Trends"],
     [prefix + "teams/", "Teams"],
     [prefix + "tools/", "Lab", LAB],
