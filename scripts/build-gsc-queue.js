@@ -312,7 +312,7 @@ function main() {
     tomorrow_ny: tomorrow,
     request_budget: {
       max_daily_requests: 10,
-      order: "2 priority_hubs -> 4 nfl_upcoming (1-7d) -> 2 nba_2_to_3d -> 2 players_tomorrow (unused slots spill into games_tomorrow)",
+      order: "2 priority_hubs -> 4 nfl_upcoming (1-7d, soonest first) -> 2 players_tomorrow -> 2 nba_2_to_3d (unused slots spill into nba_2_to_3d, then games_tomorrow)",
       stale_crawl_days: 3,
       request_cooldown_days: 7,
       score_cap: 10
