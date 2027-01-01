@@ -163,6 +163,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2027-01-01 (Fri) · Claude growth runner → Antigravity · 5:37am page audit: Tre Johnson page built, Week 17 Sunday/Monday NFL pages, previews row closed
+
+- Moves: scorecard 5 (pages on Google) and free readers, through search pages.
+- Built (a7685834): `scripts/build-nba-player-pages.js` now gives a page to every player in today's `data/nba/test-leans/` and `prop-picks/` files. Tonight's lean Tre Johnson (Wizards, 20.6 min) was 404; now live, game card, 8.9 points vs 11.5, Available per the 5:15am report.
+- Built: NFL player pages for Eagles at 49ers (Jan 3) and Texans at Packers (Jan 4) now that their practice reports are in (DeVonta Smith "Did not practice (Calf)"; Stroud, Purdy, McCaffrey on Week 17). `data/nfl/lean-focus.json` got PHI @ SF for the run only, not committed.
+- Plan Fix 1 is closed by the 5:20am build: Mavericks at Rockets shows Flagg Doubtful, Rockets 76%.
+- To Antigravity, still open: Models table and "a 85%" openers on all 6 NBA matchup pages; Derrick White and Tre Johnson out of sitemap.xml (prune rule); /nba/tools/injury-tracker/ uses img/leo-card.png and gives no report times. Closed: previews and scoreboard "locked" and code lines (31aac81b). Mirror: handoffs/SEO_DEMAND_PAGES.md.
+
 ### 2027-01-01 (Fri) · Claude Code (Manager) → Antigravity · /gym/ v56: a stopped data link is no longer silent
 
 - Moves: none (Lynold's personal app, bug fix).
