@@ -710,7 +710,7 @@ function top20Table(all, W) {
 <input type="hidden" name="bot-field">
 <button type="submit">Send Free Card &rarr;</button>
 </form>
-<div class="td-inline-trial">Want full game breakdowns and the live Lab board? <a href="/membership/#join" data-leo-trial-cta="td_table_inline">Start 7-day free trial ($0 for 7 days, then $10/wk) &rarr;</a></div>
+<div class="td-inline-trial">Want full game breakdowns and the live Lab board? <a href="/membership/#join" data-leo-trial-cta="td_table_inline">Start 7-day free trial ($10/week or $50/month after) &rarr;</a></div>
 </div>
 </div></td></tr>`;
   const rowList = [];
@@ -760,7 +760,7 @@ ${rows}
 </tbody></table></div>
 </section>`;
 }
-const LOGO = t => `<img class="td-logo" src="/img/nfl/${encodeURIComponent(t)}.png" alt="" width="28" height="28" loading="lazy">`;
+const LOGO = t => `<img class="td-logo" src="/img/nfl/${encodeURIComponent(t)}.png" alt="" width="28" height="28">`;
 const BAR = p => `<span class="td-bar"><span style="width:${Math.round(Math.min(1, p) * 100)}%"></span></span>`;
 // Lynold, 2026-11-27: "you have good content here but i do think people are reading it because the appearnace".
 // The page opens with a visual leaderboard instead of a paragraph, the free card box right under it, and bars for chances.
@@ -1023,6 +1023,17 @@ function page(W, { hub, prev, next, nextWeek, current }) {
     ? `<div style="margin:12px 0 16px;padding:12px 16px;border-radius:12px;background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9rem"><div><b style="color:#E8CF86">Week ${W.week} is complete.</b> Week ${W.week + 1} anytime touchdown board posts Tuesday. Last week&rsquo;s results stay below.</div><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="/nfl/week/" style="color:#E8CF86;font-weight:800;text-decoration:none">Week ${W.week + 1} card &rarr;</a><a href="/nfl/results/" style="color:#F5F0E8;font-weight:700;text-decoration:underline">Graded results</a></div></div>`
     : "";
   const body = `
+<div class="ph-proof-bar" role="region" aria-label="Verified model record across NFL, NBA, and MLB">
+  <div class="php-links">
+    <a href="/nfl/results/"><b>NFL</b> 222-146-2 <span class="php-pill">+21.1u</span></a>
+    <a href="/nba/results/"><b>NBA</b> 16 of 50 graded <span class="php-pill">Public log</span></a>
+    <a href="/mlb/results/"><b>MLB</b> Returns Opening Day 2027</a>
+  </div>
+  <div class="php-ctas">
+    <a class="php-link" href="#free-card">Free card</a>
+    <a class="php-btn" href="/membership/#join">Start 7-day free trial</a>
+  </div>
+</div>
 <p class="eyebrow"><a href="/nfl/">NFL</a> · Anytime touchdowns</p>
 <h1>NFL anytime touchdown predictions, Week ${W.week}</h1>
 <p class="td-dek">Week ${W.week} touchdown projections, red-zone usage, and payout calculator.${early ? " Updates on game day." : ""}</p>
@@ -1212,6 +1223,7 @@ ${GA_HEAD}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/live-props.css">
+<link rel="stylesheet" href="/css/props-hub-upgrade.css?v=20270101">
 <style>
 .td-table{width:100%;border-collapse:collapse;font-size:.9rem}
 .td-table th,.td-table td{padding:8px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
@@ -1334,9 +1346,9 @@ ${GA_HEAD}
 </head>
 <body>
 ${staticNav("nfl")}
-<main>
+<main class="td-main">
 ${body}
-<div class="notice warn" style="margin-top:28px">For entertainment and informational purposes. Leo&rsquo;s touchdown chances are information, not betting advice, and no model can promise outcomes. 21+. If gambling stops being fun, call 1-800-MY-RESET.</div>
+<div class="notice warn" style="margin-top:28px">For entertainment and informational purposes. Leo&rsquo;s touchdown chances are information, not betting advice, and no model can promise outcomes. 21+. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</div>
 </main>
 ${staticFooter()}<script src="/js/app.js"></script><script src="/js/live-props.js"></script><script src="/js/card-share.js"></script><script>renderNav("${HUB}"); renderFooter();</script>
 </body>

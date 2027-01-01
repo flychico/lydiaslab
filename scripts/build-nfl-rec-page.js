@@ -269,7 +269,7 @@ function buildHtml() {
 <link rel="stylesheet" href="/css/scoreboard.css">
 <link rel="stylesheet" href="/css/live-props.css">
 <link rel="stylesheet" href="/css/test-leans.css?v=20261227">
-<link rel="stylesheet" href="/css/props-hub-upgrade.css">
+<link rel="stylesheet" href="/css/props-hub-upgrade.css?v=20270101">
 <script type="application/ld+json">${JSON.stringify(faqLd)}</script>
 <style>
   .rc-wrap{max-width:1120px;margin:0 auto;padding:18px 16px 48px}
@@ -330,19 +330,25 @@ function buildHtml() {
 <body>
 ${staticNav("nfl")}
 <main class="rc-wrap">
-  <section class="ph-proof-bar" aria-label="Verified public record and membership"><div class="php-links"><a href="/nfl/results/">NFL Calls <b>31-21</b> <span class="php-pill">+4.13u</span></a><a href="/nba/trends/">NBA Trends <b>10-6</b> <span class="php-pill">+3.09u</span> (16 of 50 graded)</a><a href="/results/">MLB 2026 <b>45-31</b> <span class="php-pill">+1.78u</span> (2027 Mar 25)</a></div><div class="php-ctas"><a class="php-link" href="#signup">Free Daily Card</a><a class="php-btn" href="/membership/#join">Start 7 Day Free Trial &rarr;</a></div></section>
+  <div class="ph-proof-bar" role="region" aria-label="Verified model record across NFL, NBA, and MLB">
+    <div class="php-links">
+      <a href="/nfl/results/"><b>NFL</b> 222-146-2 <span class="php-pill">+21.1u</span></a>
+      <a href="/nba/results/"><b>NBA</b> 16 of 50 graded <span class="php-pill">Public log</span></a>
+      <a href="/mlb/results/"><b>MLB</b> Returns Opening Day 2027</a>
+    </div>
+    <div class="php-ctas">
+      <a class="php-link" href="#signup">Free card</a>
+      <a class="php-btn" href="/membership/#join">Start 7-day free trial</a>
+    </div>
+  </div>
   <section class="rc-hero">
-    <p class="rc-eyebrow">NFL Player Props &middot; ${esc(wkLabel)} </p>
+    <p class="rc-eyebrow"><a href="/nfl/">NFL</a> &middot; Receiving Yards &middot; ${esc(wkLabel)}</p>
     <h1>WR1 &amp; WR2 Receiving Yards Projections</h1>
     <p>WR1 and WR2 receiving yards projections beside the posted line. Qualifying spots are listed below as Leo Leans.</p>
+    <p class="rc-byline">By <a href="/nfl/how-leo-works/">Leo</a>, New Dawn Horizon &middot; ${sortedRows.length} WRs projected (${sortedRows.filter(r => r.depth === "WR1").length} WR1 &middot; ${sortedRows.filter(r => r.depth === "WR2").length} WR2) &middot; Updated pre-kickoff</p>
   </section>
 
   ${activeDates.length && activeDates.every(d => d < etToday()) ? `<div style="margin:0 0 18px;padding:12px 16px;border-radius:12px;background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9rem"><div><b style="color:#E8CF86">${esc(wkLabel)} is complete.</b> ${weekNum ? `Week ${weekNum + 1}` : "Next week's"} WR receiving yards board posts Tuesday. Last week&rsquo;s graded results stay below.</div><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="/nfl/week/" style="color:#E8CF86;font-weight:800;text-decoration:none">${weekNum ? `Week ${weekNum + 1}` : "Next week"} card &rarr;</a><a href="/nfl/results/" style="color:#F5F0E8;font-weight:700;text-decoration:underline">Graded results</a></div></div>` : ""}
-
-  <section class="rc-kpis" aria-label="Receiving yards summary">
-    <article class="rc-kpi" style="text-align:center"><div class="lbl">WR1 &amp; WR2 Board</div><div class="val">${sortedRows.length}</div><div class="sub">${sortedRows.filter(r => r.depth === "WR1").length} WR1 &middot; ${sortedRows.filter(r => r.depth === "WR2").length} WR2 projected</div></article>
-    <article class="rc-kpi" style="text-align:center"><div class="lbl">Tracking Cadence</div><div class="val">Pre-Kickoff</div><div class="sub">Updated through game morning</div></article>
-  </section>
 
   <div id="test-leans"></div>
   <div id="rec-live-bar"></div>

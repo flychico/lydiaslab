@@ -157,6 +157,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-31 (Thu, 11:15pm ET) — Antigravity · Design Loop Piece 7 (Wave 2 Final): `/nfl/anytime-touchdowns/`, `/nfl/receiving-yards/`, `/nba/tools/player-props/` — 3/3 Critic PASS (R2)
+Moves: Free-to-Paid Conversion & Paying Leo Members (2 -> 5+).
+- **What shipped (unanimous 3/3 fresh-context Brief, System & Craft Critic PASS in Round 2 — Wave 2 7/7 pages complete):**
+  - **Canonical 3-sport Proof Strip & `1180px` First Light system** unified pixel-exact (`proofLeft: 150, proofW: 1140` desktop; `proofLeft: 12, proofW: 366` mobile) across `/nfl/anytime-touchdowns/`, `/nfl/receiving-yards/`, and `/nba/tools/player-props/` (`NFL 222-146-2 +21.1u`, `NBA 16 of 50 graded Public log`, `MLB Returns Opening Day 2027`, `Free card` + `Start 7-day free trial`), with uniform `--gold-deep` eyebrows and borderless EB Garamond headers + `By Leo` metadata.
+  - **`/nfl/anytime-touchdowns/` (`scripts/build-nfl-td-page.js`):** Linked `/css/props-hub-upgrade.css`, converted `.ldr` Top 6 scorers leaderboard to First Light `#FDFBF7` hairline card with top-aligned mobile rows, updated inline trial CTA to `$10/week or $50/month after` + `1-800-MY-RESET (1-800-697-3738)`, removed lazy loading on logos; `test-nfl-td-page.js` 6/6 PASS.
+  - **`/nfl/receiving-yards/` (`scripts/build-nfl-rec-page.js`):** Compacted WR1/WR2 count into the `By Leo` subtitle line to lift the 3-column Leo Leans grid + full `#signup` conversion card cleanly above the desktop fold and card #1 above the mobile fold.
+  - **`/nba/tools/player-props/` (`nba/tools/player-props/index.html`, `css/props-hub-upgrade.css`):** Converted `Strongest Prop Gaps Tonight` `.ldr` to First Light (eliminating back-to-back dark-navy stacking with `#signup`), stacked `GAME DAY` label cleanly above `<select>` so `Thu, Dec 31 · 9 games` never clips on mobile, paired `←`/`→` arrows around the date dropdown on desktop & mobile, removed drop shadows on `.pp-date-bar`, removed all remaining em-dashes (`0` em/en-dashes), and prerendered via `scripts/prerender-hubs.js`.
+
 ### 2026-12-31 (Thu, 11:10pm ET) — Antigravity · Design Loop Remake of Leo Conversion & Member Emails (9/9 Critic PASS vs Finimize Pro 2026)
 Moves: Paying Leo Members (Free-to-Paid Conversion).
 - **Piece 1 — Free Welcome Email (`cloudflare-worker/signup-worker.js` `sendFreeWelcome`):** Passed 3/3 critics (R6). Real Dec 30 Member Brief slice (`Pelicans at Pistons` spread vs unlocked prop edge & trap flag), explicit free-list confirmation, 3-sport parity with MLB 2027 guard, single gold pill CTA + `$0 for 7 days, then $10/wk` qualifier, zero 390px wraps.

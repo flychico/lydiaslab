@@ -11,6 +11,7 @@ nav:where(#nav) {
 .rc-wrap,
 .tr-wrap,
 main.dd-main,
+main.td-main,
 .scoreboard-shell {
   max-width: 1180px !important;
   margin: 0 auto !important;
@@ -96,13 +97,14 @@ main.dd-main,
   color: var(--text) !important;
   border: 0 !important;
   border-radius: 0 !important;
-  padding: 2px 0 10px !important;
+  padding: 2px 0 6px !important;
   margin-bottom: 10px !important;
   box-shadow: none !important;
-  border-bottom: 1px solid var(--border) !important;
 }
 .rc-eyebrow,
-.pp-eyebrow {
+.rc-eyebrow a,
+.pp-eyebrow,
+.pp-eyebrow a {
   text-align: left !important;
   color: var(--gold-deep) !important;
   font-size: 0.68rem !important;
@@ -110,6 +112,11 @@ main.dd-main,
   letter-spacing: 0.1em !important;
   text-transform: uppercase !important;
   margin: 0 0 3px !important;
+  text-decoration: none !important;
+}
+.rc-eyebrow a:hover,
+.pp-eyebrow a:hover {
+  text-decoration: underline !important;
 }
 .rc-hero h1,
 .pp-h1 {
@@ -122,7 +129,7 @@ main.dd-main,
   color: var(--accent2) !important;
   margin: 0 0 4px !important;
 }
-.rc-hero p,
+.rc-hero p:not(.rc-eyebrow):not(.rc-byline),
 .pp-dek {
   text-align: left !important;
   color: var(--text-dim) !important;
@@ -131,10 +138,16 @@ main.dd-main,
   margin: 0 !important;
   max-width: 780px !important;
 }
-.pp-byline {
+.pp-byline,
+.rc-byline {
   text-align: left !important;
+  color: var(--text-dim) !important;
   font-size: 0.76rem !important;
-  margin: 4px 0 12px !important;
+  margin: 4px 0 10px !important;
+}
+.rc-byline a {
+  color: var(--accent2) !important;
+  font-weight: 700;
 }
 
 /* 3. Flat Hairline Cards & Clean ::before Gold Accent Bars (zero corner clipping, zero heavy shadows) */
@@ -378,7 +391,7 @@ main.dd-main,
   text-align: left !important;
 }
 
-/* Clean desktop flex and mobile 2-row grid for NBA Props date-picker so <select> always has full readable width */
+/* Clean flat desktop flex and mobile 2-row grid for NBA Props date-picker so <select> never clips */
 .pp-date-bar {
   display: flex !important;
   flex-wrap: wrap !important;
@@ -386,17 +399,34 @@ main.dd-main,
   justify-content: flex-start !important;
   gap: 8px !important;
   margin: 0 0 14px !important;
+  box-shadow: none !important;
 }
-.pp-date-field {
-  flex: 0 1 260px !important;
+.pp-date-bar #pp-prev-day { order: 1; }
+.pp-date-bar .pp-date-field {
+  order: 2;
+  flex: 0 1 250px !important;
   min-width: 180px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 3px !important;
 }
+.pp-date-bar .pp-date-field label {
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+}
+.pp-date-bar #pp-next-day { order: 3; }
+.pp-date-bar #pp-today-btn { order: 4; }
+.pp-date-bar #pp-refresh-btn { order: 5; }
 .pp-date-field select {
   width: 100% !important;
   min-width: 0 !important;
+  box-shadow: none !important;
 }
 .pp-date-btn {
   flex: 0 0 auto !important;
+  box-shadow: none !important;
 }
 
 /* Deduplicate footer email form on Hubs when an inline #signup or #free-card form is present */
@@ -404,20 +434,24 @@ main.dd-main,
 .rc-wrap ~ #footer > div:first-child,
 .tr-wrap ~ #footer > div:first-child,
 main.dd-main ~ #footer > div:first-child,
+main.td-main ~ #footer > div:first-child,
 .scoreboard-shell ~ #footer > div:first-child {
   display: none !important;
 }
 
-/* Flat First Light polish for Previews, Double-Doubles, and Trends Hubs */
+/* Flat First Light polish for Previews, Double-Doubles, Anytime TDs, Player Props, and Trends Hubs */
 .pick-card,
 .tb-card,
 .dd-answer,
+.td-answer,
+.td-lab,
 .dd-card,
 .tr-signup,
 .th-card {
   box-shadow: none !important;
 }
-.dd-answer {
+.dd-answer,
+.td-answer {
   border-radius: 12px !important;
   border: 1px solid var(--border) !important;
   padding: 12px 16px !important;
@@ -427,7 +461,9 @@ main.dd-main ~ #footer > div:first-child,
   border-radius: 12px !important;
 }
 main.dd-main .eyebrow,
-main.dd-main .eyebrow a {
+main.dd-main .eyebrow a,
+main.td-main .eyebrow,
+main.td-main .eyebrow a {
   text-align: left !important;
   color: var(--gold-deep) !important;
   font-size: 0.68rem !important;
@@ -437,10 +473,12 @@ main.dd-main .eyebrow a {
   margin: 0 0 3px !important;
   text-decoration: none !important;
 }
-main.dd-main .eyebrow a:hover {
+main.dd-main .eyebrow a:hover,
+main.td-main .eyebrow a:hover {
   text-decoration: underline !important;
 }
-main.dd-main h1 {
+main.dd-main h1,
+main.td-main h1 {
   text-align: left !important;
   font-family: "EB Garamond", Georgia, serif !important;
   font-size: clamp(1.55rem, 2.6vw, 2.1rem) !important;
@@ -450,13 +488,17 @@ main.dd-main h1 {
   margin: 0 0 4px !important;
 }
 main.dd-main .dd-dek,
-main.dd-main .byline {
+main.dd-main .byline,
+main.td-main .td-dek,
+main.td-main .byline {
   text-align: left !important;
   margin-left: 0 !important;
 }
 
-/* First Light surface for Double-Doubles leaderboard (replaces dark navy island, fixes mobile alignment & contrast) */
-main.dd-main .ldr {
+/* First Light surface for Leaderboards across Double-Doubles, Anytime TDs, and NBA Player Props */
+main.dd-main .ldr,
+main.td-main .ldr,
+.pp-main .ldr {
   background: var(--bg-card) !important;
   color: var(--text) !important;
   border: 1px solid var(--border) !important;
@@ -464,60 +506,88 @@ main.dd-main .ldr {
   border-radius: 14px !important;
   padding: 16px 18px 14px !important;
 }
-main.dd-main .ldr::before {
+main.dd-main .ldr::before,
+main.td-main .ldr::before,
+.pp-main .ldr::before {
   height: 3px !important;
   background: var(--accent) !important;
 }
-main.dd-main .ldr-eye {
+main.dd-main .ldr-eye,
+main.td-main .ldr-eye,
+.pp-main .ldr-eye {
   color: var(--gold-deep) !important;
   font-size: 0.7rem !important;
   letter-spacing: 0.1em !important;
   margin: 0 0 8px !important;
 }
-main.dd-main .ldr-row {
+main.dd-main .ldr-row,
+main.td-main .ldr-row,
+.pp-main .ldr-row {
   align-items: start !important;
   border-bottom: 1px solid var(--border) !important;
-  padding: 10px 0 !important;
+  padding: 10px 4px !important;
 }
-main.dd-main .ldr-rank {
+main.dd-main .ldr-rank,
+main.td-main .ldr-rank,
+.pp-main .ldr-rank {
   color: var(--gold-deep) !important;
   line-height: 1.2 !important;
   padding-top: 2px;
 }
-main.dd-main .ldr-row .dd-logo {
+main.dd-main .ldr-row .dd-logo,
+main.td-main .ldr-row .td-logo,
+.pp-main .ldr-row .ldr-logo {
   background: #F3ECDE !important;
   border: 1px solid var(--border) !important;
 }
 main.dd-main .ldr-name,
-main.dd-main .ldr-name a {
+main.dd-main .ldr-name a,
+main.td-main .ldr-name,
+main.td-main .ldr-name a,
+.pp-main .ldr-name,
+.pp-main .ldr-name a {
   color: var(--accent2) !important;
 }
-main.dd-main .ldr-meta {
+main.dd-main .ldr-meta,
+main.td-main .ldr-meta,
+.pp-main .ldr-meta {
   color: var(--text-dim) !important;
 }
-main.dd-main .ldr-meta[style*="E8CF86"] {
+main.dd-main .ldr-meta[style*="E8CF86"],
+main.td-main .ldr-meta[style*="E8CF86"],
+.pp-main .ldr-meta[style*="E8CF86"] {
   color: var(--gold-deep) !important;
   font-weight: 700 !important;
 }
-main.dd-main .ldr-pct {
+main.dd-main .ldr-pct,
+main.td-main .ldr-pct,
+.pp-main .ldr-pct {
   color: var(--accent2) !important;
   font-variant-numeric: tabular-nums !important;
   line-height: 1.1 !important;
 }
-main.dd-main .ldr-odds {
+main.dd-main .ldr-odds,
+main.td-main .ldr-odds,
+.pp-main .ldr-odds {
   color: var(--gold-deep) !important;
   font-variant-numeric: tabular-nums !important;
 }
-main.dd-main .ldr-bar {
+main.dd-main .ldr-bar,
+main.td-main .ldr-bar,
+.pp-main .ldr-bar {
   background: #E7E0D2 !important;
 }
-main.dd-main .ldr-foot {
+main.dd-main .ldr-foot,
+main.td-main .ldr-foot,
+.pp-main .ldr-foot {
   color: var(--text-dim) !important;
   text-align: left !important;
   padding-top: 8px;
   border-top: 1px solid var(--border);
 }
-main.dd-main .ldr-foot a {
+main.dd-main .ldr-foot a,
+main.td-main .ldr-foot a,
+.pp-main .ldr-foot a {
   color: var(--accent2) !important;
   font-weight: 700 !important;
 }
@@ -596,22 +666,23 @@ details.th-more > summary {
   .ph-proof-bar { flex-wrap: wrap; }
 }
 @media (max-width: 680px) {
-  .pp-main, .rc-wrap, .tr-wrap, main.dd-main, .scoreboard-shell { padding: 10px 12px 48px !important; }
+  .pp-main, .rc-wrap, .tr-wrap, main.dd-main, main.td-main, .scoreboard-shell { padding: 10px 12px 48px !important; }
   .ph-proof-bar { padding: 7px 10px; gap: 6px; font-size: 0.71rem; }
   .ph-proof-bar .php-links { gap: 4px 10px; }
   .ph-proof-bar .php-ctas { width: 100%; justify-content: space-between; padding-top: 5px; border-top: 1px solid var(--border); }
   .pp-date-bar {
     display: grid !important;
-    grid-template-columns: 44px minmax(0, 1fr) 44px !important;
-    grid-template-areas: "prev field next" "today today refresh" !important;
+    grid-template-columns: 44px minmax(0, 1fr) minmax(76px, auto) 44px !important;
+    grid-template-areas: "prev field field next" "today today refresh refresh" !important;
     align-items: end !important;
     gap: 8px !important;
   }
-  .pp-date-bar #pp-prev-day { grid-area: prev; width: 44px; padding: 0; }
+  .pp-date-bar #pp-prev-day { grid-area: prev; width: 44px !important; padding: 0 !important; }
   .pp-date-bar .pp-date-field { grid-area: field; min-width: 0 !important; width: 100%; }
-  .pp-date-bar #pp-next-day { grid-area: next; width: 44px; padding: 0; }
-  .pp-date-bar #pp-today-btn { grid-area: today; width: 100%; }
-  .pp-date-bar #pp-refresh-btn { grid-area: refresh; }
+  .pp-date-bar .pp-date-field select { font-size: 0.82rem !important; padding: 0 22px 0 8px !important; }
+  .pp-date-bar #pp-next-day { grid-area: next; width: 44px !important; padding: 0 !important; }
+  .pp-date-bar #pp-today-btn { grid-area: today; width: 100% !important; }
+  .pp-date-bar #pp-refresh-btn { grid-area: refresh; width: 100% !important; }
   /* Symmetric 44px prev/next buttons and flush-left label on Previews mobile Game Day bar */
   .scoreboard-shell .date-controls {
     display: grid !important;
@@ -626,14 +697,14 @@ details.th-more > summary {
   .scoreboard-shell .date-controls [data-nav="next"] { grid-area: next; width: 44px !important; padding: 0 !important; }
   .scoreboard-shell .date-controls [data-nav="today"] { grid-area: today; width: 100% !important; }
   .scoreboard-shell .date-controls [data-nav="refresh"] { grid-area: refresh; width: 100% !important; }
-  /* Tighter mobile fold on Double-Doubles so Rank #1 sits clearly in view */
-  main.dd-main h1 { font-size: 1.45rem !important; }
-  main.dd-main .dd-dek { font-size: 0.82rem !important; margin: 2px 0 4px !important; }
-  main.dd-main .byline { margin: 2px 0 8px !important; font-size: 0.74rem !important; }
-  main.dd-main .dd-answer { padding: 10px 12px !important; margin: 6px 0 10px !important; }
-  main.dd-main .ldr { padding: 12px 12px 10px !important; }
-  main.dd-main .ldr-row { grid-template-columns: 18px 28px minmax(0, 1fr) auto !important; column-gap: 8px !important; }
-  main.dd-main .ldr-row .dd-logo { width: 28px !important; height: 28px !important; }
-  main.dd-main .ldr-pct { font-size: 1.2rem !important; }
+  /* Tighter mobile fold on Double-Doubles and Anytime TDs so Rank #1 sits clearly in view */
+  main.dd-main h1, main.td-main h1 { font-size: 1.45rem !important; }
+  main.dd-main .dd-dek, main.td-main .td-dek { font-size: 0.82rem !important; margin: 2px 0 4px !important; }
+  main.dd-main .byline, main.td-main .byline { margin: 2px 0 8px !important; font-size: 0.74rem !important; }
+  main.dd-main .dd-answer, main.td-main .td-answer { padding: 10px 12px !important; margin: 6px 0 10px !important; }
+  main.dd-main .ldr, main.td-main .ldr, .pp-main .ldr { padding: 12px 12px 10px !important; }
+  main.dd-main .ldr-row, main.td-main .ldr-row, .pp-main .ldr-row { grid-template-columns: 18px 28px minmax(0, 1fr) auto !important; column-gap: 8px !important; }
+  main.dd-main .ldr-row .dd-logo, main.td-main .ldr-row .td-logo, .pp-main .ldr-row .ldr-logo { width: 28px !important; height: 28px !important; }
+  main.dd-main .ldr-pct, main.td-main .ldr-pct, .pp-main .ldr-pct { font-size: 1.2rem !important; }
   #signup { grid-template-columns: 1fr !important; }
 }
