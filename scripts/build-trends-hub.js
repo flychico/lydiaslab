@@ -323,11 +323,23 @@ function page(sp, doc) {
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/trends.css?v=${V}">
 <link rel="stylesheet" href="/css/trends-hub.css?v=${V}">
+<link rel="stylesheet" href="/css/props-hub-upgrade.css?v=20270101">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 </head>
 <body data-trend-sport="${sp}">
 ${grab(/<nav id="nav">[\s\S]*?<\/nav>/)}
 <main class="tr-wrap th">
+  <div class="ph-proof-bar" role="region" aria-label="Verified model record across NFL, NBA, and MLB">
+    <div class="php-links">
+      <a href="/nfl/results/"><b>NFL</b> 222-146-2 <span class="php-pill">+21.1u</span></a>
+      <a href="/nba/results/"><b>NBA</b> 16 of 50 graded <span class="php-pill">Public log</span></a>
+      <a href="/mlb/results/"><b>MLB</b> Returns Opening Day 2027</a>
+    </div>
+    <div class="php-ctas">
+      <a class="php-link" href="#signup">Free card</a>
+      <a class="php-btn" href="/membership/#join">Start 7-day free trial</a>
+    </div>
+  </div>
   <header class="tr-hero" id="top">
     <p class="eyebrow">${N} &middot; Trends</p>
     <h1>${on ? S.h1 : S.h1off}</h1>
@@ -350,12 +362,13 @@ ${G.top}
   </section>
 
   <section class="tr-signup" id="signup" data-leo-top-signup aria-label="Free Leo card by email">
-      <p><strong>Trends tell you what happened.</strong> Leo&rsquo;s free card tells you what its model thinks happens next, before every game, graded in public.</p>
+      <p><strong>Trends tell you what happened.</strong> Leo&rsquo;s free card tells you what its model thinks happens next, before every game across NFL and NBA (MLB returns Opening Day 2027), graded in public.</p>
       ${FORM}
-      <p class="th-trial">Members get every Leo call: 7 days free, then $10 a week. <a href="/membership/#join">Start the 7 day free trial &rarr;</a></p>
+      <p class="th-trial">Members get every Leo call and the live Lab board: 7 days free, then $10/week or $50/month. <a href="/membership/#join">Start 7-day free trial &rarr;</a></p>
+      <p style="margin:6px 0 0;font-size:.73rem;color:rgba(245,240,232,.86)">21+. Analysis only, not betting advice. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</p>
   </section>
 ${G.rest ? `
-  <details class="th-more" id="more-games"><summary>Show all ${G.count} games</summary>
+  <details class="th-more" id="more-games"><summary>More games on tonight&rsquo;s slate (Show all ${G.count} games)</summary>
     <div class="th-list" id="th-rest">
 ${G.rest}
     </div>

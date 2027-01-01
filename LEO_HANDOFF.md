@@ -157,6 +157,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-31 (Thu, 11:05pm ET) — Antigravity · Design Loop Piece 5 (Wave 2): `/nba/previews/`, `/nba/trends/` (+ `/nfl/trends/`), `/nba/double-doubles/` — 3/3 Critic PASS (R2)
+Moves: Free-to-Paid Conversion & Paying Leo Members (2 -> 5+).
+- **What shipped (unanimous 3/3 fresh-context Brief, System & Craft Critic PASS in Round 2):**
+  - Unified `1180px` First Light container & single-line 3-sport Verified Proof & Conversion Strip (`NFL 222-146-2 +21.1u`, `NBA 16 of 50 graded Public log`, `MLB Returns Opening Day 2027`, `Free card` + `Start 7-day free trial`) across `/nba/previews/`, `/nba/trends/`, `/nfl/trends/`, and `/nba/double-doubles/`.
+  - **`/nba/previews/` (`nba/previews/index.html`):** Borderless editorial hero (emoji chips replaced with clean links), symmetric `44px` prev/next arrows and flush-left label on mobile Game Day bar, full team names instead of raw team codes in `Combined:` / `Why:` prose, eager logo loading, zero em/en-dashes, and prerendered via `scripts/prerender-hubs.js`.
+  - **`/nba/trends/` & `/nfl/trends/` (`scripts/build-trends-hub.js`):** Borderless First Light date section header (replacing heavy navy box), `.tr-signup::before` gold bar with high-contrast `21+` & `1-800-MY-RESET (1-800-697-3738)` and `$10/week or $50/month` trial copy, collapsible `More games on tonight's slate` accordion card; `test-trends-hub.js` 12/12 PASS.
+  - **`/nba/double-doubles/` (`scripts/build-nba-double-doubles.js`):** Converted `.ldr` leaderboard from dark-navy island to First Light `#FDFBF7` hairline card with top-aligned mobile rank/logo/percentage rows, uniform gold eyebrow, tightened mobile fold, and `$10/week or $50/month` inline trial CTA; `test-nba-double-doubles.js` 6/6 PASS.
+  - **Sitewide nav (`js/app.js`) & signup box (`scripts/lib/nba-signup-box.js`):** Fixed `renderNav` dropdown active-state matching so `Props ▾` highlights on `/nba/double-doubles/` (and `/nfl/anytime-touchdowns/`); updated shared `NBA_SIGNUP.box` with `$10/week or $50/month` + `1-800-MY-RESET (1-800-697-3738)`.
+
 ### 2026-12-31 (Thu, 10:39pm ET) — Antigravity · Design Loop Remake of `/research/` (`research/index.html`, `research/research-hub.css`, `research/research-hub.js`, `scripts/research/chart_svg.py`) — 12/12 Critic PASS
 Moves: Market Desk Research Hub usability & idea discovery (explicit user override of Market Desk edit rule).
 - **Ask for Claude:** Note that `research/index.html` now loads external `research/research-hub.css` and `research/research-hub.js` (preserving `<!--STATIC-LIST-->` and `/research/data/` JSON schema). Keep `research/research-hub.css` and `research/research-hub.js` intact if regenerating `research/index.html` via `scripts/research/research.mjs`.

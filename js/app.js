@@ -259,8 +259,9 @@ function renderNav(active) {
 
   navHtml += links.map(function (l) {
         if (l[2]) {
-          return '<span class="nav-drop' + (isActive(l[0]) ? ' active-wrap' : '') + '">'
-            + '<a class="navlink nav-drop-toggle' + (isActive(l[0]) ? ' active' : '') + '" href="' + l[0] + '">' + l[1] + ' \u25BE</a>'
+          var dropActive = isActive(l[0]) || (l[1] !== "More" && l[1] !== "Lab" && l[2].some(function (t) { return isActive(t[0]); }));
+          return '<span class="nav-drop' + (dropActive ? ' active-wrap' : '') + '">'
+            + '<a class="navlink nav-drop-toggle' + (dropActive ? ' active' : '') + '" href="' + l[0] + '">' + l[1] + ' \u25BE</a>'
             + '<span class="nav-drop-menu">'
             + l[2].map(function (t) { return '<a href="' + t[0] + '">' + t[1] + '</a>'; }).join("")
             + '</span></span>';

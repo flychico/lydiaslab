@@ -25,7 +25,7 @@ const TG_UNTIL = Date.parse("2026-11-26T18:00:00Z");   // Bears at Lions, 1:00pm
 const nflKind = (now) => ((now == null ? Date.now() : now) < TG_UNTIL ? "thanksgiving" : "night");
 function box(kind, extraStyle) {
   const c = COPY[kind] || COPY.night;
-  return '<section id="signup" class="nba-signup leo-conv" aria-label="Free card by email" style="' + (extraStyle || "") + 'background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:16px 0;box-shadow:0 10px 26px rgba(26,37,53,.14)">' +
+  return '<section id="signup" class="nba-signup leo-conv" aria-label="Free card by email" style="' + (extraStyle || "") + 'background:#1A2535;color:#F5F0E8;border-radius:14px;padding:18px 20px;margin:16px 0">' +
     '<div style="font-size:.67rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878;margin-bottom:4px">Free Pre-Game Card &middot; Zero Spam &middot; 1-Click Unsubscribe</div>' +
     '<h2 style="font-family:\'EB Garamond\',Georgia,serif;font-size:1.45rem;font-weight:600;color:#fff;margin:0 0 6px;line-height:1.15">' + c[0] + '</h2>' +
     '<p style="margin:6px 0 12px;color:rgba(245,240,232,.86);font-size:.88rem;line-height:1.48">' + c[1] + '</p>' +
@@ -33,7 +33,8 @@ function box(kind, extraStyle) {
     '<input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" style="flex:1 1 200px;min-width:0;min-height:44px;border:0;border-radius:10px;padding:11px 14px;background:#fff;color:#1A2535;font-size:.94rem;box-sizing:border-box">' +
     '<input type="hidden" name="bot-field">' +
     '<button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:10px;padding:11px 18px;min-height:44px;font-weight:900;font-size:.9rem;cursor:pointer;white-space:nowrap">Send Free Card &rarr;</button></form>' +
-    '<div style="margin-top:8px;font-size:.76rem;color:rgba(245,240,232,.82)">Want the live Lab board (every lane tracked to 200 graded), nightly ranked projection sheets &amp; proven calls when a lane passes? <a href="/membership/#samples" style="color:#F5F0E8;font-weight:700;text-decoration:underline">Read a sample brief</a> &middot; <a href="/membership/#join" style="color:#E4C878;font-weight:800;text-decoration:none">Start 7-day free trial ($0 for 7 days, then $10/wk) &rarr;</a></div></section>';
+    '<div style="margin-top:8px;font-size:.76rem;color:rgba(245,240,232,.86)">Want the live Lab board, nightly ranked projection sheets &amp; full member briefs? <a href="/membership/#samples" style="color:#F5F0E8;font-weight:700;text-decoration:underline">Read a sample brief</a> &middot; <a href="/membership/#join" style="color:#E4C878;font-weight:800;text-decoration:none">Start 7-day free trial ($10/week or $50/month after) &rarr;</a></div>' +
+    '<div style="margin-top:5px;font-size:.71rem;color:rgba(245,240,232,.68)">21+. Informational analysis only, not betting advice. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</div></section>';
 }
 const api = { box, COPY, TG_UNTIL, nflKind };
 if (typeof module !== "undefined" && module.exports) module.exports = api;

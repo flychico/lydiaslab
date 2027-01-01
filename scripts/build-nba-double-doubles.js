@@ -371,7 +371,7 @@ function top20Table(players, dateStr) {
 <input type="hidden" name="bot-field">
 <button type="submit">Send Free Card &rarr;</button>
 </form>
-<div class="dd-inline-trial">Want the live Lab board and nightly sheets? <a href="/membership/#join" data-leo-trial-cta="nba_dd_inline">Start a 7-day free trial ($0 for 7 days, then $10/wk) &rarr;</a></div>
+<div class="dd-inline-trial">Want the live Lab board and nightly sheets? <a href="/membership/#join" data-leo-trial-cta="nba_dd_inline">Start 7-day free trial ($10/week or $50/month after) &rarr;</a></div>
 </div>
 </div></td></tr>`;
   const rowList = [];
@@ -447,6 +447,17 @@ function buildHtml(slate) {
   ]);
 
   const body = `
+<div class="ph-proof-bar" role="region" aria-label="Verified model record across NFL, NBA, and MLB">
+  <div class="php-links">
+    <a href="/nfl/results/"><b>NFL</b> 222-146-2 <span class="php-pill">+21.1u</span></a>
+    <a href="/nba/results/"><b>NBA</b> 16 of 50 graded <span class="php-pill">Public log</span></a>
+    <a href="/mlb/results/"><b>MLB</b> Returns Opening Day 2027</a>
+  </div>
+  <div class="php-ctas">
+    <a class="php-link" href="#free-card">Free card</a>
+    <a class="php-btn" href="/membership/#join">Start 7-day free trial</a>
+  </div>
+</div>
 <p class="eyebrow"><a href="/nba/scoreboard/">NBA</a> · Double-Doubles &amp; Triple-Doubles</p>
 <h1>NBA double-double predictions tonight, ${esc(dLong)}</h1>
 <p class="dd-dek">Tonight's double-double and triple-double chances, projected stat lines, and last-five logs for ${esc(dShort)}.</p>
@@ -520,6 +531,7 @@ ${GA_HEAD}
 <meta name="twitter:image" content="${ORIGIN}${shareImg}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/props-hub-upgrade.css?v=20270101">
 <style>
 .dd-dek{font-size:1.08rem;text-align:center;color:var(--text-dim);margin:6px auto 4px;max-width:600px}
 .dd-answer{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid #C9A84C;border-radius:14px;padding:15px 17px;margin:10px 0 14px;box-shadow:var(--shadow-sm)}
@@ -598,9 +610,9 @@ ${GA_HEAD}
 </head>
 <body>
 ${staticNav("nba")}
-<main>
+<main class="dd-main">
 ${body}
-<div class="notice warn" style="margin-top:28px">For entertainment and informational purposes. Leo's double-double and triple-double probabilities are projections only, not betting advice, and no model can promise outcomes. 21+. If gambling stops being fun, call 1-800-MY-RESET.</div>
+<div class="notice warn" style="margin-top:28px">For entertainment and informational purposes. Leo's double-double and triple-double probabilities are projections only, not betting advice, and no model can promise outcomes. 21+. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</div>
 </main>
 ${staticFooter()}<script src="/js/app.js"></script><script>renderNav("${HUB}"); renderFooter();</script>
 </body>
