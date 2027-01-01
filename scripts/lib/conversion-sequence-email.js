@@ -343,7 +343,7 @@ function buildStep(stepId, { firstName = "", date = "" } = {}) {
         lead: "Two quick checks inside the Member Hub before tonight's slate.",
         bodyParas: [
           hi,
-          "You are halfway through your 7-day free trial. If you have only been reading the email brief so far, take 30 seconds before tonight's games to check two spots in the Member Hub:"
+          "You are halfway through your 7-day free trial across NBA and NFL (with MLB joining on Opening Day 2027). If you have only been reading the email brief so far, take 30 seconds before tonight's games to check two spots in the Member Hub:"
         ],
         bullets: [
           { lead: "Late-tip updates:", body: "Games starting more than two hours after the email goes out stay preliminary until 90 minutes before tip, when final injury reports settle." },
