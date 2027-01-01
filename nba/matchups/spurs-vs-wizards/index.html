@@ -308,7 +308,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Wizards</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>8.9</b></div>
-        <div class="vl-num"><small>Line</small><b>11.5 (-110)</b></div>
+        <div class="vl-num"><small>Line</small><b>11.5 (-121)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-2.6</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="trejohnson|pts" style="margin-top:8px"></div>
@@ -336,7 +336,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Spurs</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>16.2</b></div>
-        <div class="vl-num"><small>Line</small><b>18.5 (-103)</b></div>
+        <div class="vl-num"><small>Line</small><b>18.5 (-110)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-2.3</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="stephoncastle|pts" style="margin-top:8px"></div>
@@ -350,7 +350,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Spurs</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>12.4</b></div>
-        <div class="vl-num"><small>Line</small><b>11.5 (-130)</b></div>
+        <div class="vl-num"><small>Line</small><b>11.5 (-134)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+0.9</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="victorwembanyama|reb" style="margin-top:8px"></div>
@@ -831,7 +831,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910235","tip_utc":"2027-01-01T22:00:00.000Z","player":"Tre Johnson","market":"pts","side":"under","line":11.5,"price":-110},{"game_id":"401910235","tip_utc":"2027-01-01T22:00:00.000Z","player":"Dylan Harper","market":"pts","side":"under","line":19.5,"price":-122},{"game_id":"401910235","tip_utc":"2027-01-01T22:00:00.000Z","player":"Stephon Castle","market":"pts","side":"under","line":18.5,"price":-103},{"game_id":"401910235","tip_utc":"2027-01-01T22:00:00.000Z","player":"Victor Wembanyama","market":"reb","side":"over","line":11.5,"price":-130}];
+  const leanCalls = [{"game_id":"401910235","tip_utc":"2027-01-01T22:00:00.000Z","player":"Tre Johnson","market":"pts","side":"under","line":11.5,"price":-121},{"game_id":"401910235","tip_utc":"2027-01-01T22:00:00.000Z","player":"Dylan Harper","market":"pts","side":"under","line":19.5,"price":-122},{"game_id":"401910235","tip_utc":"2027-01-01T22:00:00.000Z","player":"Stephon Castle","market":"pts","side":"under","line":18.5,"price":-110},{"game_id":"401910235","tip_utc":"2027-01-01T22:00:00.000Z","player":"Victor Wembanyama","market":"reb","side":"over","line":11.5,"price":-134}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

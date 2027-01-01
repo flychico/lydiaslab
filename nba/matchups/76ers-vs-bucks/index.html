@@ -297,50 +297,22 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       </div>
     </div>
     <div class="vl-body">
-      <p class="vl-disc"><b>Player projections:</b> These 3 player props show where Leo&rsquo;s projection sits furthest from the line. They are projections, not calls. Lines and projections update after each injury report.</p>
+      <p class="vl-disc"><b>Player projections:</b> This 1 player prop shows where Leo&rsquo;s projection sits furthest from the line. They are projections, not calls. Lines and projections update after each injury report.</p>
       <div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid"><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">PTS</span>
         <span class="vl-badge" style="background:rgba(31,122,77,.12);color:#1F7A4D;border-color:rgba(31,122,77,.38)">PROJECTS OVER</span>
       </div>
-      <h3 class="vl-title"><a href="/nba/players/anfernee-simons/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Anfernee Simons</a> Over 7.5 PTS</h3>
+      <h3 class="vl-title"><a href="/nba/players/anfernee-simons/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Anfernee Simons</a> Over 8.5 PTS</h3>
       <div class="vl-sub">76ers</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>10.2</b></div>
-        <div class="vl-num"><small>Line</small><b>7.5 (-125)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>+2.7</b></div>
+        <div class="vl-num"><small>Line</small><b>8.5 (+102)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+1.7</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="anferneesimons|pts" style="margin-top:8px"></div>
-      <p class="vl-note">Hit in 6 of his last 10 (L5 11.6).</p>
-    </article><article class="vl-item">
-      <div class="vl-top">
-        <span class="vl-mkt">PTS</span>
-        <span class="vl-badge" style="background:rgba(31,122,77,.12);color:#1F7A4D;border-color:rgba(31,122,77,.38)">PROJECTS OVER</span>
-      </div>
-      <h3 class="vl-title"><a href="/nba/players/kentavious-caldwell-pope/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Kentavious Caldwell-Pope</a> Over 4.5 PTS</h3>
-      <div class="vl-sub">76ers</div>
-      <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>5.7</b></div>
-        <div class="vl-num"><small>Line</small><b>4.5 (-107)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>+1.2</b></div>
-      </div>
-      <div class="vl-live" data-nba-vl-live="kentaviouscaldwellpope|pts" style="margin-top:8px"></div>
-      <p class="vl-note">Hit in 6 of his last 10 (L5 5.6) at a playable -107.</p>
-    </article><article class="vl-item">
-      <div class="vl-top">
-        <span class="vl-mkt">REB</span>
-        <span class="vl-badge" style="background:rgba(26,37,53,.09);color:#1A2535;border-color:rgba(26,37,53,.28)">PROJECTS UNDER</span>
-      </div>
-      <h3 class="vl-title"><a href="/nba/players/vj-edgecombe/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">VJ Edgecombe</a> Under 5.5 REB</h3>
-      <div class="vl-sub">76ers</div>
-      <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>4.9</b></div>
-        <div class="vl-num"><small>Line</small><b>5.5 (-137)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>-0.6</b></div>
-      </div>
-      <div class="vl-live" data-nba-vl-live="vjedgecombe|reb" style="margin-top:8px"></div>
-      <p class="vl-note">Blowout risk could cost late minutes, and his L5 is already at 4.0.</p>
+      <p class="vl-note">Leo projects 10.2 PTS against a 8.5 line (last 5 avg 11.6).</p>
     </article></div>
     </div>
   </section>
@@ -855,7 +827,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910238","tip_utc":"2027-01-02T01:00:00.000Z","player":"Anfernee Simons","market":"pts","side":"over","line":7.5,"price":-125},{"game_id":"401910238","tip_utc":"2027-01-02T01:00:00.000Z","player":"Kentavious Caldwell-Pope","market":"pts","side":"over","line":4.5,"price":-107},{"game_id":"401910238","tip_utc":"2027-01-02T01:00:00.000Z","player":"VJ Edgecombe","market":"reb","side":"under","line":5.5,"price":-137}];
+  const leanCalls = [{"game_id":"401910238","tip_utc":"2027-01-02T01:00:00.000Z","player":"Anfernee Simons","market":"pts","side":"over","line":8.5,"price":102}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
