@@ -263,6 +263,57 @@ details.more summary::-webkit-details-marker{display:none}
 .planctl{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .planctl .act{cursor:pointer;padding:2px 5px;border-radius:6px;font-weight:700}
 .planctl .act:hover{background:var(--bg2)}
+/* ---- Readiness score & daily check-in ---- */
+.rd-head{display:flex;align-items:center;gap:12px}
+.rd-ring{width:50px;height:50px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;font-variant-numeric:tabular-nums;border:2.5px solid var(--border);background:var(--bg2)}
+.rd-ring.low{border-color:var(--gold);background:rgba(201,168,76,.14);color:var(--gold)}
+.rd-ring.strong{border-color:var(--green);background:rgba(38,104,67,.12);color:var(--green)}
+.rd-ring.normal{border-color:var(--blue);background:rgba(61,90,115,.12);color:var(--blue)}
+.rd-ring b{font-size:1.08rem;line-height:1;font-weight:800}
+.rd-ring span{font-size:.55rem;text-transform:uppercase;letter-spacing:.05em;font-weight:700;opacity:.85;margin-top:1px}
+.rd-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.rd-tag{font-size:.73rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--bg2);color:var(--dim);border:1px solid var(--border)}
+.rd-tag.warn{border-color:rgba(201,168,76,.55);color:var(--gold);background:rgba(201,168,76,.1)}
+.rd-tag.good{border-color:rgba(38,104,67,.45);color:var(--green);background:rgba(38,104,67,.09)}
+.rd-checkin{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.rd-checkin .pill{margin:0;padding:4px 10px;font-size:.75rem}
+/* ---- Workout mode segmented control & inline today editor ---- */
+.modeseg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--bg2);padding:4px;border-radius:12px;margin:8px 0 10px;border:1px solid var(--border)}
+.modeseg button{border:none;background:transparent;color:var(--dim);font-family:inherit;font-size:.77rem;font-weight:700;padding:7px 6px;border-radius:9px;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s;line-height:1.25}
+.modeseg button.on{background:var(--card);color:var(--text);box-shadow:0 2px 8px rgba(26,37,53,.1)}
+[data-theme=dark] .modeseg button.on{box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.modeseg button .msub{display:block;font-size:.64rem;font-weight:600;opacity:.75;margin-top:1px}
+.adapt-banner{background:rgba(201,168,76,.11);border:1px solid rgba(201,168,76,.45);border-radius:11px;padding:9px 11px;margin-bottom:10px;font-size:.82rem;line-height:1.45}
+.adapt-banner.light{background:rgba(61,90,115,.1);border-color:rgba(61,90,115,.4)}
+.edrow{display:flex;align-items:center;gap:6px;padding:9px 0;border-top:1px solid var(--border)}
+.edrow:first-of-type{border-top:none}
+.edrow-main{flex:1;min-width:0}
+.edrow-name{font-weight:600;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.edrow-sub{font-size:.76rem;color:var(--dim)}
+.stepper{display:inline-flex;align-items:center;background:var(--bg2);border:1px solid var(--border);border-radius:999px;overflow:hidden}
+.stepper button{background:transparent;border:none;color:var(--text);font-weight:800;font-size:.88rem;width:26px;height:26px;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center}
+.stepper button:hover{background:var(--border)}
+.stepper span{font-size:.78rem;font-weight:700;padding:0 5px;font-variant-numeric:tabular-nums;min-width:34px;text-align:center}
+.edact{display:inline-flex;align-items:center;gap:3px;flex:none}
+.edbtn{background:var(--bg2);border:1px solid var(--border);color:var(--text);border-radius:8px;width:28px;height:28px;font-size:.82rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-family:inherit;transition:border-color .12s,background .12s}
+.edbtn:hover{border-color:var(--fill)}
+.edbtn.del{color:var(--red)}
+.edbtn.swap{color:var(--blue)}
+.wtstep{display:inline-flex;gap:5px;align-items:center}
+.wtstep button{background:var(--bg2);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:4px 10px;font-size:.76rem;font-weight:700;cursor:pointer;font-family:inherit}
+.wtstep button:hover{border-color:var(--fill)}
+/* ---- Visually enhanced data plots & goal progress ---- */
+.chart-legend{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.74rem;color:var(--dim);margin:6px 0 2px}
+.chart-legend span{display:inline-flex;align-items:center;gap:5px}
+.cl-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.cl-line{width:14px;height:2.5px;border-radius:2px;display:inline-block}
+.cl-dash{width:14px;height:0;border-top:2px dashed var(--fill);display:inline-block}
+.chart-readout{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:7px 11px;margin-top:6px;font-size:.8rem;color:var(--dim);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;min-height:34px}
+.goal-prog{background:var(--bg2);border-radius:12px;padding:11px 12px;margin:10px 0}
+.goal-prog-top{display:flex;justify-content:space-between;align-items:baseline;font-size:.82rem;margin-bottom:6px;gap:8px}
+.goal-track{height:10px;background:var(--card);border:1px solid var(--border);border-radius:999px;overflow:hidden;position:relative}
+.goal-fill{height:100%;background:linear-gradient(90deg,var(--fill),var(--green));border-radius:999px;transition:width .4s ease}
+.goal-ends{display:flex;justify-content:space-between;font-size:.72rem;color:var(--dim);margin-top:5px;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -690,7 +741,7 @@ function load(){
   try { const f = JSON.parse(localStorage.getItem("forge-v1")); if (f && f.v === 1) { f.profile = null; return f; } } catch(e){}
   return { v:1, profile:null, plan:null, logs:[], weights:[], active:null, theme:"auto" };
 }
-const APP_V = 50; // written into the saved data so the coach can see which version a device runs before sending it something new
+const APP_V = 54; // written into the saved data so the coach can see which version a device runs before sending it something new
 const IG_HANDLE = "lift_with_lynold";
 const IG_URL = "https://instagram.com/" + IG_HANDLE;
 const GYM_URL = "https://ndhorizon.com/gym/";
@@ -933,10 +984,29 @@ function stalled(exId){
   return true;
 }
 function roundTo(w, inc){ const step = inc >= 5 ? 5 : (inc || 2.5); return Math.max(step, Math.round(w / step) * step); }
-function suggestFor(exId, lo, hi, rpeT){
+function suggestFor(exId, lo, hi, rpeT, mode){
   const last = lastEntry(exId);
   const ex = EXBY[exId];
   if (!last || !ex || ex.u === "time") return null;
+  if (mode === "recovery" || mode === "light") {
+    const sets = last.sets;
+    const maxW = Math.max(...sets.map(s => s.w || 0));
+    if (INC(ex) === 0 || !isFinite(maxW) || maxW <= 0) {
+      return { text: mode === "light" ? "Express mode: clean, controlled reps — stop 3 reps shy of failure" : "Recovery mode: keep reps crisp and stop 2–3 shy of failure", w: 0, recovery: true };
+    }
+    const scale = mode === "light" ? 0.85 : (COMPOUND.has(ex.p) ? 0.90 : 0.95);
+    const recW = roundTo(maxW * scale, INC(ex));
+    const held = recW >= maxW;
+    return {
+      text: mode === "light"
+        ? `Express mode: drop to ${recW} lb (~85% of last ${maxW}) — smooth reps, leave 3 in the tank`
+        : held
+          ? `Recovery mode: hold ${maxW} lb (don't add weight today) — stop 2–3 reps shy of failure`
+          : `Recovery mode: ease back to ${recW} lb (from ${maxW}) — protect recovery, RPE 7–7.5`,
+      w: recW,
+      recovery: true
+    };
+  }
   // New rep range (e.g. switching from sets of 10 to heavy 3-5s): start from
   // your estimated max instead of calling it a stall or a miss.
   if (INC(ex) > 0) {
@@ -1285,8 +1355,9 @@ function renderDash(){
   const delta = (v, k, unit, goodUp) => { const a = hkAvg(base, k); if (v == null || a == null || Math.abs(v - a) / (a || 1) < 0.05) return '<span class="dim">normal</span>'; const up = v > a, good = goodUp ? up : !up; return `<span class="${good ? "green" : "gold"}">${up ? "▲" : "▼"} ${Math.abs(Math.round(v - a))}${unit}</span>`; };
   const kpi = (label, val, sub) => `<div class="kpi"><div class="kpi-l">${label}</div><div class="kpi-v">${val}</div><div class="kpi-s">${sub || "&nbsp;"}</div></div>`;
   const hasHk = Object.keys(S.hk || {}).length > 0;
+  const rd = readiness(), draft = getTodayDraft(), dDay = plan.days[draft.dayIdx] || day;
   const strip = hasHk ? `<div class="card dspan12 kpistrip">
-      <div class="kpistrip-h"><h3>Apple Watch <span class="dim small">· yesterday vs your 30-day normal</span></h3>${readinessCard() ? '<span class="small gold"><b>Recovery low today</b></span>' : ""}</div>
+      <div class="kpistrip-h"><h3>Apple Watch <span class="dim small">· yesterday vs your 30-day normal</span></h3>${rd.low ? `<span class="small gold"><b>Recovery low (${rd.score}) — Today adapted</b></span>` : rd.strong ? `<span class="small green"><b>Recovery strong (${rd.score})</b></span>` : ""}</div>
       <div class="kpis">
         ${kpi("Steps", y.steps != null ? y.steps.toLocaleString() : "—", y.steps != null ? delta(y.steps, "steps", "", true) : "")}
         ${kpi("Move", y.kcal != null ? Math.round(y.kcal) + '<small> kcal</small>' : "—", y.kcal != null ? delta(y.kcal, "kcal", "", true) : "")}
@@ -1303,9 +1374,13 @@ function renderDash(){
   <div class="dgrid">
     <div class="dspan5">${coachCard(true)}</div>
     <div class="card dspan4">
-      <div class="exhead"><h3>Next · ${esc(day.name)}</h3><span class="dim small">${doneToday ? '<span class="green">trained today ✓</span>' : day.exercises.length + " exercises"}</span></div>
-      ${day.exercises.map(s => { const ex = EXBY[s.ex] || { n: s.ex, u: null }; return `<div class="exline"><span>${esc(ex.n)}</span><span class="dim">${ex.u === "time" ? s.lo + "–" + s.hi + "m" : s.sets + "×" + s.lo + "–" + s.hi}</span></div>`; }).join("") || '<p class="dim small">No exercises in this day yet.</p>'}
-      <button class="btn full blue-btn" style="margin-top:12px" onclick="tab='today';syncTabs();startWorkout(${dayIdx})">Start workout</button>
+      <div class="exhead"><h3>Next · ${esc(dDay.name)}</h3><span class="dim small">${doneToday ? '<span class="green">trained today ✓</span>' : draft.exercises.length + " exercises" + (draft.mode !== "full" ? ` · <span class="gold">${draft.mode}</span>` : "")}</span></div>
+      ${draft.mode !== "full" ? `<div class="adapt-banner ${draft.mode === "light" ? "light" : ""}" style="margin-bottom:8px;padding:7px 9px;font-size:.78rem"><b>${draft.mode === "recovery" ? "Recovery mode:" : "Express:"}</b> ${esc(draft.summary || "")}</div>` : ""}
+      ${draft.exercises.map(s => { const ex = EXBY[s.ex] || { n: s.ex, u: null }; return `<div class="exline"><span>${esc(ex.n)}</span><span class="dim">${ex.u === "time" ? s.lo + "–" + s.hi + "m" : s.sets + "×" + s.lo + "–" + s.hi}</span></div>`; }).join("") || '<p class="dim small">No exercises in this day yet.</p>'}
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn full blue-btn" onclick="tab='today';syncTabs();startWorkout(${draft.dayIdx}, true)">Start workout</button>
+        <button class="btn ghost small-btn" onclick="tab='today';todayEditMode=true;syncTabs();render()">✎ Edit</button>
+      </div>
     </div>
     <div class="card dspan3">
       <h3>Food today</h3>
@@ -1316,10 +1391,12 @@ function renderDash(){
     </div>
     ${strip}
     <div class="card dspan6"><h3>Consistency <span class="dim small">· sessions per week vs ${S.profile.days}/wk target</span></h3>
-      <canvas id="dashadh" width="640" height="150"></canvas>
+      <canvas id="dashadh" class="hkcv" height="164"></canvas>
+      <div class="chart-readout" id="dashadh-tip"><span>Green = weekly target met · hover or tap any bar</span></div>
     </div>
     <div class="card dspan6"><h3>Training volume <span class="dim small">· lb lifted per week</span></h3>
-      <canvas id="dashvol" width="640" height="150"></canvas>
+      <canvas id="dashvol" class="hkcv" height="164"></canvas>
+      <div class="chart-readout" id="dashvol-tip"><span>Total working + warm-up volume · hover or tap any bar</span></div>
     </div>
     <div class="card dspan4"><h3>${muscTotal > 0 ? "Sets this week" : "Planned sets / week"} <span class="dim small">· target 10–20 per muscle</span></h3>
       ${(() => { const src = muscTotal > 0 ? musc : plannedSetsByMuscle(); return Object.values(src).some(v => v > 0) ? MUSCLE_ORDER.map(mus => { const v = Math.round((src[mus] || 0) * 10) / 10; const col = v >= 10 && v <= 20 ? "var(--green)" : "var(--gold)"; return `<div class="mrow"><span>${mus}</span><div class="dbar-t"><div style="width:${Math.min(100, v / 20 * 100)}%;background:${col}"></div></div><b style="color:${col}">${v}</b></div>`; }).join("") : '<p class="dim small">No sets planned yet.</p>'; })()}
@@ -1334,28 +1411,56 @@ function renderDash(){
     ${insightsPanel("dspan12")}
   </div>
   <div id="chartmodal"></div>`;
-  drawBars("dashvol", weeks.map(w => w.vol), weeks.map(w => w.label));
+  drawBars("dashvol", weeks.map(w => w.vol), weeks.map(w => w.label), { tipId: "dashvol-tip", unit: " lb" });
   drawAdherence("dashadh", adh);
 }
-// Consistency bars with a target reference line
+// Consistency bars with gradient fills, target pill line, and interactive hover/tap readout
 function drawAdherence(id, adh){
   const c = document.getElementById(id); if (!c || !adh.length) return;
-  const col = chartColors(), x = c.getContext("2d"), W = c.width, H = c.height;
-  const dark = document.documentElement.getAttribute("data-theme") === "dark";
-  const green = dark ? "#79C69B" : "#2F6E4A";
-  const tgt = adh[0].target || 1, max = Math.max(tgt, ...adh.map(a => a.done)) || 1;
-  x.clearRect(0, 0, W, H);
-  const bw = Math.min(46, (W - 20) / adh.length - 8);
-  adh.forEach((a, i) => {
-    const h = Math.max(2, (a.done / max) * (H - 34));
-    const px = 10 + i * ((W - 20) / adh.length) + ((W - 20) / adh.length - bw) / 2;
-    x.fillStyle = a.target && a.done >= a.target ? green : col.bar;
-    x.beginPath(); x.roundRect(px, H - 20 - h, bw, h, 4); x.fill();
-    x.fillStyle = col.label; x.font = "10px sans-serif"; x.textAlign = "center";
-    x.fillText(a.label, px + bw / 2, H - 6); x.fillText(a.done, px + bw / 2, H - 25 - h);
-  });
-  const ty = H - 20 - (tgt / max) * (H - 34);
-  x.strokeStyle = col.line; x.setLineDash([4, 3]); x.lineWidth = 1.5; x.beginPath(); x.moveTo(8, ty); x.lineTo(W - 8, ty); x.stroke(); x.setLineDash([]);
+  const draw = (hiIdx) => {
+    const t = fitCanvas(c), { x, W, H, bar, ink, dim, green, grid, surf } = t;
+    const tgt = adh[0].target || 1, max = Math.max(tgt + 1, ...adh.map(a => a.done)) || 1;
+    const L = 12, R = 12, T = 22, B = 24, pw = W - L - R, ph = H - T - B, base = T + ph;
+    const slot = pw / adh.length, bw = Math.max(10, Math.min(40, slot - 10));
+    const y = v => base - (v / max) * ph;
+    // subtle horizontal grid
+    x.strokeStyle = grid; x.lineWidth = 1; x.globalAlpha = 0.5;
+    x.beginPath(); x.moveTo(L, base + 0.5); x.lineTo(W - R, base + 0.5); x.stroke();
+    x.globalAlpha = 1;
+    // target line + pill
+    const ty = y(tgt);
+    x.setLineDash([4, 4]); x.strokeStyle = dim; x.globalAlpha = 0.65; x.lineWidth = 1.25;
+    x.beginPath(); x.moveTo(L, ty); x.lineTo(W - R, ty); x.stroke(); x.setLineDash([]); x.globalAlpha = 1;
+    drawPillLabel(x, "goal " + tgt + "/wk", W - R - 2, ty - 11, "right", surf, dim, grid);
+    // bars
+    adh.forEach((a, i) => {
+      const px = L + i * slot + (slot - bw) / 2, h = Math.max(a.done ? 5 : 2, base - y(a.done));
+      const hit = a.target && a.done >= a.target;
+      const col = hit ? green : bar;
+      const g = x.createLinearGradient(0, base - h, 0, base);
+      g.addColorStop(0, col);
+      g.addColorStop(1, col + "66");
+      x.fillStyle = g;
+      x.globalAlpha = hiIdx != null && hiIdx !== i ? 0.5 : 1;
+      x.beginPath(); x.roundRect(px, base - h, bw, h, [6, 6, 0, 0]); x.fill();
+      if (hiIdx === i) { x.strokeStyle = ink; x.lineWidth = 1.5; x.stroke(); }
+      x.globalAlpha = 1;
+      x.fillStyle = hiIdx === i ? ink : dim; x.font = (hiIdx === i ? "700 " : "600 ") + "10.5px Onest, -apple-system, sans-serif"; x.textAlign = "center";
+      x.fillText(String(a.done), px + bw / 2, base - h - 5);
+      x.fillStyle = hiIdx === i ? ink : dim; x.font = "10px Onest, -apple-system, sans-serif";
+      x.fillText(a.label, px + bw / 2, H - 7);
+    });
+  };
+  draw(null);
+  const tip = document.getElementById(id + "-tip");
+  const show = ev => {
+    const rect = c.getBoundingClientRect(), px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+    const i = Math.max(0, Math.min(adh.length - 1, Math.floor((px - 12) / ((rect.width - 24) / adh.length))));
+    const a = adh[i]; draw(i);
+    if (tip && a) tip.innerHTML = `<span><b style="color:var(--text)">Week of ${a.label}</b> · <b style="color:var(--text)">${a.done} / ${a.target}</b> sessions</span><span class="${a.done >= a.target ? "green" : "gold"}" style="font-weight:700">${a.done >= a.target ? "Target met ✓" : `${a.target - a.done} short`}</span>`;
+  };
+  c.onclick = show; c.onmousemove = show; c.ontouchstart = show;
+  c.onmouseleave = () => draw(null);
 }
 
 /* ---- Onboarding ---- */
@@ -1524,14 +1629,245 @@ function phoneStrip(){
   const tile = (lab, val, sub, cls) => `<div class="ps-tile"><div class="ps-lab">${lab}</div><div class="ps-val ${cls || ""}">${val}</div><div class="ps-sub">${sub}</div></div>`;
   return `<div class="phonestrip">${tile("Weight", wv, wsub)}${tile("Protein", `${Math.round(n.p)} / ${tp} g`, pHit ? "Target hit" : `${Math.round(tp - n.p)} g left`, pHit ? "green" : "")}${tile("This Week", `${done} / ${goal}`, done >= goal ? "Goal met" : "sessions", done >= goal ? "green" : "")}</div>`;
 }
+/* ---- Today's recovery-aligned workout & inline editor ---- */
+let todayEditMode = false;
+function cloneSlot(s){ return { ex: s.ex, sets: s.sets, lo: s.lo, hi: s.hi, rest: s.rest, ...(s.rpe ? { rpe: s.rpe } : {}), ...(s.ss ? { ss: s.ss } : {}) }; }
+function adaptDayExercises(day, mode){
+  const orig = (day.exercises || []).map(cloneSlot);
+  if (mode === "full" || !orig.length) return { exercises: orig, skipped: [], summary: null };
+  const acc = setsByMuscle7();
+  const maxEx = mode === "light" ? 4 : 5;
+  const seenMus = new Set();
+  const scored = orig.map((s, idx) => {
+    const ex = EXBY[s.ex] || {};
+    const isTime = ex.u === "time";
+    const isComp = COMPOUND.has(ex.p);
+    const ld = loadFor(s.ex, acc);
+    const prim = (musclesFor(s.ex)[0] || [])[0] || "";
+    const firstForMus = prim && !seenMus.has(prim);
+    if (prim) seenMus.add(prim);
+    let prio = (isComp ? 40 : 15) + (firstForMus ? 20 : 0) - (ld && ld.n >= 16 ? 25 : 0) - (isTime ? 10 : 0) - idx * 0.5;
+    return { s, idx, prio, highVol: !!(ld && ld.high) };
+  });
+  let keepIdx;
+  if (orig.length > maxEx) {
+    keepIdx = new Set(scored.slice().sort((a, b) => b.prio - a.prio).slice(0, maxEx).map(x => x.idx));
+  } else {
+    // Even on shorter days, drop optional high-7d-volume accessories in recovery/light mode if we keep at least 3 moves
+    const dropable = scored.filter(x => x.highVol && !COMPOUND.has((EXBY[x.s.ex] || {}).p));
+    keepIdx = new Set(orig.map((_, i) => i));
+    for (const d of dropable) { if (keepIdx.size > 3) keepIdx.delete(d.idx); }
+  }
+  const exercises = [], skipped = [];
+  orig.forEach((s, i) => {
+    if (!keepIdx.has(i)) { skipped.push(s); return; }
+    const ex = EXBY[s.ex] || {};
+    const adj = cloneSlot(s);
+    if (ex.u !== "time") {
+      if (mode === "light") {
+        adj.sets = Math.min(adj.sets || 3, 2);
+        adj.rpe = 7;
+      } else {
+        if ((adj.sets || 3) >= 3) adj.sets = Math.max(2, (adj.sets || 3) - 1);
+        adj.rpe = Math.min(adj.rpe || 7.5, 7.5);
+      }
+      delete adj.ss; // avoid broken superset pairs when trimmed
+    } else if (mode === "light") {
+      adj.lo = Math.max(10, Math.round((adj.lo || 15) * 0.7));
+      adj.hi = Math.max(adj.lo, Math.round((adj.hi || 20) * 0.7));
+    }
+    exercises.push(adj);
+  });
+  const parts = [];
+  if (skipped.length) parts.push(`trimmed ${orig.length} → ${exercises.length} exercises`);
+  if (mode === "light") parts.push("2 sets each · RPE 7 · ~85% load");
+  else parts.push("−1 set on multi-set lifts · RPE 7.5 · hold/ease weights");
+  return { exercises, skipped, summary: parts.join(" · ") };
+}
+function getTodayDraft(){
+  const plan = S.plan, td = today();
+  const defIdx = plan.nextDay % plan.days.length;
+  const rd = readiness();
+  if (S.todayDraft && S.todayDraft.date === td && S.todayDraft.dayIdx >= 0 && S.todayDraft.dayIdx < plan.days.length) {
+    return S.todayDraft;
+  }
+  const day = plan.days[defIdx];
+  const mode = rd.recommendedMode || "full";
+  const ad = adaptDayExercises(day, mode);
+  S.todayDraft = { date: td, dayIdx: defIdx, mode, exercises: ad.exercises, skipped: ad.skipped, summary: ad.summary, customized: false };
+  return S.todayDraft;
+}
+function setTodayMode(mode){
+  const cur = getTodayDraft();
+  const day = S.plan.days[cur.dayIdx];
+  const ad = adaptDayExercises(day, mode);
+  S.todayDraft = { date: today(), dayIdx: cur.dayIdx, mode, exercises: ad.exercises, skipped: ad.skipped, summary: ad.summary, customized: false };
+  save(); render();
+}
+function selectTodayDay(di){
+  const day = S.plan.days[di]; if (!day) return;
+  const rd = readiness();
+  const mode = rd.recommendedMode || "full";
+  const ad = adaptDayExercises(day, mode);
+  S.todayDraft = { date: today(), dayIdx: di, mode, exercises: ad.exercises, skipped: ad.skipped, summary: ad.summary, customized: false };
+  todayEditMode = false;
+  save(); render();
+  const card = document.getElementById("today-workout-card");
+  if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+  toast("Switched today to " + day.name);
+}
+function toggleTodayEdit(){ todayEditMode = !todayEditMode; render(); }
+function todayStepSets(si, delta){
+  const dr = getTodayDraft(), s = dr.exercises[si]; if (!s) return;
+  s.sets = Math.max(1, Math.min(10, (s.sets || 3) + delta));
+  dr.customized = true; save(); render();
+}
+function todayMoveEx(si, delta){
+  const dr = getTodayDraft(), list = dr.exercises, ni = si + delta;
+  if (ni < 0 || ni >= list.length) return;
+  [list[si], list[ni]] = [list[ni], list[si]];
+  dr.customized = true; save(); render();
+}
+function todayRemoveEx(si){
+  const dr = getTodayDraft();
+  if (dr.exercises.length <= 1) return toast("Keep at least one exercise");
+  const [rem] = dr.exercises.splice(si, 1);
+  dr.skipped = dr.skipped || [];
+  dr.skipped.push(rem);
+  dr.customized = true; save(); render();
+}
+function todayRestoreEx(ki){
+  const dr = getTodayDraft();
+  if (!dr.skipped || !dr.skipped[ki]) return;
+  const [restored] = dr.skipped.splice(ki, 1);
+  dr.exercises.push(restored);
+  dr.customized = true; save(); render();
+  toast("Added back: " + (EXBY[restored.ex] ? EXBY[restored.ex].n : restored.ex));
+}
+function todaySwapOpen(si){
+  const dr = getTodayDraft(), s = dr.exercises[si]; if (!s) return;
+  const cur = EXBY[s.ex] || { n: s.ex, p: "custom" };
+  const alts = (cur.p === "cardio" || cur.p === "custom" ? EX.filter(e => e.p === "cardio" || e.p === "custom") : poolFor(S.profile.equip).filter(e => e.p === cur.p)).filter(e => e.id !== cur.id);
+  const pickAllBtn = `<button class="btn ghost small-btn" style="margin-bottom:10px" onclick="openExercisePicker(EX, id => todayDoSwap(${si}, id), { title: 'Swap ${esc(cur.n)} for any exercise' })">Browse all exercises…</button>`;
+  document.getElementById("swapmodal").innerHTML = `<div class="modal" onclick="if(event.target===this)this.parentNode.innerHTML=''">
+    <div class="inner"><h3 style="margin-bottom:6px">Swap ${esc(cur.n)}</h3>
+    <p class="dim small" style="margin-bottom:10px">Same movement pattern (today only, unless you save to Plan).</p>
+    ${pickAllBtn}
+    <div class="swaplist">${alts.map(o => `<div class="card" onclick="todayDoSwap(${si},'${o.id}')"><b>${esc(o.n)}</b><div class="dim small">${esc(o.m)}</div></div>`).join("") || '<p class="dim small">No direct matches — tap Browse all exercises above.</p>'}</div></div></div>`;
+}
+function todayDoSwap(si, id){
+  const dr = getTodayDraft(); if (!dr.exercises[si]) return;
+  dr.exercises[si].ex = id;
+  dr.customized = true;
+  const sm = document.getElementById("swapmodal"); if (sm) sm.innerHTML = "";
+  save(); render(); toast("Swapped for today");
+}
+function todayAddOpen(){
+  const extraHTML = `
+    <div class="card" style="margin-bottom:12px">
+      <label style="margin-top:0">Or create your own (e.g. "Sled Push", "Mobility", "Pilates")</label>
+      <div style="display:flex;gap:8px;margin-top:4px"><input id="custom-name" placeholder="Exercise name"></div>
+      <div class="qopt" style="margin-top:8px">
+        <span class="pill on" id="cu-load" onclick="this.classList.add('on');document.getElementById('cu-time').classList.remove('on');document.getElementById('cu-muscle-row').style.display=''">weight × reps</span>
+        <span class="pill" id="cu-time" onclick="this.classList.add('on');document.getElementById('cu-load').classList.remove('on');document.getElementById('cu-muscle-row').style.display='none'">minutes (cardio)</span>
+      </div>
+      <label style="margin-top:8px">Mainly targets</label>
+      <div class="qopt" id="cu-muscle-row" style="margin-top:8px">${MUSCLE_ORDER.map((m, i) => `<span class="pill ${i===0?"on":""}" onclick="document.querySelectorAll('#cu-muscle-row .pill').forEach(p=>p.classList.remove('on'));this.classList.add('on')">${m}</span>`).join("")}</div>
+      <button class="btn small-btn" style="margin-top:6px" onclick="todayCreateCustom()">Create &amp; add</button>
+    </div>`;
+  openExercisePicker(EX, todayAddEx, {
+    title: "Add to today's workout",
+    subtitle: "Adds for today only — save to Plan anytime if you want to keep it.",
+    extraHTML
+  });
+}
+function todayCreateCustom(){
+  const name = document.getElementById("custom-name").value.trim();
+  if (!name) return toast("Give it a name");
+  const unit = document.getElementById("cu-time").classList.contains("on") ? "time" : "load";
+  const muscleEl = document.querySelector("#cu-muscle-row .pill.on");
+  if (unit !== "time" && !muscleEl) return toast("Pick the muscle it mainly targets");
+  const c = addCustomExercise(name, unit, muscleEl ? muscleEl.textContent : null);
+  todayAddEx(c.id);
+}
+function todayAddEx(id){
+  const dr = getTodayDraft(), ex = EXBY[id]; if (!ex) return;
+  const g = GOALS[S.profile.goal] || GOALS.general;
+  const isTime = ex.u === "time";
+  const slot = isTime
+    ? { ex: id, sets: 1, lo: 10, hi: 25, rest: 0 }
+    : { ex: id, sets: dr.mode === "light" ? 2 : g.accessory[0], lo: g.accessory[1], hi: g.accessory[2], rest: REST.accessory, ...(dr.mode === "recovery" ? { rpe: 7.5 } : dr.mode === "light" ? { rpe: 7 } : {}) };
+  dr.exercises.push(slot);
+  dr.customized = true;
+  const sm = document.getElementById("swapmodal"); if (sm) sm.innerHTML = "";
+  save(); render(); toast("Added " + ex.n + " to today");
+}
+function todayEditSlot(si){
+  const dr = getTodayDraft(), s = dr.exercises[si]; if (!s) return;
+  const ex = EXBY[s.ex] || { n: s.ex }, isTime = ex.u === "time";
+  document.getElementById("swapmodal").innerHTML = `<div class="modal" onclick="if(event.target===this)this.parentNode.innerHTML=''">
+    <div class="inner">
+      <h3 style="margin-bottom:4px">${esc(ex.n)}</h3>
+      <p class="dim small" style="margin-bottom:10px">Edit for today's session</p>
+      ${isTime ? `<div class="row2"><div><label style="margin-top:0">Min minutes</label><input id="te-lo" type="number" inputmode="numeric" value="${s.lo || 10}"></div><div><label style="margin-top:0">Max minutes</label><input id="te-hi" type="number" inputmode="numeric" value="${s.hi || 20}"></div></div>`
+        : `<div class="row3"><div><label style="margin-top:0">Sets</label><input id="te-sets" type="number" inputmode="numeric" min="1" max="10" value="${s.sets || 3}"></div>
+            <div><label style="margin-top:0">Min reps</label><input id="te-lo" type="number" inputmode="numeric" min="1" max="50" value="${s.lo || 8}"></div>
+            <div><label style="margin-top:0">Max reps</label><input id="te-hi" type="number" inputmode="numeric" min="1" max="50" value="${s.hi || 12}"></div></div>
+           <div class="row2"><div><label>Rest (sec)</label><input id="te-rest" type="number" inputmode="numeric" step="15" value="${s.rest || 120}"></div>
+            <div><label>Target RPE</label><input id="te-rpe" type="number" inputmode="decimal" min="6" max="10" step="0.5" placeholder="e.g. 8" value="${s.rpe || ""}"></div></div>`}
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <button class="btn blue-btn full" onclick="todaySaveSlot(${si})">Save</button>
+        <button class="btn ghost full" onclick="document.getElementById('swapmodal').innerHTML=''">Cancel</button>
+      </div>
+    </div></div>`;
+}
+function todaySaveSlot(si){
+  const dr = getTodayDraft(), s = dr.exercises[si]; if (!s) return;
+  const ex = EXBY[s.ex] || {};
+  s.lo = Math.max(1, Number(document.getElementById("te-lo").value) || 8);
+  s.hi = Math.max(s.lo, Number(document.getElementById("te-hi").value) || s.lo);
+  if (ex.u !== "time") {
+    s.sets = Math.max(1, Math.min(10, Math.round(Number(document.getElementById("te-sets").value) || 3)));
+    s.rest = Math.max(30, Math.min(360, Math.round(Number(document.getElementById("te-rest").value) || 120)));
+    const rpeVal = Number(document.getElementById("te-rpe").value);
+    if (rpeVal >= 6 && rpeVal <= 10) s.rpe = rpeVal; else delete s.rpe;
+  }
+  dr.customized = true;
+  document.getElementById("swapmodal").innerHTML = "";
+  save(); render(); toast("Updated for today");
+}
+function todaySaveToPlan(){
+  const dr = getTodayDraft(), day = S.plan.days[dr.dayIdx]; if (!day) return;
+  if (!confirm(`Save these ${dr.exercises.length} exercises permanently to “${day.name}” in your Plan?`)) return;
+  day.exercises = dr.exercises.map(cloneSlot);
+  dr.skipped = []; dr.customized = false; dr.mode = "full"; dr.summary = null;
+  todayEditMode = false;
+  save(); render(); toast("Saved to Plan");
+}
+function todayResetDraft(){
+  const dr = getTodayDraft();
+  S.todayDraft = null;
+  todayEditMode = false;
+  // Re-initialize for same dayIdx
+  selectTodayDay(dr.dayIdx);
+}
 function renderToday(){
   if (S.active) return renderWorkout();
   const plan = S.plan;
-  const dayIdx = plan.nextDay % plan.days.length;
-  const day = plan.days[dayIdx];
+  const draft = getTodayDraft();
+  const dayIdx = draft.dayIdx;
+  const baseDay = plan.days[dayIdx];
+  const viewDay = { name: baseDay.name, exercises: draft.exercises };
+  const rd = readiness();
   const doneToday = trainLogs().find(l => l.date === today()), anyToday = S.logs.filter(l => l.date === today());
   const offerStrong = S.profile && S.profile.goal !== "strong" && !S.strongDismissed;
   const showCardio = cardioGoalOn();
+  const estMin = dayMinutes(viewDay);
+  const modeMeta = {
+    recovery: { label: "Recovery", sub: rd.low ? "Recommended" : "Lighter load" },
+    full: { label: "Full Plan", sub: !rd.low ? "Recommended" : `${baseDay.exercises.length} moves` },
+    light: { label: "Express", sub: "~25 min" }
+  };
   V.innerHTML = `
   <h1>Today</h1>
   ${pendingShare ? sharedPlanBannerHTML() : ""}
@@ -1545,13 +1881,50 @@ function renderToday(){
   ${anyToday.length ? workoutSummaryCard(anyToday) : ""}
   ${S.tune && S.tune.msgs && S.tune.msgs.length ? `<div class="card" style="border-color:var(--blue)"><b class="blue">Plan updated from your last session</b><div class="dim small" style="margin-top:5px;line-height:1.6">${S.tune.msgs.map(esc).join("<br>")}</div><button class="btn ghost small-btn" style="margin-top:10px" onclick="S.tune=null;save();render()">Got it</button></div>` : ""}
   ${(() => { const stalledNow = [...new Set(S.plan.days.flatMap(d => d.exercises.map(e => e.ex)))].filter(id => EXBY[id] && EXBY[id].inc > 0 && stalled(id)); return stalledNow.length >= 3 ? `<div class="card" style="border-color:var(--gold)"><b class="gold">Deload week suggested</b><div class="dim small">${stalledNow.length} lifts have stalled for 3 straight sessions (${stalledNow.slice(0, 3).map(id => EXBY[id].n).join(", ")}${stalledNow.length > 3 ? "…" : ""}). Run them 10% lighter this week to recover, then build back up. Lighter targets are already filled in.</div></div>` : ""; })()}
-  <div class="card">
-    <div class="exhead"><h3>${esc(day.name)}</h3><span class="dim small">${day.exercises.length} exercises</span></div>
-    ${(() => { const dm = dayMuscles(day); return dm.primary.length ? `<div class="dim small" style="margin-bottom:8px"><b>Targets:</b> ${dm.primary.join(", ")}${dm.secondary.length ? ` · also ${dm.secondary.join(", ")}` : ""}</div>` : ""; })()}
-    ${(() => { const acc = setsByMuscle7(), hi = [...new Set(day.exercises.map(s => loadFor(s.ex, acc)).filter(x => x && x.high).map(x => `${x.mus.toLowerCase()} (${x.n} sets)`))]; return hi.length ? `<div class="small gold" style="margin-bottom:8px;line-height:1.5"><b>High 7-day volume:</b> ${hi.join(", ")}. You can skip exercises marked optional today.</div>` : ""; })()}
-    ${day.exercises.map(s => { const ex = EXBY[s.ex] || { n: s.ex }; const ld = loadFor(s.ex); return `<div class="exline"><span>${esc(ex.n)}${ld && ld.high ? ' <span class="gold small" style="font-weight:700">· optional today</span>' : ex.m ? ` <span class="dim small">· ${esc(ex.m)}</span>` : ""}</span><span class="dim">${ex.u === "time" ? s.lo + "–" + s.hi + " min" : s.sets + "×" + s.lo + "–" + s.hi + (s.rpe ? " @" + s.rpe : "")}</span></div>`; }).join("")}
+  <div class="card" id="today-workout-card">
+    <div class="exhead" style="align-items:center">
+      <div>
+        <h3 style="margin:0">${esc(baseDay.name)}</h3>
+        <div class="dim small">${draft.exercises.length} exercise${draft.exercises.length === 1 ? "" : "s"} · ~${estMin} min${draft.customized ? ' · <span class="blue">edited</span>' : ""}</div>
+      </div>
+      <button class="btn ${todayEditMode ? "blue-btn" : "ghost"} small-btn" onclick="toggleTodayEdit()">${todayEditMode ? "Done" : "✎ Edit"}</button>
+    </div>
+    <div class="modeseg" role="tablist" aria-label="Workout intensity mode">
+      ${["recovery", "full", "light"].map(m => `<button type="button" class="${draft.mode === m ? "on" : ""}" onclick="setTodayMode('${m}')">${modeMeta[m].label}<span class="msub">${modeMeta[m].sub}</span></button>`).join("")}
+    </div>
+    ${draft.mode !== "full" ? `<div class="adapt-banner ${draft.mode === "light" ? "light" : ""}"><b>${draft.mode === "recovery" ? "Adapted for recovery:" : "Express session:"}</b> ${esc(draft.summary || "Scaled down to protect recovery.")}</div>` : ""}
+    ${(() => { const dm = dayMuscles(viewDay); return dm.primary.length ? `<div class="dim small" style="margin-bottom:8px"><b>Targets:</b> ${dm.primary.join(", ")}${dm.secondary.length ? ` · also ${dm.secondary.join(", ")}` : ""}</div>` : ""; })()}
+    ${(() => { const acc = setsByMuscle7(), hi = [...new Set(draft.exercises.map(s => loadFor(s.ex, acc)).filter(x => x && x.high).map(x => `${x.mus.toLowerCase()} (${x.n} sets)`))]; return hi.length && draft.mode === "full" ? `<div class="small gold" style="margin-bottom:8px;line-height:1.5"><b>High 7-day volume:</b> ${hi.join(", ")}. Tap Edit to trim optional moves.</div>` : ""; })()}
+    ${todayEditMode ? draft.exercises.map((s, si) => {
+      const ex = EXBY[s.ex] || { n: s.ex, u: null };
+      const isTime = ex.u === "time";
+      return `<div class="edrow">
+        <div class="edrow-main">
+          <div class="edrow-name">${esc(ex.n)}</div>
+          <div class="edrow-sub" style="cursor:pointer;color:var(--blue)" onclick="todayEditSlot(${si})">${isTime ? `${s.lo}–${s.hi} min` : `${s.lo}–${s.hi} reps${s.rpe ? ` · RPE ${s.rpe}` : ""}`} ✎</div>
+        </div>
+        ${!isTime ? `<div class="stepper"><button type="button" onclick="todayStepSets(${si},-1)">−</button><span>${s.sets}s</span><button type="button" onclick="todayStepSets(${si},1)">+</button></div>` : ""}
+        <div class="edact">
+          ${si > 0 ? `<button type="button" class="edbtn" title="Move up" onclick="todayMoveEx(${si},-1)">↑</button>` : ""}
+          ${si < draft.exercises.length - 1 ? `<button type="button" class="edbtn" title="Move down" onclick="todayMoveEx(${si},1)">↓</button>` : ""}
+          <button type="button" class="edbtn swap" title="Swap exercise" onclick="todaySwapOpen(${si})">⇄</button>
+          <button type="button" class="edbtn del" title="Remove for today" onclick="todayRemoveEx(${si})">×</button>
+        </div>
+      </div>`;
+    }).join("") : draft.exercises.map((s, si) => {
+      const ex = EXBY[s.ex] || { n: s.ex };
+      const ld = loadFor(s.ex);
+      return `<div class="exline"><span>${esc(ex.n)}${ld && ld.high && draft.mode === "full" ? ' <span class="gold small" style="font-weight:700">· high vol</span>' : ex.m ? ` <span class="dim small">· ${esc(ex.m)}</span>` : ""}</span><span class="dim" style="white-space:nowrap">${ex.u === "time" ? s.lo + "–" + s.hi + " min" : s.sets + "×" + s.lo + "–" + s.hi + (s.rpe ? " @" + s.rpe : "")}</span></div>`;
+    }).join("")}
+    ${todayEditMode ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+      <button class="btn ghost small-btn" onclick="todayAddOpen()">＋ Add exercise</button>
+      ${draft.customized ? `<button class="btn ghost small-btn" onclick="todaySaveToPlan()">Save edits to Plan</button><button class="btn ghost small-btn" onclick="todayResetDraft()">Reset</button>` : ""}
+    </div>` : ""}
+    ${draft.skipped && draft.skipped.length ? `<details class="more" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border)"><summary class="small dim">Skipped today (${draft.skipped.length}) · tap to restore</summary>
+      <div style="margin-top:6px">${draft.skipped.map((s, ki) => { const ex = EXBY[s.ex] || { n: s.ex }; return `<div class="exline" style="align-items:center"><span class="dim">${esc(ex.n)} <span class="small">(${s.sets}×${s.lo}–${s.hi})</span></span><button class="btn ghost small-btn" style="padding:4px 10px;font-size:.76rem" onclick="todayRestoreEx(${ki})">＋ Add back</button></div>`; }).join("")}</div>
+    </details>` : ""}
     ${doneToday ? `<div class="dim small" style="margin-top:10px;line-height:1.5">Already trained today. A second session still counts as <b>one training day</b>${showCardio ? ", and any cardio still counts toward your weekly goal" : ""}.</div>` : ""}
-    <button class="btn full blue-btn" style="margin-top:12px" onclick="startWorkout(${dayIdx})">${doneToday ? "Start a second session" : "Start workout"}</button>
+    <button class="btn full blue-btn" style="margin-top:12px" onclick="startWorkout(${dayIdx}, true)">${doneToday ? "Start a second session" : draft.mode === "recovery" ? "Start recovery workout" : draft.mode === "light" ? "Start express workout" : "Start workout"}</button>
   </div>
   ${showCardio ? (() => { const ws0 = weekStartOf(today()), c = cardioWeek(ws0, shiftDate(ws0, 6)), done = c.iv.length >= COACH.ivWeek;
     return `<div class="card" style="display:flex;align-items:center;gap:12px;cursor:pointer${done ? "" : ";border-color:var(--blue)"}" onclick="ivSoloOpen()"><div style="flex:1"><b>${done ? "4×4 intervals done this week" : "4×4 intervals · ~30 min"}</b><div class="dim small">${done ? "Tap to log another session." : "Guided interval timer for VO₂ max. Run it any day, including rest days."}</div></div><span class="blue" style="font-weight:700">Start →</span></div>
@@ -1561,8 +1934,9 @@ function renderToday(){
           <button class="btn ghost small-btn" onclick="ivSoloOpen()">Guided 4×4 intervals</button>
           <button class="btn ghost small-btn" onclick="quickWalkOpen()">Log a quick walk</button>
         </div></details>`}
-  <h2>Or jump to another day</h2>
-  ${plan.days.map((d, i) => i === dayIdx ? "" : `<div class="card daycard" onclick="startWorkout(${i})"><b>${esc(d.name)}</b> <span class="dim small">· ${d.exercises.length} exercises · tap to start</span></div>`).join("")}`;
+  <h2>Or switch to another day</h2>
+  ${plan.days.map((d, i) => i === dayIdx ? "" : `<div class="card daycard" style="display:flex;justify-content:space-between;align-items:center;gap:8px" onclick="selectTodayDay(${i})"><div><b>${esc(d.name)}</b> <span class="dim small">· ${d.exercises.length} exercises</span></div><span class="blue small" style="font-weight:700;white-space:nowrap">Preview →</span></div>`).join("")}
+  <div id="swapmodal"></div>`;
 }
 /* Morning weigh-in: first thing on Today until it's logged. */
 function weighInCard(){
@@ -1582,7 +1956,7 @@ function bedtimeText(){
 function switchToStrong(){
   if (!confirm("Rebuild your plan as Strong & Lean (5 days, 60 min, full gym)? Your logged workouts and progress are kept.")) return;
   Object.assign(S.profile, { goal: "strong", days: 5, duration: 60, equip: "gym" });
-  S.plan = generatePlan(S.profile); S.tune = null;
+  S.plan = generatePlan(S.profile); S.tune = null; S.todayDraft = null;
   save(); toast("Strong & Lean plan ready"); render();
 }
 function streakText(){
@@ -1593,13 +1967,17 @@ function streakText(){
   const week = sessionsBetween(weekStartOf(today()), today()); // same Mon–Sun week the coach grades
   return `${week}/${S.profile.days} this week` + (streak > 1 ? ` · trained ${streak} days in a row 🔥` : "");
 }
-function startWorkout(dayIdx){
+function startWorkout(dayIdx, useDraft){
   const day = S.plan.days[dayIdx];
-  if (!day.exercises.length) { tab = "plan"; syncTabs(); render(); return toast("Add exercises to this day first"); }
+  const draft = useDraft && S.todayDraft && S.todayDraft.date === today() && S.todayDraft.dayIdx === dayIdx ? S.todayDraft : null;
+  const mode = draft ? draft.mode : (readiness().recommendedMode || "full");
+  const list = draft ? draft.exercises : adaptDayExercises(day, mode).exercises;
+  if (!list.length) { tab = "plan"; syncTabs(); render(); return toast("Add exercises to this day first"); }
+  todayEditMode = false;
   S.active = {
-    dayIdx, date: today(), start: Date.now(),
-    entries: day.exercises.map(s => {
-      const sug = suggestFor(s.ex, s.lo, s.hi, s.rpe);
+    dayIdx, date: today(), start: Date.now(), mode,
+    entries: list.map(s => {
+      const sug = suggestFor(s.ex, s.lo, s.hi, s.rpe, mode);
       const le = lastEntry(s.ex);
       const w = sug && sug.w ? sug.w : (le ? Math.max(...le.sets.map(x => x.w || 0)) : "");
       const tex = EXBY[s.ex]; const tr = tex && tex.u === "time" ? s.lo : s.hi; // pre-fill the target reps/mins to aim for
@@ -1642,19 +2020,22 @@ function renderWorkout(){
   const a = S.active;
   const day = S.plan.days[a.dayIdx];
   if (a.cur === undefined || a.cur === null) a.cur = 0;
-  if (entryDone(a.entries[a.cur] || { sets: [] }) ) { const n = nextIncomplete(a); if (n >= 0) a.cur = n; }
+  if (a.cur >= a.entries.length) a.cur = Math.max(0, a.entries.length - 1);
+  if (!a.editCur && entryDone(a.entries[a.cur] || { sets: [] })) { const n = nextIncomplete(a); if (n >= 0) a.cur = n; }
   const mins = Math.floor(activeElapsedMs(a) / 60000);
   const isPaused = !!a.pauseAt;
   const doneCount = a.entries.filter(entryDone).length;
   const group = groupOf(a, a.cur);
   const isSS = group.length > 1;
+  const mode = a.mode || "full";
 
   const exCard = (ei, ssTag) => {
     const en = a.entries[ei];
     const ex = EXBY[en.ex];
     const last = lastEntry(en.ex);
-    const sug = suggestFor(en.ex, en.lo, en.hi, en.rpeT);
+    const sug = suggestFor(en.ex, en.lo, en.hi, en.rpeT, mode);
     const isTime = ex && ex.u === "time";
+    const step = INC(ex) || (isKg() ? 2.5 : 5);
     return `<div class="card" style="border-color:var(--pink)">
       ${ssTag ? `<div class="small" style="color:var(--blue);font-weight:800;letter-spacing:.04em">${ssTag}</div>` : ""}
       <div class="exhead"><h3>${esc(ex.n)}</h3><span class="dim small">${isTime ? en.lo + "–" + en.hi + " min" : en.lo + "–" + en.hi + " reps"}</span></div>
@@ -1666,7 +2047,7 @@ function renderWorkout(){
       ${isTime
         ? (last ? `<div class="lastinfo">Last (${last.date.slice(5)}): ${last.sets.map(s => s.r + " min" + (s.lv != null ? " @ " + s.lv : "") + (s.iv ? " · " + (IV_PRESETS[s.iv] ? IV_PRESETS[s.iv].name.split(" ·")[0] : s.iv) : "")).join(" · ")}${lastLevel(en.ex) != null ? `. Beat level ${lastLevel(en.ex)} on the hard parts if it felt doable.` : ""}</div>` : "")
         : last ? `<div class="lastinfo">Last (${last.date.slice(5)}): ${last.sets.map(s => `${s.w || "bw"}×${s.r}`).join(" · ")}</div>` : `<div class="lastinfo">${ex.e === "bw" ? `First time: as many clean reps as you can, up to ${en.hi}. Past ${en.hi} on every set, add weight.` : `First time — pick a weight you could do ~${en.hi + 2} reps with, stop at ${en.hi}`}</div>`}
-      ${sug ? `<div class="suggest" ${sug.deload ? 'style="color:var(--red)"' : ""}>▲ ${esc(sug.text)}</div>` : ""}
+      ${sug ? `<div class="suggest" ${sug.deload ? 'style="color:var(--red)"' : sug.recovery ? 'style="color:var(--gold)"' : ""}>▲ ${esc(sug.text)}</div>` : ""}
       ${wuRowsHTML(en, ex, ei)}
       ${(() => { const w0 = Number(en.sets[0] && en.sets[0].w); const pl = BARBELL.has(en.ex) ? platesFor(w0) : null; return pl ? `<div class="small dim" style="margin-bottom:6px">🏋️ ${w0} lb = ${pl}</div>` : ""; })()}
       ${isTime ? `<div class="small dim" style="display:grid;grid-template-columns:34px 1fr 1fr 44px;gap:8px;margin-bottom:2px"><span></span><span>minutes</span><span>level / speed on hard parts</span><span></span></div>` : ""}
@@ -1682,14 +2063,19 @@ function renderWorkout(){
         <input type="number" inputmode="numeric" placeholder="reps" value="${st.r}" oninput="setVal(${ei},${si},'r',this.value)">
         <button class="chk ${st.done ? "done" : ""}" onclick="toggleSet(${ei},${si})">✓</button>
       </div>`).join("")}
+      ${!isTime && ex.e !== "bw" ? `<div class="wtstep" style="margin:4px 0 8px">
+        <span class="dim small">Quick wt:</span>
+        <button type="button" onclick="nudgeWeight(${ei},${-step})">−${step}</button>
+        <button type="button" onclick="nudgeWeight(${ei},${step})">+${step}</button>
+        ${en.sets.length > 1 ? `<button type="button" onclick="copySet1Weight(${ei})" title="Copy set 1 weight to remaining sets">fill all</button>` : ""}
+      </div>` : ""}
       ${rpeOn() && !isTime ? `<div class="small dim" style="margin:8px 0 3px">Effort — reps left in the tank on your hardest set:</div>
       <div class="qopt">${[[10, "0 · max"], [9, "1"], [8, "2"], [7, "3"], [6, "4+"]].map(([v, l]) => `<span class="pill ${en.rpe === v ? "on" : ""}" onclick="setRpe(${ei},${v})">${l}</span>`).join("")}</div>` : ""}
       ${isTime ? `<button class="btn blue-btn full" style="margin:6px 0 8px" onclick="openIntervals(${ei})">▶ Guided cardio: intervals or steady</button>` : ""}
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
         <button class="btn ghost small-btn" onclick="addSet(${ei})">+ set</button>
         <button class="btn ghost small-btn" onclick="dropSet(${ei})">− set</button>
-        ${!isTime && ex.e !== "bw" && en.sets.length > 1 ? `<button class="btn ghost small-btn" onclick="copySet1Weight(${ei})" title="Copy set 1 weight to all remaining sets">fill wt</button>` : ""}
-        <button class="btn ghost small-btn" onclick="openSwap(${ei})">swap</button>
+        <button class="btn ghost small-btn" onclick="openSwap(${ei})">⇄ swap</button>
         <button class="btn ghost small-btn" onclick="activeRemoveEx(${ei})">remove</button>
       </div>
     </div>`;
@@ -1697,7 +2083,7 @@ function renderWorkout(){
 
   const queue = a.entries.map((en, i) => ({ en, i }))
     .filter(({ en, i }) => !group.includes(i) && !entryDone(en));
-  const doneList = a.entries.map((en, i) => ({ en, i })).filter(({ en }) => entryDone(en));
+  const doneList = a.entries.map((en, i) => ({ en, i })).filter(({ en, i }) => entryDone(en) && !group.includes(i));
   const missing = missingMuscleTargets(a.entries);
 
   V.innerHTML = `
@@ -1705,25 +2091,76 @@ function renderWorkout(){
     <h1>${esc(day.name)}</h1>
     <span style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap">
       <span class="dim small">${mins}m · ${doneCount}/${a.entries.length}</span>
+      <span class="pill" style="margin:0;padding:4px 10px;font-size:.76rem" onclick="openLineupEditor()">✎ Lineup</span>
       <span class="pill ${isPaused ? "on" : ""}" style="margin:0;padding:4px 10px;font-size:.76rem" onclick="toggleWorkoutPause()">${isPaused ? "▶ Resume" : "❚❚ Pause"}</span>
     </span>
   </div>
+  ${mode !== "full" ? `<div class="adapt-banner ${mode === "light" ? "light" : ""}" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b>${mode === "recovery" ? "Recovery mode active" : "Express mode active"}</b> · lighter targets, no forced PRs</span><button class="btn ghost small-btn" style="padding:4px 10px;font-size:.75rem;white-space:nowrap" onclick="setActiveMode('full')">Switch to Full</button></div>` : ""}
   ${isPaused ? `<div class="card igbanner" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>Workout paused</b><div class="dim small">Clock stopped at ${mins}m. Tap Resume or check off a set when you're back.</div></div><button class="btn blue-btn small-btn" onclick="toggleWorkoutPause()">▶ Resume</button></div>` : ""}
   ${isSS ? `<p class="dim small" style="margin-bottom:8px">Superset: alternate — one set of each, then rest. No rest between the pair.</p>` : ""}
   ${group.map((gi, k) => exCard(gi, isSS ? "⇄ SUPERSET " + String.fromCharCode(65 + k) : null)).join("")}
-  ${queue.length ? `<h2>Up next <span class="dim small" style="font-weight:400">· machine taken? tap any exercise to do it now</span></h2>` : ""}
-  ${queue.map(({ en, i }) => { const ex = EXBY[en.ex]; return `<div class="card daycard" onclick="jumpToExercise(${i})">
-    <b>${esc(ex.n)}</b> <span class="dim small">· ${en.sets.length}×${en.lo}–${en.hi}${en.ss ? " · superset pair" : ""}</span>
-    <span style="float:right;color:var(--blue);font-weight:700">do now →</span></div>`; }).join("")}
-  ${doneList.length ? `<h2 class="dim">Completed</h2>` + doneList.map(({ en }) => { const ex = EXBY[en.ex]; return `<div class="exline"><span>✓ ${esc(ex.n)}</span><span class="dim small">${(en.wu || []).map(x => "W " + x.w + "×" + x.r).concat(en.sets.filter(s => s.done).map(s => (s.w || "bw") + "×" + s.r)).join(" · ")}</span></div>`; }).join("") : ""}
+  ${queue.length ? `<h2>Up next <span class="dim small" style="font-weight:400">· tap to jump, or swap / skip</span></h2>` : ""}
+  ${queue.map(({ en, i }) => { const ex = EXBY[en.ex]; return `<div class="card daycard" style="display:flex;align-items:center;gap:8px;padding:12px 14px" onclick="jumpToExercise(${i})">
+    <div style="flex:1;min-width:0"><b>${esc(ex.n)}</b> <span class="dim small">· ${en.sets.length}×${en.lo}–${en.hi}${en.ss ? " · superset" : ""}</span></div>
+    <span class="edact" onclick="event.stopPropagation()">
+      <button type="button" class="edbtn swap" title="Swap" onclick="openSwap(${i})">⇄</button>
+      <button type="button" class="edbtn del" title="Remove" onclick="activeRemoveEx(${i})">×</button>
+    </span>
+    <span style="color:var(--blue);font-weight:700;font-size:.84rem;white-space:nowrap">go →</span></div>`; }).join("")}
+  ${doneList.length ? `<h2 class="dim">Completed <span class="dim small" style="font-weight:400">· tap to edit</span></h2>` + doneList.map(({ en, i }) => { const ex = EXBY[en.ex]; return `<div class="exline" style="cursor:pointer" onclick="jumpToExercise(${i}, true)"><span>✓ ${esc(ex.n)}</span><span class="dim small">${(en.wu || []).map(x => "W " + x.w + "×" + x.r).concat(en.sets.filter(s => s.done).map(s => (s.w || "bw") + "×" + s.r)).join(" · ")} <span class="blue">✎</span></span></div>`; }).join("") : ""}
   ${missing.length ? `<div class="card" style="margin-top:14px"><b class="small">Not yet hit today</b><div class="dim small" style="margin-top:4px">${missing.join(" · ")}</div></div>` : `<div class="card" style="margin-top:14px"><b class="small">All muscle groups covered today 🗿</b></div>`}
   <button class="btn full ghost" style="margin-top:8px" onclick="activeAddOpen()">＋ Add exercise to this workout</button>
   <button class="btn full" style="margin-top:8px" onclick="finishWorkout()">Finish workout ✓</button>
   <button class="btn full danger" style="margin-top:8px" onclick="cancelWorkout()">Discard</button>
   <div id="swapmodal"></div>`;
 }
-function jumpToExercise(i){
-  S.active.cur = i; save(); render();
+function nudgeWeight(ei, delta){
+  const sets = S.active && S.active.entries[ei] && S.active.entries[ei].sets;
+  if (!sets) return;
+  sets.forEach(s => { if (!s.done) { const cur = Number(s.w) || 0; s.w = Math.max(0, Math.round((cur + delta) * 10) / 10); } });
+  save(); render();
+}
+function setActiveMode(mode){
+  if (!S.active) return;
+  S.active.mode = mode;
+  save(); render(); toast(mode === "full" ? "Switched to Full intensity" : "Switched to " + mode + " mode");
+}
+function openLineupEditor(){
+  const a = S.active; if (!a) return;
+  const rows = a.entries.map((en, i) => {
+    const ex = EXBY[en.ex] || { n: en.ex };
+    const done = entryDone(en);
+    return `<div class="edrow">
+      <div class="edrow-main">
+        <div class="edrow-name">${done ? "✓ " : i === a.cur ? "▶ " : ""}${esc(ex.n)}</div>
+        <div class="edrow-sub">${en.sets.length} sets · ${en.lo}–${en.hi} ${ex.u === "time" ? "min" : "reps"}</div>
+      </div>
+      <div class="edact">
+        ${i > 0 ? `<button type="button" class="edbtn" onclick="activeMoveEx(${i},-1)">↑</button>` : ""}
+        ${i < a.entries.length - 1 ? `<button type="button" class="edbtn" onclick="activeMoveEx(${i},1)">↓</button>` : ""}
+        <button type="button" class="edbtn swap" onclick="openSwap(${i})">⇄</button>
+        <button type="button" class="edbtn del" onclick="activeRemoveEx(${i});openLineupEditor()">×</button>
+      </div>
+    </div>`;
+  }).join("");
+  document.getElementById("swapmodal").innerHTML = `<div class="modal" onclick="if(event.target===this)this.parentNode.innerHTML=''">
+    <div class="inner">
+      <div class="exhead"><h3 style="margin:0">Edit today's lineup</h3><button class="btn ghost small-btn" onclick="document.getElementById('swapmodal').innerHTML=''">Done</button></div>
+      <p class="dim small" style="margin-bottom:8px">Reorder, swap, or remove exercises without losing logged sets.</p>
+      ${rows}
+      <button class="btn blue-btn full" style="margin-top:12px" onclick="activeAddOpen()">＋ Add exercise</button>
+    </div></div>`;
+}
+function activeMoveEx(ei, delta){
+  const a = S.active; if (!a) return;
+  const ni = ei + delta;
+  if (ni < 0 || ni >= a.entries.length) return;
+  [a.entries[ei], a.entries[ni]] = [a.entries[ni], a.entries[ei]];
+  if (a.cur === ei) a.cur = ni; else if (a.cur === ni) a.cur = ei;
+  save(); render(); openLineupEditor();
+}
+function jumpToExercise(i, forceEdit){
+  S.active.cur = i; S.active.editCur = !!forceEdit; save(); render();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function setVal(ei, si, k, v){ S.active.entries[ei].sets[si][k] = v === "" ? "" : Number(v); save(); }
@@ -1820,14 +2257,22 @@ function dropSet(ei){ const s = S.active.entries[ei].sets; if (s.length > 1) s.p
 function openSwap(ei){
   const cur = EXBY[S.active.entries[ei].ex];
   const opts = (cur.p === "cardio" || cur.p === "custom" ? EX.filter(e => e.p === "cardio" || e.p === "custom") : poolFor(S.profile.equip).filter(e => e.p === cur.p)).filter(e => e.id !== cur.id);
+  const pickAllBtn = `<button class="btn ghost small-btn" style="margin-bottom:10px" onclick="openExercisePicker(EX, id => doSwap(${ei}, id), { title: 'Swap ${esc(cur.n)} for any exercise' })">Browse all exercises…</button>`;
   document.getElementById("swapmodal").innerHTML = `<div class="modal" onclick="if(event.target===this)this.parentNode.innerHTML=''">
-    <div class="inner"><h3 style="margin-bottom:10px">Swap ${esc(cur.n)} for:</h3>
-    <div class="swaplist">${opts.map(o => `<div class="card" onclick="doSwap(${ei},'${o.id}')"><b>${esc(o.n)}</b><div class="dim small">${esc(o.m)}</div></div>`).join("") || '<p class="dim">No alternatives for this equipment.</p>'}</div></div></div>`;
+    <div class="inner"><h3 style="margin-bottom:8px">Swap ${esc(cur.n)} for:</h3>
+    ${pickAllBtn}
+    <div class="swaplist">${opts.map(o => `<div class="card" onclick="doSwap(${ei},'${o.id}')"><b>${esc(o.n)}</b><div class="dim small">${esc(o.m)}</div></div>`).join("") || '<p class="dim small">No direct alternatives — tap Browse all exercises above.</p>'}</div></div></div>`;
 }
 function doSwap(ei, id){
-  S.active.entries[ei].ex = id;
-  S.active.entries[ei].sets.forEach(s => { s.w = ""; s.done = false; });
-  save(); render();
+  const a = S.active, en = a.entries[ei];
+  en.ex = id;
+  const sug = suggestFor(id, en.lo, en.hi, en.rpeT, a.mode || "full");
+  const le = lastEntry(id);
+  const w = sug && sug.w ? sug.w : (le ? Math.max(...le.sets.map(x => x.w || 0)) : "");
+  en.sets.forEach(s => { s.w = w === "" ? "" : w; s.done = false; });
+  delete en.wr; delete en.wrEdited; delete en.wu;
+  const sm = document.getElementById("swapmodal"); if (sm) sm.innerHTML = "";
+  save(); render(); toast("Swapped to " + (EXBY[id] ? EXBY[id].n : id));
 }
 function finishWorkout(){
   const a = S.active;
@@ -1838,7 +2283,7 @@ function finishWorkout(){
   const tune = autoProgress(a.dayIdx, trained);
   if (tune.length) S.tune = { date: today(), msgs: tune };
   if (a.dayIdx === S.plan.nextDay % S.plan.days.length) S.plan.nextDay++;
-  S.active = null; save(); stopRest();
+  S.active = null; S.todayDraft = null; save(); stopRest();
   toast(tune.length ? "Logged 🗿 · plan auto-tuned" : "Logged 🗿"); render();
 }
 function cancelWorkout(){ if (confirm("Discard this workout?")) { S.active = null; save(); stopRest(); render(); } }
@@ -2152,8 +2597,8 @@ function renderProgress(){
         <div style="height:6px;background:var(--bg2);border-radius:4px;overflow:hidden;margin-top:3px;position:relative"><div style="height:100%;width:${Math.min(100, v / 20 * 100)}%;background:${col}"></div><div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--dim);opacity:.5"></div></div></div>`;
     }).join("") : (mView === "this" ? '<p class="dim small">No sets yet this week.</p>' : '<p class="dim small">No sets logged in that period.</p>')}</div>`;
   const goalN = (S.profile && S.profile.days) || 4, wkNow = weeks[weeks.length - 1], wkPrev = weeks[weeks.length - 2], kfmt = v => v >= 1000 ? (v / 1000).toFixed(1) + "k" : String(v);
-  const cVol = `<div class="card"><h3>Workouts per week <span class="dim small">· goal ${goalN}</span></h3>${weeks.length ? `<canvas id="volchart" class="hkcv" height="160"></canvas>
-    <p class="dim small" style="margin-top:6px;line-height:1.5">Green = goal hit. This week so far: <b>${wkNow.n} of ${goalN}</b>.${wkPrev ? ` Weight lifted last week: <b>${kfmt(wkPrev.vol)} lb</b>${weeks.length > 2 && weeks[weeks.length - 3].vol ? ` (week before: ${kfmt(weeks[weeks.length - 3].vol)})` : ""}.` : ""}</p>` : '<p class="dim small">Log workouts to see your weeks.</p>'}</div>`;
+  const cVol = `<div class="card"><h3>Workouts per week <span class="dim small">· goal ${goalN}</span></h3>${weeks.length ? `<canvas id="volchart" class="hkcv" height="168"></canvas>
+    <div class="chart-readout" id="volchart-tip"><span>Green = goal hit · This week: <b style="color:var(--text)">${wkNow.n}/${goalN}</b>${wkPrev ? ` · Last wk: <b style="color:var(--text)">${kfmt(wkPrev.vol)} lb</b>` : ""}</span><span class="dim">hover/tap bars</span></div>` : '<p class="dim small">Log workouts to see your weeks.</p>'}</div>`;
   const planIds = [...new Set(((S.plan && S.plan.days) || []).flatMap(d => d.exercises.map(e => e.ex)))].filter(id => EXBY[id] && EXBY[id].u !== "time");
   const liftIds = planIds.length ? planIds : prRows.map(([id]) => id);
   const groupOf = id => { const e = EXBY[id], m = e.m || ""; switch (e.p) { case "pushH": case "pushV": return "Push"; case "pullH": case "pullV": return "Pull"; case "shoulders": return /Trap/i.test(m) || /face/i.test(id) ? "Pull" : "Push"; case "arms": return /Tri/i.test(m) ? "Push" : "Pull"; case "core": return "Core"; default: return "Legs"; } };
@@ -2277,18 +2722,19 @@ function exChart(exId){
       ${!isTime && prVal > 0 ? `<button class="btn blue-btn small-btn" style="margin-bottom:10px" onclick="openPRShare('${exId}')">📤 Share PR card</button>` : ""}
       ${sug ? `<div class="suggest" ${sug.deload ? 'style="color:var(--red)"' : ""}>▲ Next session: ${esc(sug.text)}</div>` : ""}
       ${stalled(exId) ? '<div class="small" style="color:var(--red);margin-bottom:6px">Stalled — a lighter reset is suggested next session.</div>' : ""}
-      <h3 style="margin:12px 0 4px;font-size:.95rem">${isTime ? "Minutes per session" : "Estimated 1RM per session"}</h3>
-      ${series.length > 1 ? '<canvas id="exchart" width="520" height="160"></canvas>' : '<p class="dim small">One session so far — the trend line appears after your next.</p>'}
+      <h3 style="margin:12px 0 4px;font-size:.95rem">${isTime ? "Minutes per session" : "Estimated 1RM progression"}</h3>
+      ${series.length > 1 ? `<canvas id="exchart" class="hkcv" height="175"></canvas><div class="chart-readout" id="exchart-tip"><span>Gold ring = all-time PR · hover or tap any point</span></div>` : '<p class="dim small">One session so far — the trend line appears after your next.</p>'}
       <h3 style="margin:14px 0 4px;font-size:.95rem">${isTime ? "Minutes" : "Volume"} per session <span class="dim small">${isTime ? "" : "(lb lifted)"}</span></h3>
-      <canvas id="exvol" width="520" height="150"></canvas>
+      <canvas id="exvol" class="hkcv" height="155"></canvas>
+      <div class="chart-readout" id="exvol-tip"><span>Hover or tap any bar for session details</span></div>
       <h3 style="margin:14px 0 6px;font-size:.95rem">Every session</h3>
       <table><thead><tr><th>Date</th><th>${isTime ? "Minutes" : "Sets (wt×reps)"}</th><th class="num">${isTime ? "min" : "e1RM"}</th></tr></thead><tbody>
       ${[...hist].reverse().map(h => `<tr><td>${h.date.slice(5)}</td><td class="small">${h.sets.map(s => isTime ? (s.r + "m") : ((s.w || "bw") + "×" + s.r)).join(" · ")}</td><td class="num gold">${isTime ? h.topMin : Math.round(h.e1rm)}</td></tr>`).join("")}
       </tbody></table>`
       : '<p class="dim small">No sessions logged for this lift yet. Do it once and its progress page fills in.</p>'}
     </div></div>`;
-  if (series.length > 1) drawLine("exchart", series);
-  if (vols.length) drawBars("exvol", vols, labels);
+  if (series.length > 1) drawLine("exchart", series, { labels, prIdx, unit: isTime ? " min" : " lb", tipId: "exchart-tip", hist, isTime });
+  if (vols.length) drawBars("exvol", vols, labels, { tipId: "exvol-tip", unit: isTime ? " min" : " lb" });
 }
 function weeklyVolume(logs){
   const byWeek = {};
@@ -2310,52 +2756,217 @@ function weeklyWorkouts(){
   }
   return out.slice(-10);
 }
+/* ---- Shared editorial chart primitives ---- */
+function drawPillLabel(x, text, px, py, align, bg, fg, border){
+  x.save();
+  x.font = "600 9.5px Onest, -apple-system, sans-serif";
+  const tw = x.measureText(text).width, pw = tw + 12, ph = 16;
+  const rx = align === "right" ? px - pw : align === "center" ? px - pw / 2 : px;
+  const ry = py - ph / 2;
+  x.fillStyle = bg; x.strokeStyle = border; x.lineWidth = 1;
+  x.beginPath(); x.roundRect(rx, ry, pw, ph, 8); x.fill(); x.stroke();
+  x.fillStyle = fg; x.textAlign = "center"; x.textBaseline = "middle";
+  x.fillText(text, rx + pw / 2, py + 0.5);
+  x.restore();
+}
+function drawSmoothPath(x, pts){
+  if (!pts.length) return;
+  x.moveTo(pts[0][0], pts[0][1]);
+  if (pts.length === 2) { x.lineTo(pts[1][0], pts[1][1]); return; }
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+    const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
+    const cp1y = p1[1] + (p2[1] - p0[1]) / 6;
+    const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
+    const cp2y = p2[1] - (p3[1] - p1[1]) / 6;
+    // clamp control point Y between adjacent points to prevent overshoot
+    const loY = Math.min(p1[1], p2[1]), hiY = Math.max(p1[1], p2[1]);
+    x.bezierCurveTo(cp1x, Math.max(loY, Math.min(hiY, cp1y)), cp2x, Math.max(loY, Math.min(hiY, cp2y)), p2[0], p2[1]);
+  }
+}
 function drawWeeks(id, weeks, goal){
   const c = document.getElementById(id); if (!c || !weeks.length) return;
-  const { x, W, H, bar, ink, dim } = fitCanvas(c), cs = getComputedStyle(document.documentElement), green = cs.getPropertyValue("--green").trim() || "#2e7d4f";
-  const max = Math.max(goal, ...weeks.map(w => w.n)) || 1, top = 18, base = H - 22, slot = (W - 20) / weeks.length, bw = Math.min(34, slot - 8), y = v => base - (v / max) * (base - top);
-  x.font = "10px Onest, -apple-system, sans-serif"; x.textAlign = "center";
-  weeks.forEach((w, i) => {
-    const px = 10 + i * slot + (slot - bw) / 2, h = Math.max(w.n ? 3 : 1.5, base - y(w.n));
-    x.globalAlpha = w.now && w.n < goal ? 0.45 : 1; x.fillStyle = w.n >= goal ? green : bar; x.beginPath(); x.roundRect(px, base - h, bw, h, [4, 4, 0, 0]); x.fill(); x.globalAlpha = 1;
-    x.fillStyle = ink; x.font = "600 10px Onest, -apple-system, sans-serif"; x.fillText(String(w.n), px + bw / 2, base - h - 4);
-    x.fillStyle = dim; x.font = (w.now ? "600 " : "") + "10px Onest, -apple-system, sans-serif"; x.fillText(w.now ? "Now" : w.label, px + bw / 2, H - 7);
-  });
-  x.strokeStyle = dim; x.setLineDash([4, 4]); x.lineWidth = 1; x.beginPath(); x.moveTo(6, y(goal)); x.lineTo(W - 6, y(goal)); x.stroke(); x.setLineDash([]);
-  x.fillStyle = dim; x.textAlign = "right"; x.fillText("goal " + goal, W - 6, y(goal) - 4);
+  const kfmt = v => v >= 1000 ? (v / 1000).toFixed(1) + "k" : String(v);
+  const draw = (hiIdx) => {
+    const { x, W, H, bar, ink, dim, green, grid, surf } = fitCanvas(c);
+    const max = Math.max(goal + 1, ...weeks.map(w => w.n)) || 1;
+    const L = 12, R = 12, T = 22, B = 24, pw = W - L - R, ph = H - T - B, base = T + ph;
+    const slot = pw / weeks.length, bw = Math.max(10, Math.min(36, slot - 8));
+    const y = v => base - (v / max) * ph;
+    // subtle horizontal baseline
+    x.strokeStyle = grid; x.lineWidth = 1; x.globalAlpha = 0.55;
+    x.beginPath(); x.moveTo(L, base + 0.5); x.lineTo(W - R, base + 0.5); x.stroke(); x.globalAlpha = 1;
+    // goal reference line
+    const gy = y(goal);
+    x.setLineDash([4, 4]); x.strokeStyle = dim; x.globalAlpha = 0.65; x.lineWidth = 1.25;
+    x.beginPath(); x.moveTo(L, gy); x.lineTo(W - R, gy); x.stroke(); x.setLineDash([]); x.globalAlpha = 1;
+    drawPillLabel(x, "goal " + goal, W - R - 2, gy - 11, "right", surf, dim, grid);
+    // bars
+    weeks.forEach((w, i) => {
+      const px = L + i * slot + (slot - bw) / 2, h = Math.max(w.n ? 5 : 2, base - y(w.n));
+      const col = w.n >= goal ? green : bar;
+      const g = x.createLinearGradient(0, base - h, 0, base);
+      g.addColorStop(0, col); g.addColorStop(1, col + "58");
+      x.fillStyle = g;
+      x.globalAlpha = hiIdx != null ? (hiIdx === i ? 1 : 0.45) : (w.now && w.n < goal ? 0.65 : 1);
+      x.beginPath(); x.roundRect(px, base - h, bw, h, [6, 6, 0, 0]); x.fill();
+      if (hiIdx === i) { x.strokeStyle = ink; x.lineWidth = 1.5; x.stroke(); }
+      x.globalAlpha = 1;
+      x.fillStyle = hiIdx === i ? ink : (w.n >= goal ? green : ink); x.font = "700 10.5px Onest, -apple-system, sans-serif"; x.textAlign = "center";
+      x.fillText(String(w.n), px + bw / 2, base - h - 5);
+      x.fillStyle = w.now || hiIdx === i ? ink : dim; x.font = (w.now || hiIdx === i ? "700 " : "") + "10px Onest, -apple-system, sans-serif";
+      x.fillText(w.now ? "Now" : w.label, px + bw / 2, H - 7);
+    });
+  };
+  draw(null);
+  const tip = document.getElementById(id + "-tip");
+  const show = ev => {
+    const rect = c.getBoundingClientRect(), px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+    const i = Math.max(0, Math.min(weeks.length - 1, Math.floor((px - 12) / ((rect.width - 24) / weeks.length))));
+    const w = weeks[i]; draw(i);
+    if (tip && w) tip.innerHTML = `<span><b style="color:var(--text)">${w.now ? "This week" : "Week of " + w.label}</b> · <b style="color:var(--text)">${w.n}/${goal}</b> workouts${w.vol ? ` · ${kfmt(w.vol)} lb lifted` : ""}</span><span class="${w.n >= goal ? "green" : "gold"}" style="font-weight:700">${w.n >= goal ? "Goal hit ✓" : (w.now ? "In progress" : `${goal - w.n} short`)}</span>`;
+  };
+  c.onclick = show; c.onmousemove = show; c.ontouchstart = show;
+  c.onmouseleave = () => draw(null);
 }
 function chartColors(){
   const dark = document.documentElement.getAttribute("data-theme") === "dark";
   return { bar: dark ? "#D8BC68" : "#C9A84C", line: dark ? "#E4DCCB" : "#1A2535", label: dark ? "#A6A192" : "#675D4F" };
 }
 function fitCanvas(c){
-  const dpr = window.devicePixelRatio || 1, H = +(c.dataset.h || (c.dataset.h = c.getAttribute("height") || 150)), W = c.clientWidth || +c.getAttribute("width") || 320;
+  const dpr = window.devicePixelRatio || 1, H = +(c.dataset.h || (c.dataset.h = c.getAttribute("height") || 160)), W = c.clientWidth || +c.getAttribute("width") || 320;
   c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); c.style.height = H + "px";
   const x = c.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
   const cs = getComputedStyle(document.documentElement);
-  return { x, W, H, bar: cs.getPropertyValue("--fill").trim(), ink: cs.getPropertyValue("--text").trim(), dim: cs.getPropertyValue("--dim").trim(), line: cs.getPropertyValue("--pink").trim() };
+  return {
+    x, W, H,
+    bar: cs.getPropertyValue("--fill").trim() || "#C9A84C",
+    ink: cs.getPropertyValue("--text").trim() || "#1F1D19",
+    dim: cs.getPropertyValue("--dim").trim() || "#665D50",
+    line: cs.getPropertyValue("--pink").trim() || "#1A2535",
+    green: cs.getPropertyValue("--green").trim() || "#266843",
+    blue: cs.getPropertyValue("--blue").trim() || "#3D5A73",
+    gold: cs.getPropertyValue("--gold").trim() || "#7A5D14",
+    grid: cs.getPropertyValue("--border").trim() || "#E2D9C9",
+    surf: cs.getPropertyValue("--card").trim() || "#FDFBF7"
+  };
 }
-function drawBars(id, vals, labels){
+function drawBars(id, vals, labels, opts){
   const c = document.getElementById(id); if (!c || !vals.length) return;
-  const { x, W, H, bar, ink, dim } = fitCanvas(c), max = Math.max(...vals) || 1, slot = (W - 20) / vals.length, bw = Math.min(40, slot - 8);
-  vals.forEach((v, i) => {
-    const h = Math.max(3, (v / max) * (H - 40)), px = 10 + i * slot + (slot - bw) / 2;
-    x.fillStyle = bar; x.beginPath(); x.roundRect(px, H - 22 - h, bw, h, [4, 4, 0, 0]); x.fill();
-    x.font = "10px Onest, -apple-system, sans-serif"; x.textAlign = "center";
-    x.fillStyle = dim; x.fillText(labels[i], px + bw / 2, H - 7);
-    if (i === vals.length - 1 || v === max) { x.fillStyle = ink; x.font = "600 10px Onest, -apple-system, sans-serif"; x.fillText(v >= 1000 ? (v / 1000).toFixed(1) + "k" : v, px + bw / 2, H - 27 - h); }
-  });
+  const o = opts || {}, kfmt = v => v >= 1000 ? (v / 1000).toFixed(1) + "k" : String(Math.round(v));
+  const draw = (hiIdx) => {
+    const { x, W, H, bar, ink, dim, grid } = fitCanvas(c);
+    const max = Math.max(...vals) || 1;
+    const L = 12, R = 12, T = 22, B = 24, pw = W - L - R, ph = H - T - B, base = T + ph;
+    const slot = pw / vals.length, bw = Math.max(8, Math.min(38, slot - 8));
+    // subtle horizontal gridlines
+    x.strokeStyle = grid; x.lineWidth = 1; x.globalAlpha = 0.45;
+    [0, 0.5, 1].forEach(f => { const yy = base - f * ph + 0.5; x.beginPath(); x.moveTo(L, yy); x.lineTo(W - R, yy); x.stroke(); });
+    x.globalAlpha = 1;
+    vals.forEach((v, i) => {
+      const h = Math.max(3, (v / max) * ph), px = L + i * slot + (slot - bw) / 2;
+      const g = x.createLinearGradient(0, base - h, 0, base);
+      g.addColorStop(0, bar); g.addColorStop(1, bar + "52");
+      x.fillStyle = g;
+      x.globalAlpha = hiIdx != null && hiIdx !== i ? 0.45 : 1;
+      x.beginPath(); x.roundRect(px, base - h, bw, h, [6, 6, 0, 0]); x.fill();
+      if (hiIdx === i) { x.strokeStyle = ink; x.lineWidth = 1.5; x.stroke(); }
+      x.globalAlpha = 1;
+      x.font = (hiIdx === i ? "700 " : "") + "10px Onest, -apple-system, sans-serif"; x.textAlign = "center";
+      x.fillStyle = hiIdx === i ? ink : dim;
+      if (vals.length <= 10 || i === 0 || i === vals.length - 1 || i % Math.ceil(vals.length / 6) === 0 || hiIdx === i) {
+        x.fillText(labels[i] || "", px + bw / 2, H - 7);
+      }
+      if (hiIdx === i || (hiIdx == null && (i === vals.length - 1 || v === max))) {
+        x.fillStyle = ink; x.font = "700 10px Onest, -apple-system, sans-serif";
+        x.fillText(kfmt(v), px + bw / 2, base - h - 6);
+      }
+    });
+  };
+  draw(null);
+  if (o.tipId) {
+    const tip = document.getElementById(o.tipId);
+    const show = ev => {
+      const rect = c.getBoundingClientRect(), px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+      const i = Math.max(0, Math.min(vals.length - 1, Math.floor((px - 12) / ((rect.width - 24) / vals.length))));
+      draw(i);
+      if (tip) tip.innerHTML = `<span><b style="color:var(--text)">${labels[i] || "#" + (i + 1)}</b></span><span><b style="color:var(--text)">${Math.round(vals[i]).toLocaleString()}${o.unit || ""}</b></span>`;
+    };
+    c.onclick = show; c.onmousemove = show; c.ontouchstart = show;
+    c.onmouseleave = () => draw(null);
+  }
 }
-function drawLine(id, vals){
+function drawLine(id, vals, opts){
   const c = document.getElementById(id); if (!c || vals.length < 2) return;
-  const { x, W, H, line, dim } = fitCanvas(c);
-  const min = Math.min(...vals), max = Math.max(...vals), rng = (max - min) || 1;
-  const px = i => 14 + (i / (vals.length - 1)) * (W - 28), py = v => 18 + (1 - (v - min) / rng) * (H - 40);
-  x.strokeStyle = line; x.lineWidth = 2.5; x.lineJoin = "round"; x.beginPath();
-  vals.forEach((v, i) => i ? x.lineTo(px(i), py(v)) : x.moveTo(px(i), py(v))); x.stroke();
-  x.fillStyle = line; vals.forEach((v, i) => { x.beginPath(); x.arc(px(i), py(v), 3, 0, 7); x.fill(); });
-  x.fillStyle = dim; x.font = "11px Onest, -apple-system, sans-serif"; x.textAlign = "left";
-  x.fillText(max + " lb", 14, 11); x.fillText(min + " lb", 14, H - 4);
+  const o = opts || {}, unit = o.unit || " lb";
+  const draw = (hiIdx) => {
+    const { x, W, H, line, dim, bar, grid, surf, ink } = fitCanvas(c);
+    const min0 = Math.min(...vals), max0 = Math.max(...vals), pad = Math.max(2, (max0 - min0) * 0.14);
+    const min = Math.floor(min0 - pad), max = Math.ceil(max0 + pad), rng = (max - min) || 1;
+    const L = 40, R = 14, T = 16, B = 24, pw = W - L - R, ph = H - T - B, base = T + ph;
+    const px = i => L + (i / (vals.length - 1)) * pw, py = v => T + (1 - (v - min) / rng) * ph;
+    // subtle horizontal gridlines & y labels
+    x.font = "10px Onest, -apple-system, sans-serif"; x.textAlign = "right"; x.strokeStyle = grid; x.lineWidth = 1;
+    for (let k = 0; k <= 3; k++) {
+      const v = min + (max - min) * (k / 3), yy = py(v);
+      x.globalAlpha = 0.5; x.setLineDash(k === 0 ? [] : [3, 3]);
+      x.beginPath(); x.moveTo(L, yy + 0.5); x.lineTo(W - R, yy + 0.5); x.stroke();
+      x.setLineDash([]); x.globalAlpha = 1;
+      x.fillStyle = dim; x.fillText(Math.round(v), L - 7, yy + 3);
+    }
+    const pts = vals.map((v, i) => [px(i), py(v)]);
+    // soft vertical area gradient under smooth curve
+    const grad = x.createLinearGradient(0, T, 0, base);
+    grad.addColorStop(0, line + "33");
+    grad.addColorStop(1, line + "00");
+    x.fillStyle = grad;
+    x.beginPath(); drawSmoothPath(x, pts);
+    x.lineTo(pts[pts.length - 1][0], base); x.lineTo(pts[0][0], base); x.closePath(); x.fill();
+    // smooth line
+    x.strokeStyle = line; x.lineWidth = 2.5; x.lineJoin = "round"; x.lineCap = "round";
+    x.beginPath(); drawSmoothPath(x, pts); x.stroke();
+    // crosshair if hovering
+    if (hiIdx != null && pts[hiIdx]) {
+      x.strokeStyle = dim; x.globalAlpha = 0.45; x.setLineDash([3, 3]); x.lineWidth = 1;
+      x.beginPath(); x.moveTo(pts[hiIdx][0], T); x.lineTo(pts[hiIdx][0], base); x.stroke();
+      x.setLineDash([]); x.globalAlpha = 1;
+    }
+    // data points + PR gold halo
+    pts.forEach(([cx, cy], i) => {
+      const isPR = o.prIdx === i, isHi = hiIdx === i;
+      if (isPR || isHi) {
+        x.fillStyle = (isPR ? bar : line) + "33";
+        x.beginPath(); x.arc(cx, cy, isHi ? 8 : 7, 0, 7); x.fill();
+      }
+      x.fillStyle = surf; x.beginPath(); x.arc(cx, cy, isHi ? 5 : 4, 0, 7); x.fill();
+      x.fillStyle = isPR ? bar : line; x.beginPath(); x.arc(cx, cy, isHi ? 3.8 : 2.8, 0, 7); x.fill();
+    });
+    // x-axis date labels
+    if (o.labels && o.labels.length) {
+      x.fillStyle = dim; x.font = "10px Onest, -apple-system, sans-serif";
+      [0, Math.floor((vals.length - 1) / 2), vals.length - 1].forEach((idx, k) => {
+        x.textAlign = k === 0 ? "left" : k === 2 ? "right" : "center";
+        x.fillText(o.labels[idx] || "", k === 0 ? L : k === 2 ? W - R : px(idx), H - 6);
+      });
+    }
+  };
+  draw(null);
+  if (o.tipId) {
+    const tip = document.getElementById(o.tipId);
+    const show = ev => {
+      const rect = c.getBoundingClientRect(), mx = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+      const frac = Math.max(0, Math.min(1, (mx - 40) / Math.max(1, rect.width - 54)));
+      const i = Math.round(frac * (vals.length - 1));
+      draw(i);
+      if (tip) {
+        const h = o.hist && o.hist[i];
+        const setsTxt = h ? h.sets.map(s => o.isTime ? (s.r + "m") : ((s.w || "bw") + "×" + s.r)).join(" · ") : "";
+        tip.innerHTML = `<span><b style="color:var(--text)">${o.labels ? o.labels[i] : "#" + (i + 1)}</b>${setsTxt ? ` · ${setsTxt}` : ""}</span><span><b style="color:var(--text)">${vals[i]}${unit}</b>${o.prIdx === i ? ' <span class="gold">★ PR</span>' : ""}</span>`;
+      }
+    };
+    c.onclick = show; c.onmousemove = show; c.ontouchstart = show;
+    c.onmouseleave = () => draw(null);
+  }
 }
 function logActivity(){
   const move = Number(document.getElementById("act-move").value) || 0;
@@ -3487,25 +4098,158 @@ function hkDays(n){ const out = []; for (let i = n; i >= 1; i--) { const d = shi
 function hkAvg(days, k){ const v = days.map(x => x.v[k]).filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; }
 function hkLatest(k){ const ks = Object.keys(S.hk || {}).sort().reverse(); for (const d of ks) if (S.hk[d][k] != null) return { d, v: S.hk[d][k] }; return null; }
 function fmtSleep(m){ if (m == null) return "—"; const h = Math.floor(m / 60), mm = Math.round(m % 60); return h + "h " + String(mm).padStart(2, "0") + "m"; }
-/* Recovery read for today: last night's sleep vs 7 h, and resting HR / HRV vs your own 30-day normal. */
+/* Unified recovery read for today: combines sleep, yesterday's fueling (protein & calories),
+   resting HR / HRV vs 30-day normal, and optional 1-tap daily energy check-in. */
+function setDailyCheckin(level){
+  S.checkins = S.checkins || {};
+  const td = today();
+  if (S.checkins[td] === level) delete S.checkins[td];
+  else S.checkins[td] = level;
+  // Reset today's auto-selected mode if the user hasn't manually customized today's workout
+  if (S.todayDraft && S.todayDraft.date === td && !S.todayDraft.customized) {
+    S.todayDraft = null;
+  }
+  save(); render();
+  toast(S.checkins[td] ? (level === "low" ? "Recovery mode activated for today's workout" : level === "strong" ? "High-energy mode set — full plan ready" : "Normal readiness set") : "Check-in cleared");
+}
 function readiness(){
-  if (!S.hk) return null;
-  const y = S.hk[shiftDate(today(), -1)] || {}, base = hkDays(30);
-  const rhrA = hkAvg(base, "rhr"), hrvA = hkAvg(base, "hrv"), flags = [];
-  if (y.sleep && y.sleep < 360) flags.push("only " + fmtSleep(y.sleep) + " of sleep");
-  if (y.rhr && rhrA && y.rhr >= rhrA + 5) flags.push("resting heart rate up " + Math.round(y.rhr - rhrA) + " bpm");
-  if (y.hrv && hrvA && y.hrv <= hrvA * 0.8) flags.push("HRV " + Math.round((1 - y.hrv / hrvA) * 100) + "% below normal");
-  if (!y.sleep && !y.rhr && !y.hrv) return null;
-  const good = [];
-  if (y.rhr && rhrA && y.rhr <= rhrA - 3) good.push("resting heart rate " + Math.round(rhrA - y.rhr) + " bpm below your average");
-  if (y.hrv && hrvA && y.hrv >= hrvA * 1.15) good.push("HRV " + Math.round((y.hrv / hrvA - 1) * 100) + "% above your average");
-  return { low: flags.length > 0, flags, y, strong: !flags.length && good.length > 0, good };
+  const yd = shiftDate(today(), -1), td = today();
+  const y = (S.hk && S.hk[yd]) || {}, base = S.hk ? hkDays(30) : [];
+  const rhrA = S.hk ? hkAvg(base, "rhr") : null, hrvA = S.hk ? hkAvg(base, "hrv") : null;
+  const flags = [], good = [], tags = [];
+  let score = 78, hasSignal = false, severe = false;
+
+  // 1. Sleep (Apple Health)
+  if (y.sleep != null) {
+    hasSignal = true;
+    if (y.sleep < 360) {
+      flags.push("only " + fmtSleep(y.sleep) + " of sleep");
+      tags.push({ cls: "warn", txt: "Sleep " + fmtSleep(y.sleep) });
+      score -= 28; severe = true;
+    } else if (y.sleep < 405) {
+      flags.push("short sleep (" + fmtSleep(y.sleep) + ")");
+      tags.push({ cls: "warn", txt: "Sleep " + fmtSleep(y.sleep) });
+      score -= 12;
+    } else if (y.sleep >= 420) {
+      good.push(fmtSleep(y.sleep) + " of sleep");
+      tags.push({ cls: "good", txt: "Sleep " + fmtSleep(y.sleep) });
+      score += 10;
+    } else {
+      tags.push({ cls: "", txt: "Sleep " + fmtSleep(y.sleep) });
+    }
+  }
+
+  // 2. Yesterday's diet / fueling (protein & calories)
+  const usesFood = hasCoach() || (S.nutrition || []).length > 0;
+  if (usesFood) {
+    const yn = dayNutrition(yd), t = effTargets(), dc = dayCal(yd);
+    const loggedRecent = (S.nutrition || []).some(x => x.date >= shiftDate(td, -7));
+    if (yn.n > 0) {
+      hasSignal = true;
+      const pPct = t.protein ? yn.p / t.protein : 1;
+      const cPct = dc.cal ? yn.cal / dc.cal : 1;
+      if (pPct < 0.72) {
+        flags.push("low protein yesterday (" + Math.round(yn.p) + "/" + t.protein + "g)");
+        tags.push({ cls: "warn", txt: "Protein " + Math.round(yn.p) + "g" });
+        score -= 18;
+      } else if (pPct >= 0.90) {
+        good.push("hit protein yesterday (" + Math.round(yn.p) + "g)");
+        tags.push({ cls: "good", txt: "Protein " + Math.round(yn.p) + "g" });
+        score += 7;
+      }
+      if (cPct < 0.68) {
+        flags.push("under-fueled yesterday (" + Math.round(yn.cal) + " kcal)");
+        tags.push({ cls: "warn", txt: "Fuel " + Math.round(yn.cal) + " kcal" });
+        score -= 16;
+      }
+    } else if (loggedRecent) {
+      hasSignal = true;
+      flags.push("no meals logged yesterday");
+      tags.push({ cls: "warn", txt: "No food logged yest." });
+      score -= 10;
+    }
+  }
+
+  // 3. Biometrics (RHR & HRV)
+  if (y.rhr && rhrA) {
+    hasSignal = true;
+    if (y.rhr >= rhrA + 5) {
+      flags.push("resting HR up " + Math.round(y.rhr - rhrA) + " bpm");
+      tags.push({ cls: "warn", txt: "RHR +" + Math.round(y.rhr - rhrA) + " bpm" });
+      score -= 20;
+    } else if (y.rhr <= rhrA - 3) {
+      good.push("resting HR " + Math.round(rhrA - y.rhr) + " bpm below avg");
+      tags.push({ cls: "good", txt: "RHR −" + Math.round(rhrA - y.rhr) + " bpm" });
+      score += 10;
+    }
+  }
+  if (y.hrv && hrvA) {
+    hasSignal = true;
+    if (y.hrv <= hrvA * 0.8) {
+      flags.push("HRV " + Math.round((1 - y.hrv / hrvA) * 100) + "% below normal");
+      tags.push({ cls: "warn", txt: "HRV −" + Math.round((1 - y.hrv / hrvA) * 100) + "%" });
+      score -= 22;
+    } else if (y.hrv >= hrvA * 1.15) {
+      good.push("HRV " + Math.round((y.hrv / hrvA - 1) * 100) + "% above avg");
+      tags.push({ cls: "good", txt: "HRV +" + Math.round((y.hrv / hrvA - 1) * 100) + "%" });
+      score += 12;
+    }
+  }
+
+  // 4. Manual 1-tap check-in override/signal
+  const manual = S.checkins && S.checkins[td] ? S.checkins[td] : null;
+  if (manual) {
+    hasSignal = true;
+    if (manual === "low") {
+      flags.push("you checked in low energy");
+      tags.push({ cls: "warn", txt: "Check-in: Low" });
+      score = Math.min(score - 22, 52); severe = true;
+    } else if (manual === "strong") {
+      good.push("feeling strong today");
+      tags.push({ cls: "good", txt: "Check-in: Strong" });
+      score = Math.max(score + 14, 88);
+    } else {
+      tags.push({ cls: "", txt: "Check-in: Normal" });
+    }
+  }
+
+  score = Math.max(15, Math.min(100, Math.round(score)));
+  const low = severe || flags.length >= 2 || score < 62;
+  const strong = !low && !flags.length && (score >= 85 || good.length >= 2);
+  const level = low ? "low" : strong ? "strong" : "normal";
+  const recommendedMode = low ? "recovery" : "full";
+  if (!hasSignal) return { score: 78, level: "normal", low: false, strong: false, flags: [], good: [], tags: [], y, manual: null, hasSignal: false, recommendedMode: "full" };
+  return { score, level, low, strong, flags, good, tags, y, manual, hasSignal: true, recommendedMode };
 }
 function readinessCard(){
-  const r = readiness(); if (!r) return "";
-  if (r.strong) return `<div class="card" style="border-color:var(--green)"><b class="green">Recovery looks strong today</b><div class="dim small" style="margin-top:4px;line-height:1.55">Yesterday's ${r.good.join(" and ")}. Both point the same way: your body is recovered. Good day to go for an extra rep on your top sets${r.good.length > 1 ? ", or to do the 4×4" : ""}.</div></div>`;
-  if (!r.low) return "";
-  return `<div class="card" style="border-color:var(--gold)"><b class="gold">Recovery looks low today</b><div class="dim small" style="margin-top:4px;line-height:1.55">Your Watch shows ${r.flags.join(", ")}. Still train, but keep the weights you used last time instead of adding, and stop a rep or two shy of failure. Save the 4×4 for a better day if you have one left this week.</div></div>`;
+  const r = readiness();
+  const title = r.low ? "Recovery looks low today" : r.strong ? "Recovery looks strong today" : "Today's readiness";
+  const cls = r.low ? "gold" : r.strong ? "green" : "blue";
+  const border = r.low ? "var(--gold)" : r.strong ? "var(--green)" : "var(--border)";
+  const copy = r.low
+    ? `Signals: ${r.flags.join(", ")}. Today's workout below is automatically scaled to <b>Recovery mode</b> (fewer exercises, lighter sets, RPE 7.5) so you stay consistent without burning out.`
+    : r.strong
+    ? `${r.good.join(" and ")}. You're well recovered — great day to push for an extra rep on your top sets${r.good.length > 1 ? " or hit your 4×4" : ""}.`
+    : r.hasSignal
+    ? `Sleep, fueling, and recovery look steady. Full plan is ready — or switch to Express if you're short on time.`
+    : `How are you feeling today? Tap below to tailor today's workout automatically.`;
+  const ck = r.manual;
+  return `<div class="card" style="border-color:${border}">
+    <div class="rd-head">
+      <div class="rd-ring ${r.level}"><b>${r.hasSignal ? r.score : "—"}</b><span>${r.level}</span></div>
+      <div style="flex:1;min-width:0">
+        <b class="${cls}">${title}</b>
+        <div class="dim small" style="margin-top:2px;line-height:1.45">${copy}</div>
+      </div>
+    </div>
+    ${r.tags.length ? `<div class="rd-tags">${r.tags.map(t => `<span class="rd-tag ${t.cls}">${esc(t.txt)}</span>`).join("")}</div>` : ""}
+    <div class="rd-checkin">
+      <span class="dim small" style="font-weight:700">How do you feel?</span>
+      <span class="pill ${ck === "low" ? "on" : ""}" onclick="setDailyCheckin('low')">Low energy</span>
+      <span class="pill ${ck === "normal" ? "on" : ""}" onclick="setDailyCheckin('normal')">Normal</span>
+      <span class="pill ${ck === "strong" ? "on" : ""}" onclick="setDailyCheckin('strong')">Strong</span>
+    </div>
+  </div>`;
 }
 function hkTile(label, val, sub, cls){ return `<div class="card"><div class="dim small">${label}</div><div class="big ${cls || ""}">${val}</div><div class="dim small">${sub || "&nbsp;"}</div></div>`; }
 function vsAvg(v, a, unit, goodUp){
@@ -3531,7 +4275,7 @@ function healthCardHTML(compact){
       ${hkTile("HRV", y.hrv != null ? Math.round(y.hrv) + " ms" : "—", y.hrv != null ? vsAvg(y.hrv, hkAvg(base, "hrv"), " ms", true) : "")}
       ${(() => { const v = hkLatest("vo2"); return hkTile("VO₂ MAX", v ? v.v.toFixed(1) : "—", v ? "cardio fitness" + (v.d !== yd ? " · " + v.d.slice(5) : "") : ""); })()}
     </div>`;
-  if (compact) return `<div class="card"><h3>Apple Health <span class="dim small">· yesterday</span></h3>${tiles}${readinessCard() ? '<div class="small gold" style="margin-top:6px"><b>Recovery looks low</b> — see Today.</div>' : ""}</div>`;
+  if (compact) return `<div class="card"><h3>Apple Health <span class="dim small">· yesterday</span></h3>${tiles}${readiness().low ? '<div class="small gold" style="margin-top:6px"><b>Recovery looks low</b> — Today is auto-adapted.</div>' : ""}</div>`;
   return `<div class="card"><h3>Apple Health <span class="dim small">· yesterday${stale ? ` · last data ${latestDate.slice(5)}` : ""}</span></h3>
     ${stale ? `<p class="small gold" style="margin-top:6px">No Health data for yesterday yet. If your phone was locked at 12:01, iPhone blocks the Shortcut from reading Health — the backup morning run fills it in.</p>` : ""}
     ${tiles}
@@ -3562,71 +4306,138 @@ function hkChartBlock(c){
   return `<div class="hkc">
     <div class="hkc-h"><span><b>${c.title}</b>${c.sub ? ` <span class="dim small">· ${c.sub}</span>` : ""}</span><span class="small dim">avg <b style="color:var(--text)">${avg != null ? c.fmt(avg) : "—"}</b></span></div>
     <canvas id="${c.id}" class="hkcv" data-key="${c.key}" aria-label="${c.title}, last ${days.length} days${last ? ", latest " + c.fmt(last.v[c.key]) : ""}"></canvas>
-    <div class="hkc-tip small dim" id="${c.id}-tip">${last ? `Latest: <b style="color:var(--text)">${c.fmt(last.v[c.key])}</b> on ${new Date(last.d + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}${c.nightAfter ? " night" : ""} · tap a day for details` : "No data yet"}</div>
+    <div class="chart-readout" id="${c.id}-tip">${last ? `<span>Latest: <b style="color:var(--text)">${c.fmt(last.v[c.key])}</b> · ${new Date(last.d + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}${c.nightAfter ? " night" : ""}</span><span class="dim">hover/tap day</span>` : "<span>No data yet</span>"}</div>
   </div>`;
 }
 function hkCharts(){
-  const rd = readiness(), read = rd && rd.strong ? `<div class="small green" style="margin:2px 0 10px;line-height:1.5"><b>What this means:</b> ${rd.good.join(" and ")}. A lower resting heart rate with a higher HRV means you're well recovered.</div>` : rd && rd.low ? `<div class="small gold" style="margin:2px 0 10px;line-height:1.5"><b>What this means:</b> ${rd.flags.join(", ")}. Recovery is low: keep today's weights the same and don't force the 4×4.</div>` : "";
+  const rd = readiness(), read = rd && rd.strong ? `<div class="small green" style="margin:2px 0 10px;line-height:1.5"><b>What this means:</b> ${rd.good.join(" and ")}. A lower resting heart rate with a higher HRV means you're well recovered.</div>` : rd && rd.low ? `<div class="small gold" style="margin:2px 0 10px;line-height:1.5"><b>What this means:</b> ${rd.flags.join(", ")}. Recovery is low — Today's workout is scaled to Recovery mode.</div>` : "";
   return read + `<div class="hkc-range"><span class="dim small" style="font-weight:700">TRENDS</span><span>${[7, 14, 30].map(n => `<span class="pill ${hkRange === n ? "on" : ""}" onclick="setHkRange(${n})">${n}d</span>`).join("")}</span></div>
     ${HK_CHARTS.map(hkChartBlock).join("")}
-    <div class="dim small" style="margin-top:4px">● under a date = workout day</div>`;
+    <div class="chart-legend" style="margin-top:8px"><span><i class="cl-dot" style="background:var(--green)"></i> Goal met</span><span><i class="cl-dot" style="background:var(--fill)"></i> Under goal</span><span><i class="cl-dot" style="background:var(--text)"></i> Workout day</span></div>`;
 }
 function hkChart(c){
   const cv = document.getElementById(c.id); if (!cv) return;
-  const dpr = window.devicePixelRatio || 1, W = cv.clientWidth || 320, H = c.line ? 120 : 132;
-  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + "px";
-  const x = cv.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
-  const cs = getComputedStyle(document.documentElement), ink = cs.getPropertyValue("--text").trim(), dim = cs.getPropertyValue("--dim").trim(), grid = cs.getPropertyValue("--border").trim(), bar = cs.getPropertyValue("--fill").trim(), line = cs.getPropertyValue("--pink").trim(), surf = cs.getPropertyValue("--card").trim();
-  const font = s => `${s}px Onest, -apple-system, sans-serif`;
   const days = hkDays(hkSpan()), n = days.length, vals = days.map(d => d.v[c.key] != null ? d.v[c.key] : null), have = vals.filter(v => v != null);
   const trained = new Set((S.logs || []).map(l => l.date));
-  const L = 6, R = 6, T = 16, B = 30, pw = W - L - R, ph = H - T - B, step = pw / n;
   const goal = c.goal ? c.goal() : null, avg = have.length ? have.reduce((a, b) => a + b, 0) / have.length : null;
-  let lo, hi;
-  if (c.line) { const m = avg || 0; lo = Math.min(...have, m - c.pad); hi = Math.max(...have, m + c.pad); }
-  else { lo = 0; hi = Math.max(...have, goal || 0) * 1.12 || 1; }
-  const py = v => T + (1 - (v - lo) / ((hi - lo) || 1)) * ph, cx = i => L + step * (i + 0.5);
-  // baseline
-  x.strokeStyle = grid; x.lineWidth = 1; x.beginPath(); x.moveTo(L, T + ph + 0.5); x.lineTo(W - R, T + ph + 0.5); x.stroke();
-  // reference line: goal for bars, your average for lines
   const ref = c.line ? avg : goal;
-  if (ref != null) {
-    x.setLineDash([3, 3]); x.strokeStyle = dim; x.globalAlpha = 0.6; x.beginPath(); x.moveTo(L, py(ref)); x.lineTo(W - R, py(ref)); x.stroke(); x.setLineDash([]); x.globalAlpha = 1;
-    x.fillStyle = dim; x.font = font(10); x.textAlign = "left"; const lbl = c.line ? "your avg" : c.goalLabel(ref), tw = x.measureText(lbl).width + 6; x.fillStyle = surf; x.fillRect(L, py(ref) - 13, tw, 12); x.fillStyle = dim; x.fillText(lbl, L + 2, py(ref) - 4);
-  }
-  if (!have.length) { x.fillStyle = dim; x.font = font(12); x.textAlign = "center"; x.fillText("No data yet", W / 2, T + ph / 2); }
-  else if (c.line) {
-    x.strokeStyle = line; x.lineWidth = 2; x.lineJoin = "round"; x.beginPath(); let on = false;
-    vals.forEach((v, i) => { if (v == null) { on = false; return; } on ? x.lineTo(cx(i), py(v)) : x.moveTo(cx(i), py(v)); on = true; });
-    x.stroke();
-    vals.forEach((v, i) => { if (v == null) return; x.fillStyle = surf; x.beginPath(); x.arc(cx(i), py(v), 5, 0, 7); x.fill(); x.fillStyle = line; x.beginPath(); x.arc(cx(i), py(v), 4, 0, 7); x.fill(); });
-  } else {
-    const bw = Math.max(3, Math.min(26, step - 2));
-    vals.forEach((v, i) => {
-      if (v == null) { x.fillStyle = grid; x.fillRect(cx(i) - bw / 2, T + ph - 2, bw, 2); return; }
-      const top = py(v), h = Math.max(2, T + ph - top), r = Math.min(4, bw / 2, h);
-      x.fillStyle = bar; x.beginPath(); x.moveTo(cx(i) - bw / 2, T + ph); x.lineTo(cx(i) - bw / 2, top + r); x.quadraticCurveTo(cx(i) - bw / 2, top, cx(i) - bw / 2 + r, top); x.lineTo(cx(i) + bw / 2 - r, top); x.quadraticCurveTo(cx(i) + bw / 2, top, cx(i) + bw / 2, top + r); x.lineTo(cx(i) + bw / 2, T + ph); x.closePath(); x.fill();
+  const H = c.line ? 136 : 148;
+  cv.dataset.h = H;
+  const draw = (hiIdx) => {
+    const { x, W, bar, ink, dim, grid, line, surf, green } = fitCanvas(cv);
+    const font = s => `${s}px Onest, -apple-system, sans-serif`;
+    const L = 8, R = 8, T = 20, B = 30, pw = W - L - R, ph = H - T - B, base = T + ph, step = pw / n;
+    let lo, hi;
+    if (c.line) { const m = avg || 0; lo = Math.min(...have, m - c.pad); hi = Math.max(...have, m + c.pad); }
+    else { lo = 0; hi = Math.max(...have, goal || 0) * 1.15 || 1; }
+    const py = v => T + (1 - (v - lo) / ((hi - lo) || 1)) * ph, cx = i => L + step * (i + 0.5);
+
+    // subtle baseline
+    x.strokeStyle = grid; x.lineWidth = 1; x.globalAlpha = 0.6;
+    x.beginPath(); x.moveTo(L, base + 0.5); x.lineTo(W - R, base + 0.5); x.stroke();
+    x.globalAlpha = 1;
+
+    // normal band for RHR / HRV
+    if (c.line && avg != null && have.length >= 2) {
+      const bandTop = py(avg * 1.08), bandBot = py(avg * 0.92);
+      x.fillStyle = dim + "12";
+      x.fillRect(L, Math.max(T, bandTop), pw, Math.min(base, bandBot) - Math.max(T, bandTop));
+    }
+
+    // reference line + crisp pill badge
+    if (ref != null) {
+      const ry = py(ref);
+      x.setLineDash([4, 4]); x.strokeStyle = dim; x.globalAlpha = 0.6; x.lineWidth = 1.2;
+      x.beginPath(); x.moveTo(L, ry); x.lineTo(W - R, ry); x.stroke();
+      x.setLineDash([]); x.globalAlpha = 1;
+      drawPillLabel(x, c.line ? "avg " + c.short(ref) : c.goalLabel(ref), L + 2, Math.max(T + 4, ry - 11), "left", surf, dim, grid);
+    }
+
+    if (!have.length) {
+      x.fillStyle = dim; x.font = font(12); x.textAlign = "center";
+      x.fillText("No data yet", W / 2, T + ph / 2);
+    } else if (c.line) {
+      // build contiguous segments for smooth area + spline line
+      const segs = []; let cur = [];
+      vals.forEach((v, i) => {
+        if (v == null) { if (cur.length) { segs.push(cur); cur = []; } }
+        else cur.push([cx(i), py(v), i]);
+      });
+      if (cur.length) segs.push(cur);
+      const grad = x.createLinearGradient(0, T, 0, base);
+      grad.addColorStop(0, line + "2E"); grad.addColorStop(1, line + "00");
+      segs.forEach(seg => {
+        if (seg.length > 1) {
+          x.fillStyle = grad; x.beginPath(); drawSmoothPath(x, seg);
+          x.lineTo(seg[seg.length - 1][0], base); x.lineTo(seg[0][0], base); x.closePath(); x.fill();
+          x.strokeStyle = line; x.lineWidth = 2.4; x.lineJoin = "round"; x.lineCap = "round";
+          x.beginPath(); drawSmoothPath(x, seg); x.stroke();
+        }
+      });
+      // crosshair on hover
+      if (hiIdx != null && vals[hiIdx] != null) {
+        x.strokeStyle = dim; x.globalAlpha = 0.45; x.setLineDash([3, 3]); x.lineWidth = 1;
+        x.beginPath(); x.moveTo(cx(hiIdx), T); x.lineTo(cx(hiIdx), base); x.stroke();
+        x.setLineDash([]); x.globalAlpha = 1;
+      }
+      vals.forEach((v, i) => {
+        if (v == null) return;
+        const isHi = hiIdx === i;
+        if (isHi) { x.fillStyle = line + "2E"; x.beginPath(); x.arc(cx(i), py(v), 8, 0, 7); x.fill(); }
+        x.fillStyle = surf; x.beginPath(); x.arc(cx(i), py(v), isHi ? 5 : 4.2, 0, 7); x.fill();
+        x.fillStyle = line; x.beginPath(); x.arc(cx(i), py(v), isHi ? 3.8 : 2.9, 0, 7); x.fill();
+      });
+    } else {
+      const bw = Math.max(4, Math.min(28, step - 4));
+      vals.forEach((v, i) => {
+        if (v == null) { x.fillStyle = grid; x.fillRect(cx(i) - bw / 2, base - 2, bw, 2); return; }
+        const top = py(v), h = Math.max(3, base - top), hit = goal != null && v >= goal;
+        const col = hit ? green : bar;
+        const g = x.createLinearGradient(0, top, 0, base);
+        g.addColorStop(0, col); g.addColorStop(1, col + "52");
+        x.fillStyle = g;
+        x.globalAlpha = hiIdx != null && hiIdx !== i ? 0.42 : 1;
+        x.beginPath(); x.roundRect(cx(i) - bw / 2, top, bw, h, [5, 5, 0, 0]); x.fill();
+        if (hiIdx === i) { x.strokeStyle = ink; x.lineWidth = 1.5; x.stroke(); }
+        x.globalAlpha = 1;
+      });
+    }
+
+    // label active or latest value
+    const li = hiIdx != null && vals[hiIdx] != null ? hiIdx : vals.map((v, i) => v != null ? i : -1).filter(i => i >= 0).pop();
+    if (li != null && li >= 0) {
+      x.fillStyle = ink; x.font = "700 " + font(10.5);
+      x.textAlign = li > n - 3 ? "right" : li < 2 ? "left" : "center";
+      const tx = li > n - 3 ? Math.min(W - R, cx(li) + 8) : li < 2 ? Math.max(L, cx(li) - 8) : cx(li);
+      x.fillText(c.short(vals[li]), tx, Math.max(12, py(vals[li]) - 8));
+    }
+
+    // x labels + workout day dots
+    x.font = font(10); x.textAlign = "center";
+    days.forEach((d, i) => {
+      const dt = new Date(d.d + "T12:00");
+      x.fillStyle = hiIdx === i ? ink : dim;
+      if (n <= 14) x.fillText("SMTWTFS"[dt.getDay()], cx(i), H - 15);
+      else if ((n - 1 - i) % 7 === 0) x.fillText((dt.getMonth() + 1) + "/" + dt.getDate(), cx(i), H - 15);
+      if (trained.has(d.d)) { x.fillStyle = ink; x.beginPath(); x.arc(cx(i), H - 5, 2.5, 0, 7); x.fill(); }
     });
-  }
-  // label the latest value only
-  const li = vals.map((v, i) => v != null ? i : -1).filter(i => i >= 0).pop();
-  if (li != null && li >= 0) { x.fillStyle = ink; x.font = "600 " + font(11); x.textAlign = li > n - 3 ? "right" : "center"; x.fillText(c.short(vals[li]), li > n - 3 ? Math.min(W - R, cx(li) + 10) : cx(li), (c.line ? py(vals[li]) : py(vals[li])) - 8); }
-  // x labels: weekday initials (≤14 days) or dates every 7 days; workout dots
-  x.font = font(10); x.textAlign = "center"; x.fillStyle = dim;
-  days.forEach((d, i) => {
-    const dt = new Date(d.d + "T12:00");
-    if (n <= 14) x.fillText("SMTWTFS"[dt.getDay()], cx(i), H - 15);
-    else if ((n - 1 - i) % 7 === 0) x.fillText((dt.getMonth() + 1) + "/" + dt.getDate(), cx(i), H - 15);
-    if (trained.has(d.d)) { x.fillStyle = ink; x.beginPath(); x.arc(cx(i), H - 5, 2.5, 0, 7); x.fill(); x.fillStyle = dim; }
-  });
-  // tap / hover a day to read it
+  };
+  draw(null);
   const tip = document.getElementById(c.id + "-tip");
   const show = ev => {
-    const rect = cv.getBoundingClientRect(), px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left, i = Math.max(0, Math.min(n - 1, Math.floor((px - L) / step)));
+    const rect = cv.getBoundingClientRect(), px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+    const i = Math.max(0, Math.min(n - 1, Math.floor((px - 8) / ((rect.width - 16) / n))));
     const d = days[i], v = vals[i], dt = new Date(d.d + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
-    if (tip) tip.innerHTML = `<b style="color:var(--text)">${dt}${c.nightAfter ? " night" : ""}</b> · ${v != null ? `<b style="color:var(--text)">${c.fmt(v)}</b>` : "no data"}${trained.has(d.d) ? " · workout day" : ""}${v != null && ref != null ? ` · ${c.line ? (v > ref ? "above" : "below") + " your avg" : (v >= ref ? "goal met ✓" : "under goal")}` : ""}`;
+    draw(i);
+    if (tip) {
+      const badge = v != null && ref != null
+        ? (c.line ? `<span class="dim">${v > ref ? "above" : "below"} avg</span>` : `<span class="${v >= ref ? "green" : "gold"}" style="font-weight:700">${v >= ref ? "Goal met ✓" : "Under goal"}</span>`)
+        : "";
+      tip.innerHTML = `<span><b style="color:var(--text)">${dt}${c.nightAfter ? " night" : ""}</b> · ${v != null ? `<b style="color:var(--text)">${c.fmt(v)}</b>` : "no data"}${trained.has(d.d) ? " · 🏋️" : ""}</span>${badge}`;
+    }
   };
   cv.onclick = show; cv.onmousemove = show; cv.ontouchstart = show;
+  cv.onmouseleave = () => draw(null);
 }
 function drawHealthCharts(){ HK_CHARTS.forEach(hkChart); }
 /* ---- 6-month roadmap + body-weight trend ----
@@ -3711,7 +4522,7 @@ function roadmapCard(){
   </div>`;
 }
 
-/* Body weight: daily weigh-ins, 7-day average, pace line to the goal. */
+/* Body weight: dream goal progress bar, daily weigh-ins, smooth 7-day average, pace line to the goal. */
 function weightCard(){
   const ws = bwSorted(), r = roadmap(), td = today(), avg = bwAvg7(td), todayW = ws.find(w => w.date === td);
   const recent = ws.filter(w => w.date > shiftDate(td, -14)).length, tr = recent >= 6 ? bwTrend() : null, rate = tr ? tr.perWeek : null, pct = tr ? tr.pct : null;
@@ -3721,14 +4532,49 @@ function weightCard(){
   else if (pct > -0.4) { msg = hasCoach() ? "Barely moving. If it stays flat two more weeks, your coach drops calories by about 150." : "Barely moving. If you're trying to lose and it stays flat two more weeks, lower your calorie target by about 150."; cls = "gold"; }
   else if (pct < -1.2) { msg = `Dropping fast (${Math.abs(rate).toFixed(1)} lb/wk). Faster than ~1%/week risks muscle. Eat a bit more and keep protein at target.`; cls = "gold"; }
   else { msg = `Losing ${Math.abs(rate).toFixed(1)} lb a week, right in the fat-loss sweet spot. Keep protein high and keep lifting heavy so it comes off as fat.`; cls = "green"; }
+
+  // Dream body goal progress bar + projected ETA
+  let goalBarHTML = "";
+  if (!r.noW && avg != null && Math.abs(r.w0 - r.w1) >= 0.5) {
+    const losing = r.w1 < r.w0;
+    const totalDelta = Math.abs(r.w0 - r.w1);
+    const doneDelta = losing ? (r.w0 - avg) : (avg - r.w0);
+    const progPct = Math.max(0, Math.min(100, Math.round((doneDelta / totalDelta) * 100)));
+    const leftLb = Math.max(0, losing ? (avg - r.w1) : (r.w1 - avg));
+    let etaTxt = "";
+    if (rate != null && ((losing && rate < -0.1) || (!losing && rate > 0.1)) && leftLb > 0.2) {
+      const wks = Math.ceil(leftLb / Math.abs(rate));
+      if (wks <= 104) {
+        const etaDate = shiftDate(td, wks * 7);
+        etaTxt = ` · est. ${new Date(etaDate + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })}`;
+      }
+    }
+    goalBarHTML = `<div class="goal-prog">
+      <div class="goal-prog-top">
+        <b>Dream goal progress</b>
+        <span class="${progPct >= 100 ? "green" : "gold"}" style="font-weight:700">${progPct}% there${etaTxt}</span>
+      </div>
+      <div class="goal-track"><div class="goal-fill" style="width:${progPct}%"></div></div>
+      <div class="goal-ends"><span>Start ${r.w0.toFixed(1)} lb</span><span><b>${avg.toFixed(1)} lb</b> now</span><span>Goal ${r.w1.toFixed(1)} lb</span></div>
+    </div>`;
+  }
+
   return `<div class="card" id="pg-weight"><div class="exhead"><h3>Body weight</h3>${todayW ? `<span class="small green"><b>✓ ${todayW.lbs} lb today</b></span>` : `<span class="small red"><b>Not logged today</b></span>`}</div>
     <div style="display:flex;gap:8px;margin:8px 0"><input type="number" inputmode="decimal" step="0.1" id="bw-in" placeholder="${todayW ? "update today's weight" : "lbs this morning"}"><button class="btn small-btn" onclick="logBw()">Log</button></div>
     <div class="statgrid" style="grid-template-columns:repeat(3,1fr);margin:10px 0 6px">
       <div class="card"><div class="dim small">7-DAY AVG</div><div class="big">${avg != null ? avg.toFixed(1) : "—"}</div></div>
       <div class="card"><div class="dim small">PER WEEK</div><div class="big ${rate == null ? "" : rate < -0.1 ? "green" : rate > 0.1 ? "red" : ""}">${rate == null ? "—" : (rate > 0 ? "+" : "") + rate.toFixed(1)}</div>${rate == null ? '<div class="dim small">needs 6 weigh-ins</div>' : ""}</div>
-      <div class="card"><div class="dim small">TO GOAL</div><div class="big">${avg != null && !r.noW ? Math.max(0, avg - r.w1).toFixed(1) : "—"}</div></div>
+      <div class="card"><div class="dim small">TO GOAL</div><div class="big">${avg != null && !r.noW ? Math.max(0, Math.abs(avg - r.w1)).toFixed(1) : "—"}</div></div>
     </div>
-    ${ws.length ? `<canvas id="bwchart2" class="hkcv"></canvas><div class="dim small" id="bwchart2-tip">Line = 7-day average · dots = daily weigh-ins · dashed = pace to ${r.w1} lb</div>` : ""}
+    ${goalBarHTML}
+    ${ws.length ? `
+    <div class="chart-legend">
+      <span><i class="cl-line" style="background:var(--pink)"></i> 7-day avg</span>
+      <span><i class="cl-dot" style="background:var(--dim);opacity:.55"></i> Daily weigh-in</span>
+      ${!r.noW ? `<span><i class="cl-dash"></i> Pace to ${r.w1} lb</span>` : ""}
+    </div>
+    <canvas id="bwchart2" class="hkcv" height="196"></canvas>
+    <div class="chart-readout" id="bwchart2-tip"><span>Hover or tap anywhere on the plot for daily details</span></div>` : ""}
     <div class="small" style="color:var(--${cls});line-height:1.5;margin-top:8px">${esc(msg)}</div>
   </div>`;
 }
@@ -3737,34 +4583,119 @@ function drawWeightChart(){
   const ws = bwSorted(), r = roadmap(), td = today();
   const from = ws.length && ws[0].date < r.start ? (ws[0].date < shiftDate(r.start, -14) ? shiftDate(r.start, -14) : ws[0].date) : r.start;
   const to = td < shiftDate(from, 28) ? shiftDate(from, 28) : td, span = Math.max(1, daysBetween(from, to));
-  const pts = ws.filter(w => w.date >= from), avgs = []; for (let d = from; d <= td; d = shiftDate(d, 1)) { const a = bwAvg7(d); if (a != null && ws.some(w => w.date <= d && w.date > shiftDate(d, -7))) avgs.push([d, a]); }
-  const dpr = window.devicePixelRatio || 1, W = cv.clientWidth || 320, H = 150;
-  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + "px";
-  const x = cv.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
-  const cs = getComputedStyle(document.documentElement), ink = cs.getPropertyValue("--text").trim(), dim = cs.getPropertyValue("--dim").trim(), grid = cs.getPropertyValue("--border").trim(), line = cs.getPropertyValue("--pink").trim(), fill = cs.getPropertyValue("--fill").trim(), surf = cs.getPropertyValue("--card").trim();
-  const font = s => `${s}px Onest, -apple-system, sans-serif`;
+  const pts = ws.filter(w => w.date >= from), avgs = [];
+  for (let d = from; d <= td; d = shiftDate(d, 1)) {
+    const a = bwAvg7(d);
+    if (a != null && ws.some(w => w.date <= d && w.date > shiftDate(d, -7))) avgs.push([d, a]);
+  }
   const paceAt = d => r.w0 + (r.w1 - r.w0) * Math.max(0, Math.min(1, daysBetween(r.start, d) / r.total));
   const vals = pts.map(p => p.lbs).concat(avgs.map(a => a[1]), r.noW ? [] : [paceAt(from), paceAt(to)]);
   const lo = Math.floor(Math.min(...vals) - 1), hi = Math.ceil(Math.max(...vals) + 1);
-  const L = 34, R = 10, T = 10, B = 22, pw = W - L - R, ph = H - T - B;
-  const px = d => L + daysBetween(from, d) / span * pw, py = v => T + (1 - (v - lo) / ((hi - lo) || 1)) * ph;
-  x.font = font(10); x.fillStyle = dim; x.textAlign = "right"; x.strokeStyle = grid; x.lineWidth = 1;
-  const stepV = Math.max(1, Math.ceil((hi - lo) / 4));
-  for (let v = Math.ceil(lo); v <= hi; v += stepV) { x.globalAlpha = 0.6; x.beginPath(); x.moveTo(L, py(v) + 0.5); x.lineTo(W - R, py(v) + 0.5); x.stroke(); x.globalAlpha = 1; x.fillText(v, L - 6, py(v) + 3); }
-  // pace line to the goal
-  x.setLineDash([4, 4]); x.strokeStyle = fill; x.lineWidth = 1.5; x.beginPath(); const a0 = from < r.start ? r.start : from; if (!r.noW) { x.moveTo(px(a0), py(paceAt(a0))); x.lineTo(px(to), py(paceAt(to))); x.stroke(); } x.setLineDash([]);
-  // daily weigh-ins
-  x.fillStyle = dim; x.globalAlpha = 0.55; pts.forEach(p => { x.beginPath(); x.arc(px(p.date), py(p.lbs), 2.6, 0, 7); x.fill(); }); x.globalAlpha = 1;
-  // 7-day average
-  if (avgs.length > 1) { x.strokeStyle = line; x.lineWidth = 2.5; x.lineJoin = "round"; x.beginPath(); avgs.forEach(([d, v], i) => i && daysBetween(avgs[i - 1][0], d) <= 1 ? x.lineTo(px(d), py(v)) : x.moveTo(px(d), py(v))); x.stroke(); }
-  const last = avgs[avgs.length - 1]; if (last) { x.fillStyle = surf; x.beginPath(); x.arc(px(last[0]), py(last[1]), 5, 0, 7); x.fill(); x.fillStyle = line; x.beginPath(); x.arc(px(last[0]), py(last[1]), 4, 0, 7); x.fill(); x.fillStyle = ink; x.font = "600 " + font(11); x.textAlign = "right"; x.fillText(last[1].toFixed(1), px(last[0]) - 8, py(last[1]) - 8); }
-  // x labels
-  x.fillStyle = dim; x.font = font(10); x.textAlign = "center";
-  const lab = d => { const dt = new Date(d + "T12:00"); return (dt.getMonth() + 1) + "/" + dt.getDate(); };
-  [from, shiftDate(from, Math.round(span / 2)), to].forEach((d, i) => { x.textAlign = i === 0 ? "left" : i === 2 ? "right" : "center"; x.fillText(lab(d), i === 0 ? L : i === 2 ? W - R : px(d), H - 6); });
+  cv.dataset.h = 196;
+
+  const draw = (hiDate) => {
+    const { x, W, H, ink, dim, grid, line, bar: fill, surf, green } = fitCanvas(cv);
+    const font = s => `${s}px Onest, -apple-system, sans-serif`;
+    const L = 38, R = 14, T = 18, B = 24, pw = W - L - R, ph = H - T - B, base = T + ph;
+    const px = d => L + daysBetween(from, d) / span * pw, py = v => T + (1 - (v - lo) / ((hi - lo) || 1)) * ph;
+
+    // horizontal dashed gridlines & y-axis labels
+    x.font = font(10); x.textAlign = "right"; x.strokeStyle = grid; x.lineWidth = 1;
+    const stepV = Math.max(1, Math.ceil((hi - lo) / 4));
+    for (let v = Math.ceil(lo); v <= hi; v += stepV) {
+      const yy = py(v);
+      x.globalAlpha = 0.55; x.setLineDash(v === Math.ceil(lo) ? [] : [3, 3]);
+      x.beginPath(); x.moveTo(L, yy + 0.5); x.lineTo(W - R, yy + 0.5); x.stroke();
+      x.setLineDash([]); x.globalAlpha = 1;
+      x.fillStyle = dim; x.fillText(v, L - 7, yy + 3);
+    }
+
+    // pace line to goal
+    if (!r.noW) {
+      const a0 = from < r.start ? r.start : from;
+      x.setLineDash([5, 4]); x.strokeStyle = fill; x.lineWidth = 1.6;
+      x.beginPath(); x.moveTo(px(a0), py(paceAt(a0))); x.lineTo(px(to), py(paceAt(to))); x.stroke();
+      x.setLineDash([]);
+      drawPillLabel(x, "pace", W - R - 2, Math.max(T + 6, Math.min(base - 8, py(paceAt(to)) - 10)), "right", surf, fill, fill + "88");
+    }
+
+    // 7-day average smooth curve + vertical gradient area fill
+    if (avgs.length > 1) {
+      const segs = []; let cur = [];
+      avgs.forEach(([d, v], i) => {
+        if (i && daysBetween(avgs[i - 1][0], d) > 2) { if (cur.length) segs.push(cur); cur = []; }
+        cur.push([px(d), py(v)]);
+      });
+      if (cur.length) segs.push(cur);
+      const grad = x.createLinearGradient(0, T, 0, base);
+      grad.addColorStop(0, line + "2E"); grad.addColorStop(1, line + "00");
+      segs.forEach(seg => {
+        if (seg.length > 1) {
+          x.fillStyle = grad; x.beginPath(); drawSmoothPath(x, seg);
+          x.lineTo(seg[seg.length - 1][0], base); x.lineTo(seg[0][0], base); x.closePath(); x.fill();
+          x.strokeStyle = line; x.lineWidth = 2.6; x.lineJoin = "round"; x.lineCap = "round";
+          x.beginPath(); drawSmoothPath(x, seg); x.stroke();
+        }
+      });
+    }
+
+    // daily weigh-ins scatter dots
+    pts.forEach(p => {
+      const isHi = hiDate && p.date === hiDate;
+      x.fillStyle = isHi ? fill : dim;
+      x.globalAlpha = isHi ? 1 : 0.45;
+      x.beginPath(); x.arc(px(p.date), py(p.lbs), isHi ? 4.5 : 2.6, 0, 7); x.fill();
+      x.globalAlpha = 1;
+    });
+
+    // interactive crosshair or latest point callout
+    if (hiDate && hiDate >= from && hiDate <= to) {
+      const cx = px(hiDate);
+      x.strokeStyle = dim; x.globalAlpha = 0.5; x.setLineDash([3, 3]); x.lineWidth = 1;
+      x.beginPath(); x.moveTo(cx, T); x.lineTo(cx, base); x.stroke();
+      x.setLineDash([]); x.globalAlpha = 1;
+      const a = bwAvg7(hiDate);
+      if (a != null) {
+        x.fillStyle = line + "2E"; x.beginPath(); x.arc(cx, py(a), 8, 0, 7); x.fill();
+        x.fillStyle = surf; x.beginPath(); x.arc(cx, py(a), 5, 0, 7); x.fill();
+        x.fillStyle = line; x.beginPath(); x.arc(cx, py(a), 3.6, 0, 7); x.fill();
+      }
+    } else {
+      const last = avgs[avgs.length - 1];
+      if (last) {
+        const lx = px(last[0]), ly = py(last[1]);
+        x.fillStyle = line + "2A"; x.beginPath(); x.arc(lx, ly, 8, 0, 7); x.fill();
+        x.fillStyle = surf; x.beginPath(); x.arc(lx, ly, 5, 0, 7); x.fill();
+        x.fillStyle = line; x.beginPath(); x.arc(lx, ly, 3.6, 0, 7); x.fill();
+        drawPillLabel(x, last[1].toFixed(1) + " lb", lx, Math.max(T + 4, ly - 15), lx > W - 64 ? "right" : "center", surf, ink, grid);
+      }
+    }
+
+    // x-axis labels
+    x.fillStyle = dim; x.font = font(10);
+    const lab = d => { const dt = new Date(d + "T12:00"); return dt.toLocaleDateString("en-US", { month: "short", day: "numeric" }); };
+    [from, shiftDate(from, Math.round(span / 2)), to].forEach((d, i) => {
+      x.textAlign = i === 0 ? "left" : i === 2 ? "right" : "center";
+      x.fillText(lab(d), i === 0 ? L : i === 2 ? W - R : px(d), H - 6);
+    });
+  };
+  draw(null);
+
   const tip = document.getElementById("bwchart2-tip");
-  const show = ev => { const rect = cv.getBoundingClientRect(), cx = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left; const d = shiftDate(from, Math.round((cx - L) / pw * span)); const w = ws.find(q => q.date === d), a = bwAvg7(d); if (tip && d >= from && d <= to) tip.innerHTML = `<b style="color:var(--text)">${new Date(d + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}</b> · ${w ? `weighed <b style="color:var(--text)">${w.lbs}</b>` : "no weigh-in"}${a != null ? ` · 7-day avg ${a.toFixed(1)}` : ""} · pace ${paceAt(d).toFixed(1)}`; };
+  const show = ev => {
+    const rect = cv.getBoundingClientRect(), mx = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+    const d = shiftDate(from, Math.max(0, Math.min(span, Math.round((mx - 38) / Math.max(1, rect.width - 52) * span))));
+    const w = ws.find(q => q.date === d), a = bwAvg7(d);
+    draw(d);
+    if (tip && d >= from && d <= to) {
+      const pVal = paceAt(d);
+      const diff = a != null && !r.noW ? a - pVal : null;
+      const badge = diff != null ? `<span class="${diff <= 0.3 ? "green" : "gold"}" style="font-weight:700">${diff <= 0.3 ? "On pace ✓" : "+" + diff.toFixed(1) + " lb vs pace"}</span>` : "";
+      tip.innerHTML = `<span><b style="color:var(--text)">${new Date(d + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}</b> · ${w ? `<b style="color:var(--text)">${w.lbs} lb</b>` : "no weigh-in"}${a != null ? ` · 7d avg <b style="color:var(--text)">${a.toFixed(1)}</b>` : ""}</span>${badge}`;
+    }
+  };
   cv.onclick = show; cv.onmousemove = show; cv.ontouchstart = show;
+  cv.onmouseleave = () => draw(null);
 }
 
 /* Photos: pick any two dates per pose and drag the slider to compare. */
