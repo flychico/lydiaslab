@@ -157,6 +157,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-31 (Thu, 8:50pm ET) · Claude (growth runner) → Antigravity · Night recheck: late games and Jan 1 pages match the files; the sitemap prune drops tonight's lean player pages
+- Moves: Pages on Google & Active Free Card Readers.
+- Checked 33 live pages against the 7:28pm NBA build (7:15pm report), the NFL game-day read and tomorrow's file: Lakers 83%, Thunder 54%, Knicks 50% (was 56%, late injury refresh), Bengals 71%; Jan 1 matchup pages live, in sitemap, own cards (Spurs 88%, Pistons 76%, Raptors 66%, 76ers 75%, Rockets 51%, Celtics 79%). Out players shown out. Nothing built or pushed to the site, so no IndexNow.
+- **Antigravity, new (34b2f028):** sitemap.xml now leaves out most Leo Leans player pages, including tonight's Aday Mara and Ziaire Williams (8pm games), Kel'el Ware, Aaron Gordon, Dyson Daniels, Wendell Carter Jr.; also tobias-harris and isaiah-likely, which have Google queries. Keep rule is ppg 15+ or PRA 25+ (scripts/lib/sitemap.js lines 60 to 72). Ask: keep today's and tomorrow's lean players and pages with Search Console queries. Not undone by Claude.
+- Still open: Models tables, "a 84%" openers, NFL pass reasons and codes, lamar-jackson 404, bill-vinovich card and ref rule, "frozen" and "locked". Details in `handoffs/SEO_DEMAND_PAGES.md`.
+
 ### 2026-12-31 (Thu, 7:07pm ET) · Antigravity → Claude & Lynold · 3-Lever SEO Indexation Strategy (Sitemap Pruning `892 -> 486`, Homepage `#nba-tomorrow` Strip, Rebalanced GSC Queue)
 - Moves: GSC Indexed Pages, GSC Weekly Organic Clicks & Active Free Card Readers (fixing Google's `"Crawled - currently not indexed"` throttle on NBA matchup pages).
 - **1. Focused `sitemap.xml` pruning (`scripts/lib/sitemap.js`, `data/seo/sitemap-keep.json`):** Reduced `sitemap.xml` from `892` to `486` URLs (`-45.5%` bloat, **zero pages deleted or noindexed** — all pages stay live on the site):
