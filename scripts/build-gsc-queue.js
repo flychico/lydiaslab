@@ -215,6 +215,7 @@ function main() {
   };
 
   const todayGamesForScore = dedupGames(allGames.filter(g => g.days_ahead === 0)).slice(0, 10);
+  const nflUpcoming = dedupGames(allGames.filter(g => g.sport === "nfl" && g.days_ahead >= 1 && g.days_ahead <= 7));
   const gamesTomorrow = dedupGames(allGames.filter(g => g.days_ahead === 1));
   const nflNext7d = dedupGames(allGames.filter(g => g.sport === "nfl" && g.days_ahead >= 2 && g.days_ahead <= 7));
   const nba2To3d = dedupGames(allGames.filter(g => g.sport === "nba" && g.days_ahead >= 2 && g.days_ahead <= 3));
@@ -311,15 +312,16 @@ function main() {
     tomorrow_ny: tomorrow,
     request_budget: {
       max_daily_requests: 10,
-      order: "2 priority_hubs -> 4 games -> 2 players_tomorrow -> 2 remaining games (unused slots spill over)",
+      order: "2 priority_hubs -> 4 nfl_upcoming (1-7d) -> 2 nba_2_to_3d -> 2 players_tomorrow (unused slots spill into games_tomorrow)",
       stale_crawl_days: 3,
       request_cooldown_days: 7,
       score_cap: 10
     },
     priority_hubs: priorityHubs,
+    nfl_upcoming: nflUpcoming,
+    nba_2_to_3d: nba2To3d,
     games_tomorrow: gamesTomorrow,
     nfl_next_7d: nflNext7d,
-    nba_2_to_3d: nba2To3d,
     players_tomorrow: playersTomorrow.slice(0, 24),
     today_games_for_score: todayGamesForScore,
     skipped_not_in_sitemap: skippedNotInSitemap
@@ -329,8 +331,8 @@ function main() {
   fs.writeFileSync(OUT_FILE, JSON.stringify(out, null, 2) + "\n", "utf8");
   console.log(
     `wrote data/seo/gsc-queue.json (${today} NY): ` +
-    `${priorityHubs.length} priority hubs, ${gamesTomorrow.length} tomorrow games, ` +
-    `${nflNext7d.length} NFL 2-7d, ${nba2To3d.length} NBA 2-3d, ` +
+    `${priorityHubs.length} priority hubs, ${nflUpcoming.length} NFL upcoming (1-7d), ` +
+    `${nba2To3d.length} NBA 2-3d, ${gamesTomorrow.length} tomorrow games, ` +
     `${out.players_tomorrow.length} tomorrow players, ${todayGamesForScore.length} today score games` +
     (skippedNotInSitemap.length ? `, ${skippedNotInSitemap.length} skipped (not in sitemap)` : "")
   );

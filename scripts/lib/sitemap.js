@@ -39,6 +39,59 @@ const SITEMAP_EXCLUDE = new Set([
   "/nfl/tools/model-tuner/", "/nba/tools/model-tuner/",
 ]);
 const EVERGREEN_MATCHUP = /^\/(nfl|nba)\/matchups\/[a-z0-9-]+-vs-[a-z0-9-]+\/$/;
+const NBA_PLAYER_PROFILE = /^\/nba\/players\/([a-z0-9-]+)\/$/;
+const NFL_PLAYER_PROFILE = /^\/nfl\/players\/([a-z0-9-]+)\/$/;
+const NBA_REF_PROFILE = /^\/nba\/referees\/[a-z0-9-]+\/$/;
+const NBA_STALE_DAYS = 3;
+
+function slugifyPlayer(s) {
+  return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+const _pruneCache = new WeakMap();
+const _pruneByRoot = new Map();
+function getPruneSets(root) {
+  if (_pruneByRoot.has(root)) return _pruneByRoot.get(root);
+  const keepPaths = new Set();
+  try {
+    const d = JSON.parse(fs.readFileSync(path.join(root, "data/seo/sitemap-keep.json"), "utf8"));
+    for (const u of (d.keep || [])) keepPaths.add(u);
+  } catch (_) {}
+
+  const nbaStars = new Set();
+  let hasNbaIdx = false;
+  try {
+    const idx = JSON.parse(fs.readFileSync(path.join(root, "data/nba/player-pages-index.json"), "utf8"));
+    const list = idx.players || [];
+    if (list.length) {
+      hasNbaIdx = true;
+      for (const p of list) {
+        if (Number(p.ppg || 0) >= 15 || Number(p.pra || 0) >= 25) {
+          nbaStars.add(p.slug || slugifyPlayer(p.name));
+        }
+      }
+    }
+  } catch (_) {}
+
+  const nflStarters = new Set();
+  let hasNflWb = false;
+  try {
+    const wb = JSON.parse(fs.readFileSync(path.join(root, "data/nfl/props-workbench.json"), "utf8"));
+    const list = wb.props || [];
+    if (list.length) {
+      hasNflWb = true;
+      for (const p of list) {
+        if (p.depth === "QB1" || p.depth === "WR1" || p.depth === "RB1" || (p.market === "ANYTIME_TD" && Number(p.projection || 0) >= 0.35)) {
+          nflStarters.add(slugifyPlayer(p.player));
+        }
+      }
+    }
+  } catch (_) {}
+
+  const sets = { keepPaths, nbaStars, hasNbaIdx, nflStarters, hasNflWb };
+  _pruneByRoot.set(root, sets);
+  return sets;
+}
 
 function evergreenIsStale(root, page, cutoff) {
   const f = path.join(root, page.slice(1), "index.html");
@@ -58,10 +111,20 @@ function evergreenIsStale(root, page, cutoff) {
 
 function leftOut(root, page) {
   if (SITEMAP_EXCLUDE.has(page)) return true;
+  const sets = getPruneSets(root);
+  if (sets.keepPaths.has(page)) return false;
   const isMlbOff = fs.existsSync(path.join(root, "data", "mlb-offseason.json"));
   if ((MLB_TEAMS.test(page) || MLB_UMPIRE_PROFILES.test(page)) && isMlbOff) return true;
+  // Individual NBA referee profiles stay live on the site but out of sitemap.xml (hub /nba/referees/ stays in).
+  if (NBA_REF_PROFILE.test(page)) return true;
+  // Focus player sitemap slots on high-demand NBA stars (ppg >= 15 or pra >= 25) and NFL starters (QB1/WR1/RB1/35%+ TD).
+  const nbaPm = NBA_PLAYER_PROFILE.exec(page);
+  if (nbaPm && sets.hasNbaIdx && !sets.nbaStars.has(nbaPm[1])) return true;
+  const nflPm = NFL_PLAYER_PROFILE.exec(page);
+  if (nflPm && sets.hasNflWb && !sets.nflStarters.has(nflPm[1])) return true;
   if (EVERGREEN_MATCHUP.test(page)) {
-    const cutoff = new Date(Date.parse(etToday() + "T00:00:00Z") - STALE_DAYS * 864e5).toISOString().slice(0, 10);
+    const staleDays = page.startsWith("/nba/") ? NBA_STALE_DAYS : STALE_DAYS;
+    const cutoff = new Date(Date.parse(etToday() + "T00:00:00Z") - staleDays * 864e5).toISOString().slice(0, 10);
     if (evergreenIsStale(root, page, cutoff)) return true;
   }
   const m = MLB_GAME.exec(page);

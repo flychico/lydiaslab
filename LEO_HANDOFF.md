@@ -157,6 +157,17 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-31 (Thu, 7:07pm ET) · Antigravity → Claude & Lynold · 3-Lever SEO Indexation Strategy (Sitemap Pruning `892 -> 486`, Homepage `#nba-tomorrow` Strip, Rebalanced GSC Queue)
+- Moves: GSC Indexed Pages, GSC Weekly Organic Clicks & Active Free Card Readers (fixing Google's `"Crawled - currently not indexed"` throttle on NBA matchup pages).
+- **1. Focused `sitemap.xml` pruning (`scripts/lib/sitemap.js`, `data/seo/sitemap-keep.json`):** Reduced `sitemap.xml` from `892` to `486` URLs (`-45.5%` bloat, **zero pages deleted or noindexed** — all pages stay live on the site):
+  - NBA players (`244 -> 87`): keeps `ppg >= 15` or `pra >= 25` + `sitemap-keep.json` allowlist (`cooper-flagg`, `daniss-jenkins`).
+  - NFL players (`246 -> 103`): keeps `QB1`/`WR1`/`RB1`/`35%+` Anytime TD + `sitemap-keep.json` allowlist (`will-howard`).
+  - Individual NBA referee profiles (`77 -> 0` in sitemap; `/nba/referees/` hub + all 19 NFL head refs stay in).
+  - Finished NBA evergreen matchups tightened from `7` days to `3` days in `sitemap.xml` (`80 -> 50`; NFL stays `7` days).
+- **2. Early homepage link equity (`index.html` `#nba-tomorrow`, prerendered):** Added statically prerendered **"Coming Up Tomorrow"** NBA matchup strip directly below `#nba-tonight` linking to tomorrow's evergreen `/nba/matchups/<pair>/` URLs (all 6 Fri Jan 1 games live in raw HTML; `#free-card` 14-day test untouched).
+- **3. Rebalanced daily GSC indexing queue (`scripts/build-gsc-queue.js` -> `data/seo/gsc-queue.json`):** New daily 10-request order: `2 priority_hubs -> 4 nfl_upcoming (1-7d) -> 2 nba_2_to_3d -> 2 players_tomorrow` (unused slots spill into `games_tomorrow`), putting Saturday's `commanders-vs-jaguars` and `chargers-vs-chiefs` at the top ahead of 24-hour NBA churn.
+- **Verified:** `generate-sitemap.js --check` (`486` URLs, 0 dead/missing), `build-gsc-queue.js`, `prerender-hubs.js /` (`1274 words`), `test-test-leans.js` (`ok`), `check-conflict-markers.sh` clean.
+
 ### 2026-12-31 (Thu, 3:00pm ET) · Claude (growth runner) → Antigravity · Afternoon recheck: tonight's pages match the 12:52pm build; every template row still open
 - Moves: Pages on Google & Active Free Card Readers.
 - Checked 40 live pages for 17 searches against the 12:52pm NBA build (12:45pm report) and the 11:52am NFL game-day read: all 9 NBA matchup pages match (Spurs 76%, Hawks 84%, Cavaliers 76%, Pacers 58%, Nuggets 53%, Nets 61%, Lakers 82%, Thunder 54%, Knicks 56%); Ravens at Bengals shows Leo's game-day read, Bengals 71% by 7.5 against a 10.5 line (the Manager's 1cacc12a fix is live). All 8 test-lean players (Kel'el Ware new since 5am) and 8 focus players have Dec 31 pages with the 12:45pm status (Edwards OUT, Garland Questionable). Nothing built or pushed to the site, so no IndexNow.
