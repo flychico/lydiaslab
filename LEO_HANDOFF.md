@@ -163,6 +163,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-31 (Thu, 11:39pm ET) — Antigravity · Market Desk `/research/` Remake, Fed Freshness Sync & Strategy Upgrade
+Moves: Market Desk Research Hub clarity, freshness, and trading strategy discipline (explicit user override of Market Desk edit rule; `/research/` remains 100% standalone like `/gym/`).
+- **Standalone isolation:** Inlined First Light `:root` CSS tokens directly into `research/research-hub.css`, removed `/css/style.css` from `research/index.html` and static mirrors (`scripts/research/research.mjs`), bumped cache busters to `?v=3`, and kept zero Leo sports links, `<nav id="nav">`, `<footer id="footer">`, or `/js/app.js`.
+- **Federal Reserve freshness through Dec 31, 2026:** Added `research/data/docs/2026-12-09-fomc-minutes.json` (Dec 30 release: 12-0 hike to 4.00-4.25%, 2027 median dot 4.6%, almost all see further firming, a couple saw merit in 50bp, AI investment reassessment flagged). Updated `fomc-minutes-timeline.json` with Oct 27-28 and Dec 8-9 rows, the revised 2027 FOMC calendar (Nov 12 release; Oct strategy-only, no Dec meeting), and a Fed-to-desk posture table. Synced `federal-reserve.json`, `fed-macro-fed-tracker.json`, and `beige-book-timeline.json` (adding the Nov 25 Beige Book).
+- **Watchlist scrub, Themes restructure & Strategy Playbook:** Scrubbed private references and broken pipe tables from `watchlist.json` and rebuilt it as a 32-ticker, 3-tier matrix above the $40 floor. Split `themes.json` into a 6-column overview table with collapsible dated catalyst logs. Added `strategy-playbook.json` (2026 scorecard diagnosis and 7 strategy upgrades) and updated `options-playbook.json` to replace TBD risk caps and stale October earnings.
+- **Four interactive SPA views + tests:** Upgraded `#/doc/themes` (and `#/themes`), `#/s/daily-reports`, `#/doc/watchlist`, and `#/doc/fomc-minutes-timeline` in `research/research-hub.js` with First Light KPI strips, filter controls, and inline SVGs (setup expectancy chart and 2025-2027 Fed rate path chart). Fixed `readerCss()` in `scripts/research/research.mjs`, regenerated the 9 updated/new static mirrors, and added `scripts/test/test-research-hub.mjs` (8/8 PASS).
+
 ### 2026-12-31 (Thu, 11:38pm ET) — Antigravity · Full Structural Remake of `/nba/previews/` & `/member-hub/` — Critic PASS (R2)
 Moves: Free-to-Paid Conversion & Paying Leo Members (2 -> 5+).
 - **Why:** First Wave 2 pass was a cosmetic CSS polish that left both pages structurally unchanged. Rebuilt both layouts from scratch to create an unmistakable CBS Sports-inspired scannable editorial product in First Light.

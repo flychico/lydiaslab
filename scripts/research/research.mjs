@@ -300,9 +300,11 @@ const RES = path.join(ROOT, 'research');
 const escA = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fmtDate = (d) => { if (!d) return ''; const [y, m, day] = d.split('-').map(Number); return new Date(Date.UTC(y, m - 1, day)).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); };
 function readerCss() {
-  const f = path.join(RES, 'index.html');
-  if (!fs.existsSync(f)) return '';
-  const m = fs.readFileSync(f, 'utf8').match(/<style>([\s\S]*?)<\/style>/);
+  const f = path.join(RES, 'research-hub.css');
+  if (fs.existsSync(f)) return fs.readFileSync(f, 'utf8');
+  const idxHtml = path.join(RES, 'index.html');
+  if (!fs.existsSync(idxHtml)) return '';
+  const m = fs.readFileSync(idxHtml, 'utf8').match(/<style>([\s\S]*?)<\/style>/);
   return m ? m[1] : '';
 }
 const fixLinks = (h) => String(h || '').replace(/href="#\/doc\/([^"#]+)"/g, 'href="/research/$1/"');
@@ -323,8 +325,9 @@ function staticPage(doc, entry) {
     return h.replace(/<\/body>/i, foot + '</body>');
   }
   return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${title} | Market Desk</title>${headTags}`
-    + `<link rel="stylesheet" href="/css/style.css"><style>${readerCss()} .static-wrap{max-width:820px;margin:0 auto;padding:24px 18px 40px}</style></head><body>`
-    + `<header class="md-top"><div class="md-top-in"><a class="md-brand" href="/research/">Market <b>Desk</b></a></div></header>`
+    + `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Onest:wght@400;500;600;700;800&display=swap">`
+    + `<style>${readerCss()} .static-wrap{max-width:860px;margin:0 auto;padding:28px 18px 44px}</style></head><body class="md-body">`
+    + `<header class="md-header"><div class="md-header-in"><a class="md-brand" href="/research/">Market Desk <span class="md-brand-sub">Research</span></a></div></header>`
     + `<main class="static-wrap"><p class="crumb"><a href="/research/">Market Desk</a> / ${escA(entry.section)}</p><h1 class="page-h1">${title}</h1>`
     + `<div class="doc-meta">${entry.date ? `<span>${fmtDate(entry.date)}</span>` : ''}<span>${Math.max(1, Math.round((entry.words || 200) / 230))} min read</span><a href="/research/#/doc/${entry.id}">Open in the reader</a></div>`
     + `<article class="doc">${fixLinks(doc.html)}</article></main>${foot}</body></html>`;
@@ -434,11 +437,13 @@ if (cmd === 'build') {
   removeStatic(x.id); writeHubList();
   console.log(`Removed "${x.title}" (${idx.items.length} notes left).`);
 } else if (cmd === 'static') {
-  // Rebuild every note's plain HTML page and the list on /research/.
+  // Rebuild plain HTML pages (all or comma-separated --ids) and the list on /research/.
   const idx = readIndex();
-  for (const x of idx.items) writeStatic(x.id);
+  const only = opt('ids') ? new Set(opt('ids').split(',').map((s) => s.trim()).filter(Boolean)) : null;
+  const targets = only ? idx.items.filter((x) => only.has(x.id)) : idx.items;
+  for (const x of targets) writeStatic(x.id);
   writeHubList();
-  console.log(`Wrote ${idx.items.length} plain pages under research/.`);
+  console.log(`Wrote ${targets.length} plain pages under research/ and updated index list.`);
 } else if (cmd === 'list') {
   const idx = readIndex();
   for (const x of idx.items) console.log(`${x.date || '          '}  ${x.section.padEnd(20)} ${x.title}`);

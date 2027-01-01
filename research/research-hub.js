@@ -80,73 +80,59 @@
       const stopWords = ['AI', 'ETF', 'US', 'UK', 'EU', 'FED', 'YTD', 'QOQ', 'YOY', 'PUT', 'SIDE', 'HURT', 'RSI', 'EMA', 'SMA', 'FIB', 'CPI', 'PPI', 'GDP', 'FOMC', 'API', 'EPS', 'PE', 'IV', 'OI', 'DTE', 'MD', 'FT', 'AP', 'WSJ', 'NYT', 'SOX', 'WTI', 'CEO', 'IPO', 'SEC', 'USD', 'DEC', 'NOV', 'OCT', 'JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP'];
       const extractTickers = (txt) => [...new Set((txt.match(/\b[A-Z]{2,5}\b/g) || []).filter((t) => !stopWords.includes(t)))].map((t) => (t === 'SPY' ? 'SPX' : t));
 
-      const conciseClause = (raw, maxLen = 96) => {
-        const clean = raw.replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
-        if (!clean) return '';
-        const cap = clean.charAt(0).toUpperCase() + clean.slice(1);
-        const cIdx = cap.indexOf(':');
-        if (cIdx > 22 && cIdx <= maxLen) return cap.slice(0, cIdx).trim() + '.';
-        const sIdx = cap.indexOf(';');
-        if (sIdx > 22 && sIdx <= maxLen) return cap.slice(0, sIdx).trim() + '.';
-        let out = cleanSummary(cap, maxLen);
-        if (out.length > maxLen) {
-          const cut = out.slice(0, maxLen);
-          const quote = cut.search(/\s+[“"]/);
-          if (quote > 35) return cut.slice(0, quote).trim() + '.';
-          const conj = cut.search(/,\s+(?:then|after|while|which|even|though|and\s)/i);
-          if (conj > 30) return cut.slice(0, conj).trim() + '.';
-          const comma = cut.lastIndexOf(',');
-          if (comma > 35) return cut.slice(0, comma).trim() + '.';
-          const prep = cut.search(/\s+(?:in\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)|after|while|even if|ahead of|following|citing|despite)\b/i);
-          if (prep >= 14) return cut.slice(0, prep).trim() + '.';
-          const sp = cut.lastIndexOf(' ');
-          if (sp > 40) return cut.slice(0, sp).trim().replace(/[,;:\-–—]+$/, '') + '.';
-        }
-        return out;
-      };
+      // Map collapsible chronological logs by theme name
+      const logMap = new Map();
+      dom.querySelectorAll('details.theme-log-details').forEach((det) => {
+        const sumText = det.querySelector('summary')?.textContent || '';
+        const key = sumText.split('—')[0].trim().toLowerCase();
+        const items = [...det.querySelectorAll('li')].map((li) => {
+          const strong = li.querySelector('strong')?.textContent.replace(/:$/, '').trim() || '';
+          const txt = li.textContent.replace(/^[^:]+:\s*/, '').trim();
+          return { date: strong, text: txt };
+        });
+        if (key) logMap.set(key, items);
+      });
 
       if (tbl) {
         tbl.querySelectorAll('tbody tr').forEach((tr) => {
           const tds = tr.querySelectorAll('td');
-          if (tds.length < 3) return;
-          const name = tds[0].textContent.trim();
-          const rawNames = tds[1].textContent.trim();
-          const rawEv = tds[2].textContent.trim();
-          const tickers = extractTickers(rawNames);
-          // Parse chronological dated entries (up to 3 recent)
-          const dateRegex = /((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2}):\s*([\s\S]*?)(?=(?:\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2}:)|$)/g;
-          const entries = [];
-          let dm;
-          while ((dm = dateRegex.exec(rawEv)) !== null && entries.length < 4) {
-            entries.push({ date: dm[1], text: conciseClause(dm[2], 96) });
+          if (tds.length >= 6) {
+            const name = tds[0].textContent.trim();
+            const stanceRaw = tds[1].textContent.trim();
+            const regimeFit = tds[2].textContent.trim();
+            const catalyst = tds[3].textContent.trim();
+            const invalidation = tds[4].textContent.trim();
+            const rawNames = tds[5].textContent.trim();
+            const tickers = extractTickers(rawNames);
+            const dateMatch = catalyst.match(/^((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2})/);
+            const latestDate = dateMatch ? dateMatch[1] : fmt(d.date);
+            const sl = stanceRaw.toLowerCase();
+            const sigClass = sl.includes('tailwind') ? 'sig-bull' : sl.includes('pressure') ? 'sig-bear' : 'sig-watch';
+            const history = logMap.get(name.toLowerCase()) || [];
+            themes.push({ name, rawNames, tickers, latestDate, catalyst, regimeFit, invalidation, history, signal: stanceRaw, sigClass });
+          } else if (tds.length >= 3) {
+            const name = tds[0].textContent.trim();
+            const rawNames = tds[1].textContent.trim();
+            const rawEv = tds[2].textContent.trim();
+            const tickers = extractTickers(rawNames);
+            themes.push({ name, rawNames, tickers, latestDate: fmt(d.date), catalyst: cleanSummary(rawEv, 140), regimeFit: '', invalidation: '', history: [], signal: 'Watch', sigClass: 'sig-watch' });
           }
-          const latestDate = entries[0]?.date || fmt(d.date);
-          const catalyst = entries[0]?.text || conciseClause(rawEv, 96);
-          const lower = (entries[0]?.text || rawEv.slice(0, 140)).toLowerCase();
-          let signal = 'Watch', sigClass = 'sig-watch';
-          if (/benefit|surge|jump|rally|up \+|broke over|breakout|new high|beat|strong|higher|rose/.test(lower) && !/fell|drop|sold|hurt|under|cut|down/.test(lower.slice(0, 90))) {
-            signal = 'Tailwind'; sigClass = 'sig-bull';
-          } else if (/fell|drop|sold|pressure|hurt|export law|barred|cut|put side|down -|−/.test(lower.slice(0, 110))) {
-            signal = 'Pressure / Hedge'; sigClass = 'sig-bear';
-          }
-          themes.push({ name, rawNames, tickers, latestDate, catalyst, history: entries.slice(1, 4), signal, sigClass });
         });
       }
 
-      // Parse Active Desk Stance from "the desk's current ideas" list (strip internal .md file references)
       const stance = { bull: null, bear: null, watch: null };
-      const ideasH = [...dom.querySelectorAll('h3')].find((el) => /current ideas/i.test(el.textContent));
+      const ideasH = [...dom.querySelectorAll('h3')].find((el) => /current (ideas|desk positioning)/i.test(el.textContent));
       const ideasUl = ideasH ? ideasH.nextElementSibling : null;
       if (ideasUl && ideasUl.tagName === 'UL') {
         ideasUl.querySelectorAll('li').forEach((li) => {
-          const raw = li.textContent.replace(/\s*\(see [^)]*\.md[^)]*\)/gi, '').replace(/\s+/g, ' ').trim();
+          const raw = li.textContent.replace(/\s+/g, ' ').trim();
           const tks = extractTickers(raw);
-          if (/^Long:/i.test(raw)) {
-            stance.bull = { title: 'Long Focus', text: cleanSummary(raw.replace(/^Long:\s*/i, ''), 108), tickers: tks };
-          } else if (/^Downside:/i.test(raw)) {
-            stance.bear = { title: 'Downside & Hedge Watch', text: cleanSummary(raw.replace(/^Downside:\s*/i, ''), 108), tickers: tks };
-          } else if (/^Follow closely/i.test(raw)) {
-            stance.watch = { title: 'Core Focus Names', text: cleanSummary(raw.replace(/^Follow closely[^:]*:\s*/i, ''), 108), tickers: tks };
+          if (/^Long/i.test(raw)) {
+            stance.bull = { title: 'Long Focus', text: cleanSummary(raw.replace(/^Long[^:]*:\s*/i, ''), 140), tickers: tks };
+          } else if (/^Downside/i.test(raw)) {
+            stance.bear = { title: 'Downside & Hedge Watch', text: cleanSummary(raw.replace(/^Downside[^:]*:\s*/i, ''), 140), tickers: tks };
+          } else if (/^(Follow closely|Core focus)/i.test(raw)) {
+            stance.watch = { title: 'Core Focus Names', text: cleanSummary(raw.replace(/^[^:]+:\s*/i, ''), 140), tickers: tks };
           }
         });
       }
@@ -159,21 +145,26 @@
   }
 
   function themeCardHTML(th, light = false, detailed = false) {
-    const shown = th.tickers.slice(0, 4);
+    const shown = th.tickers.slice(0, 5);
     const extra = th.tickers.length - shown.length;
+    const histSummary = th.history.length > 12
+      ? `Chronological catalyst log (latest 12 of ${th.history.length} dated entries) ▾`
+      : `Chronological catalyst log (${th.history.length} dated entries) ▾`;
     const histHTML = detailed && th.history && th.history.length
-      ? `<details class="theme-hist"><summary>Recent catalysts (${th.history.length}) ▾</summary><ul>${th.history.map((e) => `<li><strong>${escH(e.date)}:</strong> ${escH(e.text)}</li>`).join('')}</ul></details>`
+      ? `<details class="theme-hist"><summary>${histSummary}</summary><ul>${th.history.slice(0, 12).map((e) => `<li><strong>${escH(e.date)}:</strong> ${escH(e.text)}</li>`).join('')}</ul></details>`
       : '';
     return `<article class="theme-card${light ? ' theme-card-light' : ''}">
       <div class="theme-card-top">
         <span class="theme-signal ${th.sigClass}">${escH(th.signal)}</span>
-        <span style="font-size:.74rem;opacity:.7;font-variant-numeric:tabular-nums">${escH(th.latestDate)}</span>
+        <span style="font-size:.74rem;opacity:.75;font-variant-numeric:tabular-nums">Latest: ${escH(th.latestDate)}</span>
       </div>
       <h3 class="theme-title">${escH(th.name)}</h3>
+      ${th.regimeFit ? `<p class="theme-meta-line"><strong>Regime fit:</strong> ${escH(th.regimeFit)}</p>` : ''}
       <p class="theme-catalyst">${escH(th.catalyst)}</p>
+      ${detailed && th.invalidation ? `<p class="theme-inv"><strong>What breaks it:</strong> ${escH(th.invalidation)}</p>` : ''}
       <div class="theme-tickers">
         ${shown.map((t) => `<a class="tk-pill" href="#/t/${t}">${t}</a>`).join('')}
-        ${extra > 0 ? `<a class="tk-pill" href="#/doc/themes">+${extra}</a>` : ''}
+        ${extra > 0 ? `<span class="tk-pill">+${extra}</span>` : ''}
       </div>
       ${histHTML}
     </article>`;
@@ -349,11 +340,152 @@
     window.scrollTo(0, 0);
   }
 
+  function buildSetupExpectancySVG(rows) {
+    const W = 760, H = 228, padL = 196, padR = 110, padT = 26, padB = 26;
+    const minV = -400, maxV = 100;
+    const xOf = (v) => padL + ((v - minV) / (maxV - minV)) * (W - padL - padR);
+    const x0 = xOf(0);
+    const barH = 26, gap = 16;
+    const ticks = [-350, -250, -150, -50, 0, 50];
+
+    const grid = ticks.map((t) => {
+      const x = xOf(t).toFixed(1);
+      const isZero = t === 0;
+      return `<line x1="${x}" y1="${padT - 8}" x2="${x}" y2="${H - padB}" stroke="${isZero ? '#1A2535' : '#DED4C2'}" stroke-width="${isZero ? '1.6' : '1'}" ${isZero ? '' : 'stroke-dasharray="3 3"'}/>` +
+        `<text x="${x}" y="${H - 8}" text-anchor="middle" fill="#675D4F" font-family="Onest, sans-serif" font-size="10.5">${t >= 0 ? '+$' + t : '−$' + Math.abs(t)}</text>`;
+    }).join('');
+
+    const bars = rows.map((r, i) => {
+      const y = padT + i * (barH + gap);
+      const xVal = xOf(r.exp);
+      const bx = Math.min(x0, xVal).toFixed(1);
+      const bw = Math.max(4, Math.abs(xVal - x0)).toFixed(1);
+      const fill = r.exp >= 0 ? '#1F6F54' : '#9E2A2B';
+      const fitsLeft = r.exp < 0 && (xVal - padL) >= 100;
+      const lblX = r.exp >= 0 ? (xVal + 8).toFixed(1) : (fitsLeft ? (xVal - 8).toFixed(1) : (x0 + 8).toFixed(1));
+      const anchor = (r.exp >= 0 || !fitsLeft) ? 'start' : 'end';
+      const expStr = (r.exp >= 0 ? '+$' : '−$') + Math.abs(r.exp).toFixed(2);
+      return `<text x="${padL - 12}" y="${(y + 13).toFixed(1)}" text-anchor="end" fill="#1A2535" font-family="Onest, sans-serif" font-size="12" font-weight="600">${escH(r.label)}</text>` +
+        `<text x="${padL - 12}" y="${(y + 26).toFixed(1)}" text-anchor="end" fill="#675D4F" font-family="Onest, sans-serif" font-size="10">${escH(r.meta)}</text>` +
+        `<rect x="${bx}" y="${y}" width="${bw}" height="${barH}" rx="4" fill="${fill}" opacity="0.9"/>` +
+        `<text x="${lblX}" y="${(y + 17).toFixed(1)}" text-anchor="${anchor}" fill="${fill}" font-family="Onest, sans-serif" font-size="11.5" font-weight="700">${expStr}/play</text>`;
+    }).join('');
+
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Setup Expectancy per Play from 2026 Paper Scorecard" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="${W}" height="${H}" fill="#FDFBF7"/>
+      ${grid}
+      ${bars}
+    </svg>`;
+  }
+
+  function buildFedRatePathSVG() {
+    const pts = [
+      { label: 'Jan 25', rate: 4.375, act: 'hold', dissents: 0 },
+      { label: 'Mar 25', rate: 4.375, act: 'hold', dissents: 1 },
+      { label: 'May 25', rate: 4.375, act: 'hold', dissents: 0 },
+      { label: 'Jun 25', rate: 4.375, act: 'hold', dissents: 0 },
+      { label: 'Jul 25', rate: 4.375, act: 'hold', dissents: 2 },
+      { label: 'Sep 25', rate: 4.125, act: 'cut', dissents: 1 },
+      { label: 'Oct 25', rate: 3.875, act: 'cut', dissents: 2 },
+      { label: 'Dec 25', rate: 3.625, act: 'cut', dissents: 3 },
+      { label: 'Jan 26', rate: 3.625, act: 'hold', dissents: 2 },
+      { label: 'Mar 26', rate: 3.625, act: 'hold', dissents: 1 },
+      { label: 'Apr 26', rate: 3.625, act: 'hold', dissents: 4 },
+      { label: 'Jun 26', rate: 3.625, act: 'hold', dissents: 0 },
+      { label: 'Jul 26', rate: 3.625, act: 'hold', dissents: 3 },
+      { label: 'Sep 26', rate: 3.875, act: 'hike', dissents: 0 },
+      { label: 'Oct 26', rate: 3.875, act: 'hold', dissents: 2 },
+      { label: 'Dec 26', rate: 4.125, act: 'hike', dissents: 0 },
+      { label: '2027 Dot', rate: 4.6, act: 'dot', dissents: 0 },
+    ];
+    const W = 820, H = 268, padL = 58, padR = 32, padT = 36, padB = 46;
+    const minY = 3.25, maxY = 4.85;
+    const xOf = (i) => padL + (i / (pts.length - 1)) * (W - padL - padR);
+    const yOf = (r) => padT + ((maxY - r) / (maxY - minY)) * (H - padT - padB);
+
+    // Shaded hiking regime band (Sep 26 to Dec 26)
+    const hikeBand = `<rect x="${xOf(13).toFixed(1)}" y="${padT}" width="${(xOf(15) - xOf(13)).toFixed(1)}" height="${H - padT - padB}" fill="rgba(158,42,43,0.08)"/>` +
+      `<text x="${((xOf(13) + xOf(15)) / 2).toFixed(1)}" y="${padT + 14}" text-anchor="middle" fill="#9E2A2B" font-family="Onest, sans-serif" font-size="9.5" font-weight="700">2026 HIKING CYCLE</text>`;
+
+    const yTicks = [3.5, 3.75, 4.0, 4.25, 4.5, 4.75];
+    const grid = yTicks.map((t) => {
+      const y = yOf(t).toFixed(1);
+      return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#DED4C2" stroke-width="1" stroke-dasharray="3 3"/>` +
+        `<text x="${padL - 8}" y="${(Number(y) + 3.5).toFixed(1)}" text-anchor="end" fill="#675D4F" font-family="Onest, sans-serif" font-size="10.5">${t.toFixed(2)}%</text>`;
+    }).join('');
+
+    // Stepped path through Dec 26 (index 0..15)
+    let dStep = `M ${xOf(0).toFixed(1)} ${yOf(pts[0].rate).toFixed(1)}`;
+    for (let i = 1; i <= 15; i++) {
+      dStep += ` H ${xOf(i).toFixed(1)} V ${yOf(pts[i].rate).toFixed(1)}`;
+    }
+    // Dashed projection to 2027 median dot
+    const dProj = `M ${xOf(15).toFixed(1)} ${yOf(pts[15].rate).toFixed(1)} L ${xOf(16).toFixed(1)} ${yOf(pts[16].rate).toFixed(1)}`;
+
+    const dots = pts.map((p, i) => {
+      const x = xOf(i).toFixed(1), y = yOf(p.rate).toFixed(1);
+      const fill = p.act === 'cut' ? '#1F6F54' : p.act === 'hike' ? '#9E2A2B' : p.act === 'dot' ? '#C9A84C' : '#1A2535';
+      const ring = p.dissents > 0 ? `<circle cx="${x}" cy="${y}" r="7.5" fill="none" stroke="#C9A84C" stroke-width="2"/>` : '';
+      const showLbl = i === 0 || i === 5 || i === 7 || i === 10 || i === 13 || i === 14 || i === 15 || i === 16;
+      const xLbl = showLbl ? `<text x="${x}" y="${H - 22}" text-anchor="middle" fill="#675D4F" font-family="Onest, sans-serif" font-size="9.5" font-weight="${i >= 15 ? '700' : '500'}">${p.label}</text>` : '';
+      return `${ring}<circle cx="${x}" cy="${y}" r="${p.act === 'dot' ? 5.5 : 4.2}" fill="${fill}" stroke="#FDFBF7" stroke-width="1.2"/>${xLbl}`;
+    }).join('');
+
+    const callouts = [
+      `<text x="${xOf(6).toFixed(1)}" y="${(yOf(3.875) + 22).toFixed(1)}" text-anchor="middle" fill="#1F6F54" font-family="Onest, sans-serif" font-size="10" font-weight="700">3 cuts (3.50–3.75%)</text>`,
+      `<text x="${xOf(14).toFixed(1)}" y="${(yOf(3.875) + 24).toFixed(1)}" text-anchor="middle" fill="#7A5D14" font-family="Onest, sans-serif" font-size="9.5" font-weight="700">Oct: 10–2</text>`,
+      `<text x="${xOf(15).toFixed(1)}" y="${(yOf(4.125) - 12).toFixed(1)}" text-anchor="middle" fill="#9E2A2B" font-family="Onest, sans-serif" font-size="10" font-weight="700">4.00–4.25%</text>`,
+      `<text x="${xOf(16).toFixed(1)}" y="${(yOf(4.6) - 11).toFixed(1)}" text-anchor="end" fill="#7A5D14" font-family="Onest, sans-serif" font-size="10.5" font-weight="700">4.6% dot</text>`,
+    ].join('');
+
+    const legend = `<g font-family="Onest, sans-serif" font-size="10" fill="#675D4F">
+      <circle cx="${padL + 6}" cy="${H - 6}" r="4" fill="#1F6F54"/><text x="${padL + 14}" y="${H - 2.5}">Cut</text>
+      <circle cx="${padL + 58}" cy="${H - 6}" r="4" fill="#9E2A2B"/><text x="${padL + 66}" y="${H - 2.5}">Hike</text>
+      <circle cx="${padL + 114}" cy="${H - 6}" r="4" fill="#1A2535"/><text x="${padL + 122}" y="${H - 2.5}">Hold</text>
+      <circle cx="${padL + 170}" cy="${H - 6}" r="5.5" fill="none" stroke="#C9A84C" stroke-width="2"/><text x="${padL + 180}" y="${H - 2.5}">Dissent vote</text>
+      <line x1="${padL + 262}" y1="${H - 6}" x2="${padL + 286}" y2="${H - 6}" stroke="#C9A84C" stroke-width="2" stroke-dasharray="4 3"/><text x="${padL + 292}" y="${H - 2.5}">2027 SEP median dot (4.6%)</text>
+    </g>`;
+
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Federal Funds Rate Midpoint Path 2025 to 2027 Median Dot" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="${W}" height="${H}" fill="#FDFBF7"/>
+      ${hikeBand}
+      ${grid}
+      <path d="${dStep}" fill="none" stroke="#1A2535" stroke-width="2.4"/>
+      <path d="${dProj}" fill="none" stroke="#C9A84C" stroke-width="2.2" stroke-dasharray="5 4"/>
+      ${dots}
+      ${callouts}
+      ${legend}
+    </svg>`;
+  }
+
   async function themesPage() {
     markNav('themes');
     $('#view').innerHTML = '<div class="sub-wrap"><p class="busy">Loading investment themes…</p></div>';
     const thData = await loadThemes();
     let activeFilter = 'all';
+
+    // Read verified setup expectancy directly from scorecard-play-scorecard.json when available
+    let setupRows = [
+      { label: 'Level failure put', meta: '8 official · 38% WR', exp: 36.31 },
+      { label: 'Fib break + 14/30', meta: '2 official · 50% WR', exp: -80.00 },
+      { label: 'Legacy types', meta: '8 official · retired', exp: -101.19 },
+      { label: 'Trend continuation', meta: '4 official · 0% WR (paused)', exp: -274.50 },
+    ];
+    try {
+      const sc = await getDoc('scorecard-play-scorecard');
+      if (sc && sc.html) {
+        const parseExp = (re, fallback) => {
+          const m = sc.html.match(re);
+          if (!m) return fallback;
+          const v = parseFloat(m[1].replace(/[−–]/g, '-').replace(/\$/g, ''));
+          return Number.isFinite(v) ? v : fallback;
+        };
+        setupRows[0].exp = parseExp(/level failure put\s+([+\-−–]\$?[\d.]+)/i, 36.31);
+        setupRows[1].exp = parseExp(/Fib break \+ 14\/30 cross\s+([+\-−–]\$?[\d.]+)/i, -80.00);
+        setupRows[2].exp = parseExp(/Legacy types\s+([+\-−–]\$?[\d.]+)/i, -101.19);
+        setupRows[3].exp = parseExp(/trend continuation\s+([+\-−–]\$?[\d.]+)/i, -274.50);
+      }
+    } catch {}
 
     const counts = {
       all: thData.themes.length,
@@ -372,9 +504,9 @@
       <div class="sec-head" style="margin-bottom:16px">
         <div>
           <span class="kicker">Current Desk Positioning</span>
-          <h2 class="sec-h2">Actionable Focus Ideas</h2>
+          <h2 class="sec-h2">Actionable Focus Lanes</h2>
         </div>
-        <a class="sec-link" href="#/doc/scorecard-play-scorecard">Open Play Scorecard →</a>
+        <a class="sec-link" href="#/doc/strategy-playbook">Open Strategy Playbook →</a>
       </div>
       <div class="stance-grid">
         ${stanceItems.map((st) => `
@@ -387,49 +519,45 @@
           </div>`).join('')}
       </div>` : '';
 
-    const themesMotif = `<svg class="hero-motif-svg" viewBox="0 0 420 175" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Theme Signal Distribution">
-      <line x1="0" y1="100" x2="420" y2="100" stroke="rgba(245,240,232,0.22)" stroke-width="1"/>
-      <path d="M12 100 L64 42 L118 100 Z" fill="#2F6E4A" opacity="0.9"/>
-      <path d="M136 104 L194 42 L252 104 Z" fill="#C9A84C"/>
-      <path d="M270 104 L334 156 L398 104 Z" fill="#A63A2E" opacity="0.88"/>
-      <circle cx="194" cy="42" r="4.5" fill="#FDFBF7"/>
-      <text x="12" y="18" fill="rgba(245,240,232,0.65)" font-family="Onest, sans-serif" font-size="10" font-weight="700" letter-spacing="1.4">MEGA FORCES · ${counts['sig-bull']} TAILWIND · ${counts['sig-bear']} PRESSURE · ${counts['sig-watch']} WATCH</text>
-    </svg>`;
-
-    const archiveCardHTML = `<article class="theme-card theme-card-light" style="border-style:dashed;justify-content:space-between">
-      <div class="theme-card-top">
-        <span class="kicker">Archive</span>
-        <span style="font-size:.74rem;color:var(--text-dim)">${fmt(thData.updated)}</span>
-      </div>
-      <h3 class="theme-title">Full Chronological Theme Log</h3>
-      <p class="theme-catalyst">Browse every dated catalyst entry, edge study, and historical theme rotation.</p>
-      <div class="theme-tickers">
-        <a class="tk-pill" href="#/doc/themes" style="background:var(--accent2);color:#FDFBF7">Open full log →</a>
-      </div>
-    </article>`;
-
     function render() {
       const list = activeFilter === 'all' ? thData.themes : thData.themes.filter((t) => t.sigClass === activeFilter);
       $('#view').innerHTML = `
-        <section class="theme-spotlight-band" style="padding:52px 0 56px">
-          <div class="md-container hero-grid">
-            <div>
-              <span class="kicker kicker-light">Mega Forces · Updated ${fmt(thData.updated)}</span>
-              <h1 class="hero-h1" style="margin-bottom:14px">Actionable Investment Themes</h1>
-              <p class="hero-summary" style="margin-bottom:24px">Every active macro and sector driver tracked by Market Desk, paired with its latest catalyst, directional bias, and direct links to each ticker's levels and earnings.</p>
-              <a class="hero-cta" href="#/doc/themes">Read full chronological log <span aria-hidden="true">→</span></a>
-            </div>
-            <div class="hero-motif">
-              ${themesMotif}
-              <div class="hero-motif-cap">
-                <span><strong>${counts.all}</strong> Active Themes · <strong>${stanceItems.length}</strong> Desk Focus Lanes</span>
-                <span>Updated ${fmt(thData.updated)}</span>
-              </div>
+        <section class="ds-hero">
+          <div class="ds-hero-in">
+            <span class="kicker kicker-light">Themes &amp; Strategy · Updated ${fmt(thData.updated)}</span>
+            <h1 class="hero-h1">${counts.all} themes in a Fed-hiking Chop: ${counts['sig-bull']} tailwind, ${counts['sig-bear']} under pressure</h1>
+            <p class="hero-summary">SPX closed December 31 at 7,265.61 below its 200-day moving average (7,404.78) with the 2-year yield near 4.99%. Oil and Iran tensions are the lone clean tailwind; rates and AI export/lock-up risks remain headwinds. Six slower themes show their exact Dec 17–24 dates.</p>
+            <div class="ds-hero-actions">
+              <a class="ds-btn-primary" href="#/doc/strategy-playbook">Open Strategy Playbook →</a>
+              <a class="ds-btn-ghost" href="#/doc/watchlist">View 3-Tier Watchlist</a>
+              <a class="ds-btn-ghost" href="#/doc/scorecard-play-scorecard">2026 Play Scorecard</a>
             </div>
           </div>
         </section>
         <div class="sub-wrap">
+          <div class="ds-kpi-strip">
+            <div class="ds-kpi"><span class="ds-kpi-lbl">Active Themes</span><span class="ds-kpi-val">${counts.all}</span><span class="ds-kpi-sub">${counts['sig-bull']} Tailwind · ${counts['sig-bear']} Pressure · ${counts['sig-watch']} Watch</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">Current Regime</span><span class="ds-kpi-val is-warn">CHOP</span><span class="ds-kpi-sub">SPX 7,265.61 vs 200d 7,404.78 · VIX 17.69</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">Only Positive Setup</span><span class="ds-kpi-val is-good">+$36.31</span><span class="ds-kpi-sub">Level failure put (8 official plays)</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">Correlation Guardrails</span><span class="ds-kpi-val">Cap 2 / 2</span><span class="ds-kpi-sub">Driver Cap 2 per theme · Net Beta Cap 2</span></div>
+          </div>
+
+          <section class="ds-svg-card">
+            <div class="ds-svg-head">
+              <div>
+                <h2 class="ds-svg-title">Why Chop punishes trend-chasing: 2026 paper expectancy by setup</h2>
+                <p class="ds-svg-sub">22 official closed 1-contract paper plays through Dec 31, 2026 (overall −$80.77/play, 32% win rate). Trend continuation (0–4) is paused in Chop until Edge Study v2 finishes.</p>
+              </div>
+            </div>
+            <div class="ds-svg-wrap">${buildSetupExpectancySVG(setupRows)}</div>
+            <div class="ds-svg-foot">
+              <span>Source: <a href="#/doc/scorecard-play-scorecard">Play Scorecard (Dec 31, 2026)</a> · Early sample (&lt;20 plays per bucket)</span>
+              <a href="#/doc/strategy-playbook">Read the 7 strategy upgrades →</a>
+            </div>
+          </section>
+
           ${stanceHTML}
+
           <div class="sec-head" style="margin-bottom:8px">
             <div>
               <span class="kicker">Theme Map</span>
@@ -444,7 +572,6 @@
           </div>
           <div class="themes-grid">
             ${list.map((th) => themeCardHTML(th, true, true)).join('')}
-            ${activeFilter === 'all' && list.length % 3 === 2 ? archiveCardHTML : ''}
           </div>
         </div>`;
       document.querySelectorAll('.filter-btn[data-f]').forEach((b) => {
@@ -452,7 +579,396 @@
       });
     }
     render();
-    document.title = 'Investment Themes · Market Desk';
+    document.title = 'Themes & Strategy · Market Desk';
+    window.scrollTo(0, 0);
+  }
+
+  function dailyReportsPage() {
+    markNav('daily-reports');
+    const daily = bySection('Daily Reports');
+    const weekly = bySection('Weekly Reports').filter((x) => /weekly coaching/i.test(x.title));
+    let chip = 'all';
+    let q = '';
+
+    const isFedRegime = (x) => /fed|fomc|minutes|hike|cpi|jobs|export|iran|oil|200-day|chop|rates/i.test(x.title + ' ' + (x.summary || ''));
+    const isStyled = (x) => (x.date || '') >= '2026-11-02';
+    const isArchival = (x) => (x.date || '') < '2026-11-02';
+
+    const monthLabel = (d) => {
+      if (!d) return 'Undated';
+      const [y, m] = d.split('-').map(Number);
+      return new Date(y, m - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    };
+
+    function render() {
+      let pool = chip === 'weekly' ? weekly : daily;
+      if (chip === 'fed') pool = daily.filter(isFedRegime);
+      else if (chip === 'styled') pool = daily.filter(isStyled);
+      else if (chip === 'archival') pool = daily.filter(isArchival);
+
+      const term = q.trim().toLowerCase();
+      if (term) pool = pool.filter((x) => (x.title + ' ' + (x.summary || '') + ' ' + (x.date || '')).toLowerCase().includes(term));
+
+      const grouped = new Map();
+      pool.forEach((x) => {
+        const k = monthLabel(x.date);
+        if (!grouped.has(k)) grouped.set(k, []);
+        grouped.get(k).push(x);
+      });
+
+      const archiveHTML = pool.length
+        ? [...grouped.entries()].map(([m, items]) => `
+            <h3 class="ds-month-hd">${escH(m)} <span>${items.length} report${items.length === 1 ? '' : 's'}</span></h3>
+            <div class="list">${items.map((x) => rowHTML(x, chip === 'weekly')).join('')}</div>`).join('')
+        : '<p class="empty">No reports match that filter. Clear the search or switch filter chips.</p>';
+
+      const latest = daily[0];
+
+      $('#view').innerHTML = `
+        <section class="ds-hero">
+          <div class="ds-hero-in">
+            <span class="kicker kicker-light">Daily Reports Hub · ${daily.length} Sessions Logged (Oct 21 – Dec 31, 2026)</span>
+            <h1 class="hero-h1">SPX 7,265.61 below its 200-day in a Fed-hiking Chop</h1>
+            <p class="hero-summary">Every session debrief stays intact as a dated market record. Use the Command Strip and If/Then Action Box below to separate active triggers and strategy rules from daily noise.</p>
+            <div class="ds-hero-actions">
+              ${latest ? `<a class="ds-btn-primary" href="#/doc/${latest.id}">Open Latest Debrief (${fmt(latest.date)}) →</a>` : ''}
+              <a class="ds-btn-ghost" href="#/doc/strategy-playbook">Strategy Playbook</a>
+              <a class="ds-btn-ghost" href="#/doc/fomc-minutes-timeline">FOMC Timeline</a>
+            </div>
+          </div>
+        </section>
+        <div class="sub-wrap">
+          <div class="ds-kpi-strip">
+            <div class="ds-kpi"><span class="ds-kpi-lbl">Current Regime</span><span class="ds-kpi-val is-warn">CHOP</span><span class="ds-kpi-sub">SPX 7,265.61 vs 200d 7,404.78</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">VIX &amp; Rates</span><span class="ds-kpi-val">17.69 · 4.99%</span><span class="ds-kpi-sub">2Y ~4.99% · 10Y ~5.21% · Fed 4.00–4.25%</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">Paper Expectancy</span><span class="ds-kpi-val is-bad">−$80.77/play</span><span class="ds-kpi-sub">32% WR (7–15) · 55% cancel rate</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">Next Catalysts</span><span class="ds-kpi-val">Jan 1 · 8 · 27</span><span class="ds-kpi-sub">Export Law · Jobs · FOMC (~85% hike)</span></div>
+          </div>
+
+          <section class="ds-action-box" aria-label="Pre-committed If/Then action box">
+            <div class="ds-action-head">
+              <h2 class="ds-action-title">Pre-Committed If/Then Action Box (Entering Jan 2027)</h2>
+              <a class="sec-link" href="#/doc/strategy-playbook">Full 7-Pillar Playbook →</a>
+            </div>
+            <div class="ds-action-grid">
+              <div class="ds-action-item">
+                <strong>Rates / Small Caps (<a href="#/t/IWM">IWM</a>)</strong>
+                Broke Dec 22–29 floor ($264.57) on Fed minutes. In Chop, use vertical put debit spreads and enforce the 7–10 day time stop + Target 1 booking.
+              </div>
+              <div class="ds-action-item">
+                <strong>Software Breakout (<a href="#/t/PLTR">PLTR</a>)</strong>
+                Dec 31 open above $212.94 lacked volume and closed $210.54 under Fib 2.0 ($211.87). Wait for a confirmed 15-min close over $212.94 with volume.
+              </div>
+              <div class="ds-action-item">
+                <strong>Focus Events (<a href="#/t/NVDA">NVDA</a> · <a href="#/t/ANT">ANT</a>)</strong>
+                NVDA sits in its 10-day box ($133.61–145.93) ahead of the Jan 1 export law; ANT ($144.70) faces its Jan 5 lock-up expiry (up to 303M shares). No overnight holds into binary events.
+              </div>
+            </div>
+          </section>
+
+          <div class="ds-controls">
+            <div class="ds-chips">
+              <button class="filter-btn${chip === 'all' ? ' on' : ''}" data-c="all">All Daily (${daily.length})</button>
+              <button class="filter-btn${chip === 'fed' ? ' on' : ''}" data-c="fed">Fed &amp; Regime Days (${daily.filter(isFedRegime).length})</button>
+              <button class="filter-btn${chip === 'weekly' ? ' on' : ''}" data-c="weekly">Weekly Coaching (${weekly.length})</button>
+              <button class="filter-btn${chip === 'styled' ? ' on' : ''}" data-c="styled">Styled Debriefs (${daily.filter(isStyled).length})</button>
+              <button class="filter-btn${chip === 'archival' ? ' on' : ''}" data-c="archival">Archival Recaps (${daily.filter(isArchival).length})</button>
+            </div>
+            <div class="ds-inputs">
+              <input type="search" class="ds-input" id="dr-search" placeholder="Filter reports by date or topic…" value="${escH(q)}" aria-label="Filter daily reports">
+            </div>
+          </div>
+
+          ${archiveHTML}
+        </div>`;
+
+      document.querySelectorAll('.filter-btn[data-c]').forEach((b) => {
+        b.onclick = () => { chip = b.dataset.c; render(); };
+      });
+      const inp = document.getElementById('dr-search');
+      if (inp) {
+        inp.addEventListener('input', (e) => {
+          q = e.target.value;
+          const pos = e.target.selectionStart;
+          render();
+          const next = document.getElementById('dr-search');
+          if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+        });
+      }
+    }
+    render();
+    document.title = 'Daily Reports · Market Desk';
+    window.scrollTo(0, 0);
+  }
+
+  async function watchlistPage() {
+    markNav('watchlist-and-levels');
+    $('#view').innerHTML = '<div class="sub-wrap"><p class="busy">Loading 3-tier watchlist…</p></div>';
+    const d = await getDoc('watchlist');
+    const dom = new DOMParser().parseFromString(d.html, 'text/html');
+    const rows = [];
+    const tbl = dom.querySelector('table');
+    if (tbl) {
+      tbl.querySelectorAll('tbody tr').forEach((tr) => {
+        const tds = tr.querySelectorAll('td');
+        if (tds.length < 6) return;
+        const ticker = tds[0].textContent.trim();
+        const tier = tds[1].textContent.trim();
+        const theme = tds[2].textContent.trim();
+        const role = tds[3].textContent.trim();
+        const liquidity = tds[4].textContent.trim();
+        const watch = tds[5].textContent.trim();
+        const tierKey = /tier 1/i.test(tier) ? 't1' : /tier 2/i.test(tier) ? 't2' : 't3';
+        rows.push({ ticker, tier, tierKey, theme, role, liquidity, watch });
+      });
+    }
+    const rulesUl = dom.querySelector('#hygiene-and-liquidity-rules')?.nextElementSibling?.outerHTML || '';
+    const archiveDet = dom.querySelector('details.archive-log')?.outerHTML || '';
+    const themesList = [...new Set(rows.map((r) => r.theme))].sort();
+
+    let tierFilter = 'all';
+    let themeFilter = 'all';
+    let q = '';
+
+    const counts = {
+      all: rows.length,
+      t1: rows.filter((r) => r.tierKey === 't1').length,
+      t2: rows.filter((r) => r.tierKey === 't2').length,
+      t3: rows.filter((r) => r.tierKey === 't3').length,
+    };
+
+    function render() {
+      const term = q.trim().toLowerCase();
+      const filtered = rows.filter((r) => {
+        if (tierFilter !== 'all' && r.tierKey !== tierFilter) return false;
+        if (themeFilter !== 'all' && r.theme !== themeFilter) return false;
+        if (term && !(r.ticker + ' ' + r.theme + ' ' + r.role + ' ' + r.watch).toLowerCase().includes(term)) return false;
+        return true;
+      });
+
+      const badgeCls = (k) => (k === 't1' ? 'ds-badge-t1' : k === 't2' ? 'ds-badge-t2' : 'ds-badge-t3');
+
+      $('#view').innerHTML = `
+        <section class="ds-hero">
+          <div class="ds-hero-in">
+            <span class="kicker kicker-light">Watchlist Explorer · Updated ${fmt(d.date)}</span>
+            <h1 class="hero-h1">${counts.all} tracked tickers across 3 tiers: every name above $40</h1>
+            <p class="hero-summary">Separated into Armed setups, Developing focus names, and Macro/Signal gauges so tactical capital only touches liquid contracts at defined levels. SPX is the primary gauge; SPY appears only for its tradable options vehicle.</p>
+            <div class="ds-hero-actions">
+              <a class="ds-btn-primary" href="#/doc/strategy-playbook">Strategy &amp; Risk Rules →</a>
+              <a class="ds-btn-ghost" href="#/doc/themes">Theme Map</a>
+            </div>
+          </div>
+        </section>
+        <div class="sub-wrap">
+          <div class="ds-kpi-strip">
+            <div class="ds-kpi"><span class="ds-kpi-lbl">Total Roster</span><span class="ds-kpi-val">${counts.all}</span><span class="ds-kpi-sub">$40 price floor · 4-week pruning</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">Tier 1 · Armed</span><span class="ds-kpi-val is-good">${counts.t1}</span><span class="ds-kpi-sub">Liquid options near active triggers</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">Tier 2 · Developing</span><span class="ds-kpi-val is-warn">${counts.t2}</span><span class="ds-kpi-sub">Includes Focus Names NVDA &amp; ANT</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">Tier 3 · Macro &amp; Signal</span><span class="ds-kpi-val">${counts.t3}</span><span class="ds-kpi-sub">SPX, QQQ, XLE, SMH + group leaders</span></div>
+          </div>
+
+          <div class="ds-focus-strip">
+            <div class="ds-focus-card">
+              <h3>Focus Name: <a href="#/t/NVDA">NVDA Dossier →</a></h3>
+              <p>Closed $134.85 (−1.3% Dec 31), 10th session inside its $133.61–145.93 range box. Tracked daily for chart levels plus January 1 chip export law impacts and product releases.</p>
+            </div>
+            <div class="ds-focus-card">
+              <h3>Focus Name: <a href="#/t/ANT">ANT Dossier →</a></h3>
+              <p>Closed $144.70 (−5.7% Dec 31) after Anthropic shifted researchers to security for January. Second lock-up expires January 5 (up to 303M shares).</p>
+            </div>
+          </div>
+
+          <div class="ds-controls">
+            <div class="ds-chips">
+              <button class="filter-btn${tierFilter === 'all' ? ' on' : ''}" data-t="all">All (${counts.all})</button>
+              <button class="filter-btn${tierFilter === 't1' ? ' on' : ''}" data-t="t1">Tier 1: Armed (${counts.t1})</button>
+              <button class="filter-btn${tierFilter === 't2' ? ' on' : ''}" data-t="t2">Tier 2: Developing (${counts.t2})</button>
+              <button class="filter-btn${tierFilter === 't3' ? ' on' : ''}" data-t="t3">Tier 3: Macro &amp; Signal (${counts.t3})</button>
+            </div>
+            <div class="ds-inputs">
+              <select class="ds-select" id="wl-theme" aria-label="Filter by theme">
+                <option value="all">All themes / drivers</option>
+                ${themesList.map((th) => `<option value="${escH(th)}"${themeFilter === th ? ' selected' : ''}>${escH(th)}</option>`).join('')}
+              </select>
+              <input type="search" class="ds-input" id="wl-search" placeholder="Search ticker or catalyst…" value="${escH(q)}" aria-label="Search watchlist">
+            </div>
+          </div>
+
+          <article class="doc doc-wide" style="margin-top:8px">
+            <div class="tw">
+              <table>
+                <thead><tr><th>Ticker</th><th>Tier</th><th>Theme / Driver</th><th>Role</th><th>Liquidity &amp; Vehicle</th><th>Key Watch / Invalidation</th></tr></thead>
+                <tbody>
+                  ${filtered.length ? filtered.map((r) => `<tr>
+                    <td><a class="tbl-tk" href="#/t/${escH(r.ticker)}">${escH(r.ticker)}</a></td>
+                    <td><span class="ds-badge ${badgeCls(r.tierKey)}">${escH(r.tier)}</span></td>
+                    <td>${escH(r.theme)}</td>
+                    <td>${escH(r.role)}</td>
+                    <td>${escH(r.liquidity)}</td>
+                    <td>${escH(r.watch)}</td>
+                  </tr>`).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--text-dim)">No tickers match those filters.</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <div class="ds-two-col">
+            <div class="ds-panel">
+              <h3>Hygiene &amp; Liquidity Rules</h3>
+              ${rulesUl}
+            </div>
+            <div class="ds-panel">
+              <h3>Archived 2026 Roster Changes</h3>
+              <p style="font-size:.86rem;color:var(--text-dim);margin:0 0 10px">Historical additions and removals are kept collapsed so expired contracts never mix with active setups.</p>
+              ${archiveDet}
+            </div>
+          </div>
+        </div>`;
+
+      document.querySelectorAll('.filter-btn[data-t]').forEach((b) => {
+        b.onclick = () => { tierFilter = b.dataset.t; render(); };
+      });
+      const sel = document.getElementById('wl-theme');
+      if (sel) sel.onchange = (e) => { themeFilter = e.target.value; render(); };
+      const inp = document.getElementById('wl-search');
+      if (inp) {
+        inp.addEventListener('input', (e) => {
+          q = e.target.value;
+          const pos = e.target.selectionStart;
+          render();
+          const next = document.getElementById('wl-search');
+          if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+        });
+      }
+    }
+    render();
+    document.title = 'Watchlist · Market Desk';
+    window.scrollTo(0, 0);
+  }
+
+  async function fomcTimelinePage() {
+    markNav('fed-and-macro');
+    $('#view').innerHTML = '<div class="sub-wrap"><p class="busy">Loading FOMC policy timeline…</p></div>';
+    const d = await getDoc('fomc-minutes-timeline');
+    const dom = new DOMParser().parseFromString(d.html, 'text/html');
+    const tables = dom.querySelectorAll('table');
+    const meetings = [];
+    if (tables[0]) {
+      tables[0].querySelectorAll('tbody tr').forEach((tr) => {
+        const tds = tr.querySelectorAll('td');
+        if (tds.length < 5) return;
+        const meetingHTML = tds[0].innerHTML;
+        const decision = tds[1].textContent.trim();
+        const range = tds[2].textContent.trim();
+        const vote = tds[3].textContent.trim();
+        const takeawayHTML = tds[4].innerHTML;
+        const dl = decision.toLowerCase();
+        const act = dl.includes('hike') ? 'hike' : dl.includes('cut') ? 'cut' : 'hold';
+        const hasDissent = !/^\d+[–-]0$/i.test(vote.trim());
+        meetings.push({ meetingHTML, decision, range, vote, takeawayHTML, act, hasDissent });
+      });
+    }
+    const actsUl = dom.querySelector('#the-regime-shift-in-three-acts')?.nextElementSibling?.outerHTML || '';
+    const calTable = tables[1] ? `<div class="tw">${tables[1].outerHTML}</div>` : '';
+    const postureTable = tables[2] ? `<div class="tw">${tables[2].outerHTML}</div>` : '';
+
+    let actFilter = 'all';
+    const counts = {
+      all: meetings.length,
+      hike: meetings.filter((m) => m.act === 'hike').length,
+      cut: meetings.filter((m) => m.act === 'cut').length,
+      hold: meetings.filter((m) => m.act === 'hold').length,
+      dissent: meetings.filter((m) => m.hasDissent).length,
+    };
+
+    function render() {
+      const filtered = meetings.filter((m) => {
+        if (actFilter === 'all') return true;
+        if (actFilter === 'dissent') return m.hasDissent;
+        return m.act === actFilter;
+      });
+      const badgeFor = (a) => (a === 'hike' ? 'ds-badge-hike' : a === 'cut' ? 'ds-badge-cut' : 'ds-badge-hold');
+
+      $('#view').innerHTML = `
+        <section class="ds-hero">
+          <div class="ds-hero-in">
+            <span class="kicker kicker-light">Federal Reserve Policy Archive · Updated ${fmt(d.date)}</span>
+            <h1 class="hero-h1">4.00–4.25% after two 2026 hikes: 2027 dot points to 4.6%</h1>
+            <p class="hero-summary">After cutting three times in late 2025, the Fed pivoted back into an active hiking cycle under Chair Kevin Warsh. The December 30 minutes showed almost all officials expecting further firming, with ~85% odds priced for January 26–27.</p>
+            <div class="ds-hero-actions">
+              <a class="ds-btn-primary" href="#/doc/2026-12-09-fomc-minutes">Read Dec 8–9 Minutes (Released Dec 30) →</a>
+              <a class="ds-btn-ghost" href="#/doc/2026-12-09-fomc-statement">Dec 9 Statement &amp; SEP</a>
+              <a class="ds-btn-ghost" href="#/doc/federal-reserve">Fed Hub</a>
+            </div>
+          </div>
+        </section>
+        <div class="sub-wrap">
+          <div class="ds-kpi-strip">
+            <div class="ds-kpi"><span class="ds-kpi-lbl">Current Fed Funds</span><span class="ds-kpi-val is-bad">4.00–4.25%</span><span class="ds-kpi-sub">Up +50bp from Dec 2025 trough</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">Last Vote (Dec 9)</span><span class="ds-kpi-val">12–0</span><span class="ds-kpi-sub">Unanimous (Oct was 10–2 hawkish)</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">2027 Median Dot</span><span class="ds-kpi-val is-warn">4.6%</span><span class="ds-kpi-sub">9 see two hikes · 8 see three</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">Next FOMC Meeting</span><span class="ds-kpi-val">Jan 26–27</span><span class="ds-kpi-sub">~85% hike odds · Mar ~62%</span></div>
+          </div>
+
+          <section class="ds-svg-card">
+            <div class="ds-svg-head">
+              <div>
+                <h2 class="ds-svg-title">The 2025–2026 policy U-turn: Fed funds midpoint &amp; dissent votes</h2>
+                <p class="ds-svg-sub">All 16 FOMC meetings from Jan 2025 through Dec 2026 plus the December SEP 2027 median dot (4.6%). Gold rings mark meetings with formal dissents.</p>
+              </div>
+            </div>
+            <div class="ds-svg-wrap">${buildFedRatePathSVG()}</div>
+            <div class="ds-svg-foot">
+              <span>Source: Federal Reserve FOMC statements, minutes, and Dec 9, 2026 SEP tables</span>
+              <a href="#/doc/fed-macro-fed-tracker">Open Fed Tracker →</a>
+            </div>
+          </section>
+
+          <div class="ds-panel" style="margin-bottom:24px">
+            <h3>The regime shift in three acts</h3>
+            ${actsUl}
+          </div>
+
+          <div class="ds-controls">
+            <div class="ds-chips">
+              <button class="filter-btn${actFilter === 'all' ? ' on' : ''}" data-a="all">All Meetings (${counts.all})</button>
+              <button class="filter-btn${actFilter === 'hike' ? ' on' : ''}" data-a="hike">Hikes (${counts.hike})</button>
+              <button class="filter-btn${actFilter === 'cut' ? ' on' : ''}" data-a="cut">Cuts (${counts.cut})</button>
+              <button class="filter-btn${actFilter === 'hold' ? ' on' : ''}" data-a="hold">Holds (${counts.hold})</button>
+              <button class="filter-btn${actFilter === 'dissent' ? ' on' : ''}" data-a="dissent">Dissents (${counts.dissent})</button>
+            </div>
+          </div>
+
+          <article class="doc doc-wide" style="margin-top:8px">
+            <div class="tw">
+              <table>
+                <thead><tr><th>Meeting</th><th>Decision</th><th>Rate range after</th><th>Vote</th><th>Key takeaway</th></tr></thead>
+                <tbody>
+                  ${filtered.map((m) => `<tr>
+                    <td>${m.meetingHTML}</td>
+                    <td><span class="ds-badge ${badgeFor(m.act)}">${escH(m.decision)}</span></td>
+                    <td class="n">${escH(m.range)}</td>
+                    <td>${escH(m.vote)}${m.hasDissent ? ' <span class="ds-badge ds-badge-dissent">Dissent</span>' : ''}</td>
+                    <td>${m.takeawayHTML}</td>
+                  </tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+            <h3 id="revised-2027-calendar">Revised 2027 FOMC meeting schedule</h3>
+            <p>Announced November 12, 2026: eight Tuesday–Wednesday meetings, seven rate decisions, October 26–27 strategy-only (no rate decision), and no December 2027 meeting.</p>
+            ${calTable}
+            <h3 id="fed-to-desk-posture">Fed regime to desk posture</h3>
+            ${postureTable}
+          </article>
+        </div>`;
+
+      document.querySelectorAll('.filter-btn[data-a]').forEach((b) => {
+        b.onclick = () => { actFilter = b.dataset.a; render(); };
+      });
+    }
+    render();
+    document.title = 'FOMC Minutes Timeline · Market Desk';
     window.scrollTo(0, 0);
   }
 
@@ -980,9 +1496,16 @@
   function route() {
     if (!IDX) return;
     const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
-    if (h === 'themes') themesPage();
+    const err = (e) => { $('#view').innerHTML = `<div class="sub-wrap"><p class="empty">This note could not be opened (${escH(e.message)}).</p></div>`; };
+    if (h === 'themes' || h === 'doc/themes') themesPage().catch(err);
+    else if (h === 'doc/watchlist') watchlistPage().catch(err);
+    else if (h === 'doc/fomc-minutes-timeline') fomcTimelinePage().catch(err);
+    else if (h === 's/daily-reports') dailyReportsPage();
     else if (h === 'library') libraryPage();
-    else if (h.startsWith('doc/')) doc(h.slice(4)).catch((e) => { $('#view').innerHTML = `<div class="sub-wrap"><p class="empty">This note could not be opened (${escH(e.message)}).</p></div>`; });
+    else if (h.startsWith('doc/')) {
+      const id = h.slice(4);
+      doc(id).then(() => { if (id === 'strategy-playbook') markNav('strategy'); }).catch(err);
+    }
     else if (h.startsWith('s/')) section(h.slice(2));
     else if (h.startsWith('t/')) ticker(h.slice(2)).catch((e) => { $('#view').innerHTML = `<div class="sub-wrap"><p class="empty">Could not build this page (${escH(e.message)}).</p></div>`; });
     else if (h.startsWith('search/')) { const q = h.slice(7); if ($('#q').value !== q) $('#q').value = q; search(q); }
