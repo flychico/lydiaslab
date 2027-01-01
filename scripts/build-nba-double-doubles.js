@@ -446,6 +446,16 @@ function buildHtml(slate) {
     ["faq", "FAQ"]
   ]);
 
+  const top3Spot = best.slice(0, 3).map((p, i) => `<article class="dk-spot${i === 0 ? " lead" : ""}">
+<div class="dk-spot-top"><span class="dk-spot-rank">#${i + 1} Double-Double Shot</span></div>
+<div class="dk-spot-who">${LOGO(p.team)}<div><div class="dk-spot-name">${playerLinkHtml(p.player)}</div><div class="dk-spot-meta">${esc(NBA.nick(p.team))} ${esc(matchupText(p))}</div></div></div>
+<div class="dk-spot-num"><span class="dk-spot-pct">${pct(p.dd_prob)}</span><span class="dk-spot-odds">Fair ${esc(p.dd_odds)}</span></div>
+<div class="dk-spot-foot">Proj <strong>${r1(p.pts)} PTS / ${r1(p.reb)} REB / ${r1(p.ast)} AST</strong></div>
+</article>`).join("\n");
+
+  const railTds = selectTripleDoubles(players, 4).map(p => `<div class="dk-mini-row"><div class="dk-mini-who"><b>${esc(p.player)}</b><span>${esc(NBA.nick(p.team))} ${esc(matchupText(p))}</span></div><div class="dk-mini-val"><b>${pct(p.td_prob)}</b><span>Fair ${esc(p.td_odds)}</span></div></div>`).join("");
+  const railSleep = selectSleepers(players, 4).map(p => `<div class="dk-mini-row"><div class="dk-mini-who"><b>${esc(p.player)}</b><span>${esc(NBA.nick(p.team))} ${esc(matchupText(p))}</span></div><div class="dk-mini-val"><b>${pct(p.dd_prob)}</b><span>Fair ${esc(p.dd_odds)}</span></div></div>`).join("");
+
   const body = `
 <div class="ph-proof-bar" role="region" aria-label="Verified model record across NFL, NBA, and MLB">
   <div class="php-links">
@@ -458,10 +468,16 @@ function buildHtml(slate) {
     <a class="php-btn" href="/membership/#join">Start 7-day free trial</a>
   </div>
 </div>
-<p class="eyebrow"><a href="/nba/scoreboard/">NBA</a> · Double-Doubles &amp; Triple-Doubles</p>
-<h1>NBA double-double predictions tonight, ${esc(dLong)}</h1>
-<p class="dd-dek">Tonight's double-double and triple-double chances, projected stat lines, and last-five logs for ${esc(dShort)}.</p>
-<p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 14px">By <a href="/methodology/">Leo</a>, the New Dawn Horizon sports model · Updated ${esc(new Date(NOW).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))} ET</p>
+<header class="dk-masthead">
+  <div>
+    <p class="eyebrow"><a href="/nba/scoreboard/">NBA</a> &middot; Double-Doubles &amp; Triple-Doubles Desk</p>
+    <h1>NBA double-double predictions tonight, ${esc(dLong)}</h1>
+    <p class="dk-sub">Tonight&rsquo;s double-double and triple-double chances, projected stat lines, and last-five logs for ${esc(dShort)}. By <a href="/methodology/">Leo</a>, New Dawn Horizon &middot; Updated ${esc(new Date(NOW).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))} ET.</p>
+  </div>
+</header>
+<div class="dk-grid">
+<div class="dk-main">
+<section class="dk-spot-grid" aria-label="Tonight's top 3 double-double shots">${top3Spot}</section>
 ${directAnswerBox(players, games, dateStr)}
 ${leaderboard(players, dateStr)}
 <div id="free-card" data-leo-top-signup="1">${SIGNUP.box("night")}</div>
@@ -487,7 +503,24 @@ ${SEO.faqHtml(faq, `Questions about NBA double-doubles (${dShort})`)}
 <li><a href="/nba/referees/">NBA Referee Crew Totals &amp; Foul Splits</a></li>
 <li><a href="/nfl/anytime-touchdowns/">NFL Anytime Touchdown Predictions</a> &middot; <a href="/tools/strikeout-projections/">MLB Strikeout Projections (returns Opening Day 2027)</a></li>
 </ul></section>
-<p class="dd-next"><a class="dd-cta" href="#free-card">Get tonight's free NBA card by email before tip &rarr;</a></p>`;
+<p class="dd-next"><a class="dd-cta" href="#free-card">Get tonight's free NBA card by email before tip &rarr;</a></p>
+</div>
+<aside class="dk-rail" aria-label="Triple-double watch and Leo Membership">
+  <section class="dk-rail-card dk-rail-cta" aria-label="Leo Membership trial">
+    <p class="dk-rail-eye">Leo Member Brief</p>
+    <h2 class="dk-rail-title">Unlock every game breakdown &amp; trap warning</h2>
+    <ul class="dk-rail-list">
+      <li>Nightly NBA injury step-ups &amp; rotation shifts</li>
+      <li>Trap lines to skip before tipoff</li>
+      <li>Live 21-lane Lab board across NFL, NBA &amp; MLB</li>
+    </ul>
+    <a class="dk-cta-btn" href="/membership/#join">Start 7-day free trial &rarr;</a>
+    <span class="dk-cta-sub">$0 for 7 days &middot; $10/wk or $50/mo &middot; <a href="/membership/#samples">Sample brief</a></span>
+  </section>
+  ${railTds ? `<section class="dk-rail-card"><p class="dk-rail-eye">10+ In All 3 Categories</p><h2 class="dk-rail-title">Triple-Double Watch</h2>${railTds}<p style="margin:10px 0 0;font-size:.75rem"><a href="#triple-doubles" style="font-weight:800;color:var(--accent2)">Full Triple-Double Watch &rarr;</a></p></section>` : ""}
+  ${railSleep ? `<section class="dk-rail-card"><p class="dk-rail-eye">16% to 44% Value Range</p><h2 class="dk-rail-title">Double-Double Sleepers</h2>${railSleep}<p style="margin:10px 0 0;font-size:.75rem"><a href="#sleepers" style="font-weight:800;color:var(--accent2)">All Sleepers &rarr;</a></p></section>` : ""}
+</aside>
+</div>`;
 
   const pub = { "@type": "Organization", "@id": ORIGIN + "/#organization", name: "New Dawn Horizon", alternateName: "ND Horizon", url: ORIGIN + "/" };
   const jsonld = {
@@ -532,6 +565,7 @@ ${GA_HEAD}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/props-hub-upgrade.css?v=20270101">
+<link rel="stylesheet" href="/css/desk-remake.css?v=20270101">
 <style>
 .dd-dek{font-size:1.08rem;text-align:center;color:var(--text-dim);margin:6px auto 4px;max-width:600px}
 .dd-answer{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid #C9A84C;border-radius:14px;padding:15px 17px;margin:10px 0 14px;box-shadow:var(--shadow-sm)}
@@ -610,7 +644,7 @@ ${GA_HEAD}
 </head>
 <body>
 ${staticNav("nba")}
-<main class="dd-main">
+<main class="dd-main dk-shell">
 ${body}
 <div class="notice warn" style="margin-top:28px">For entertainment and informational purposes. Leo's double-double and triple-double probabilities are projections only, not betting advice, and no model can promise outcomes. 21+. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</div>
 </main>

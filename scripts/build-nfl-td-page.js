@@ -1022,6 +1022,20 @@ function page(W, { hub, prev, next, nextWeek, current }) {
   const finishedBanner = (hub && !upcoming.length)
     ? `<div style="margin:12px 0 16px;padding:12px 16px;border-radius:12px;background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9rem"><div><b style="color:#E8CF86">Week ${W.week} is complete.</b> Week ${W.week + 1} anytime touchdown board posts Tuesday. Last week&rsquo;s results stay below.</div><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="/nfl/week/" style="color:#E8CF86;font-weight:800;text-decoration:none">Week ${W.week + 1} card &rarr;</a><a href="/nfl/results/" style="color:#F5F0E8;font-weight:700;text-decoration:underline">Graded results</a></div></div>`
     : "";
+  const tdMatchup = p => {
+    const m = p.g && p.g.m;
+    if (!m) return TEAMS.nick(p.team);
+    const home = p.team === m.home;
+    return `${TEAMS.nick(p.team)} ${home ? "vs" : "at"} ${TEAMS.nick(home ? m.away : m.home)}`;
+  };
+  const top3Td = selectTopScorers(all, 3).map((p, i) => `<article class="dk-spot${i === 0 ? " lead" : ""}">
+<div class="dk-spot-top"><span class="dk-spot-rank">#${i + 1} Anytime TD Shot</span></div>
+<div class="dk-spot-who">${LOGO(p.team)}<div><div class="dk-spot-name">${esc(p.player)}</div><div class="dk-spot-meta">${esc(tdMatchup(p))}${p.position ? ` &middot; ${esc(p.position)}` : ""}</div></div></div>
+<div class="dk-spot-num"><span class="dk-spot-pct">${pct(p.projection)}</span><span class="dk-spot-odds">Fair ${esc(fairOdds(p.projection))}</span></div>
+<div class="dk-spot-foot">${esc(tdScoutHook(p) || "Pre-kickoff red-zone projection")}</div>
+</article>`).join("\n");
+  const railTdSleep = selectSleepers(all, 4).map(p => `<div class="dk-mini-row"><div class="dk-mini-who"><b>${esc(p.player)}</b><span>${esc(tdMatchup(p))}</span></div><div class="dk-mini-val"><b>${pct(p.projection)}</b><span>Fair ${esc(fairOdds(p.projection))}</span></div></div>`).join("");
+
   const body = `
 <div class="ph-proof-bar" role="region" aria-label="Verified model record across NFL, NBA, and MLB">
   <div class="php-links">
@@ -1034,11 +1048,17 @@ function page(W, { hub, prev, next, nextWeek, current }) {
     <a class="php-btn" href="/membership/#join">Start 7-day free trial</a>
   </div>
 </div>
-<p class="eyebrow"><a href="/nfl/">NFL</a> · Anytime touchdowns</p>
-<h1>NFL anytime touchdown predictions, Week ${W.week}</h1>
-<p class="td-dek">Week ${W.week} touchdown projections, red-zone usage, and payout calculator.${early ? " Updates on game day." : ""}</p>
-<p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 14px">By <a href="/nfl/how-leo-works/">Leo</a>, New Dawn Horizon · Updated ${esc(new Date(NOW).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))} ET</p>
+<header class="dk-masthead">
+  <div>
+    <p class="eyebrow"><a href="/nfl/">NFL</a> &middot; Anytime Touchdowns Desk</p>
+    <h1>NFL anytime touchdown predictions, Week ${W.week}</h1>
+    <p class="dk-sub">Week ${W.week} touchdown projections, red-zone usage, and payout calculator.${early ? " Updates on game day." : ""} By <a href="/nfl/how-leo-works/">Leo</a>, New Dawn Horizon &middot; Updated ${esc(new Date(NOW).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))} ET.</p>
+  </div>
+</header>
 ${finishedBanner}
+<div class="dk-grid">
+<div class="dk-main">
+${top3Td ? `<section class="dk-spot-grid" aria-label="Week ${W.week} top 3 anytime touchdown shots">${top3Td}</section>` : ""}
 ${directAnswerBox(all, W, { hub, next, nextWeek, early })}
 ${leaderboard(all, W)}
 <div id="free-card" data-leo-top-signup="1">${SIGNUP.box("td")}</div>
@@ -1070,7 +1090,30 @@ ${SEO.faqHtml(faq, `Week ${W.week} touchdown FAQ`)}
 <li><a href="/nfl/results/">Graded NFL record</a></li>
 </ul></section>
 ${CARD_LINE}
-<p class="dim">${prev ? `<a href="${prev}">Previous week</a>` : ""}${prev && next ? " · " : ""}${next ? `<a href="${next}">Next week</a>` : ""}${prev || next ? " · " : ""}<a href="/nfl/previews/">This week's picks</a> · <a href="/nfl/results/">Leo's record</a></p>`;
+<p class="dim">${prev ? `<a href="${prev}">Previous week</a>` : ""}${prev && next ? " · " : ""}${next ? `<a href="${next}">Next week</a>` : ""}${prev || next ? " · " : ""}<a href="/nfl/previews/">This week's picks</a> · <a href="/nfl/results/">Leo's record</a></p>
+</div>
+<aside class="dk-rail" aria-label="Leo Membership and TD Sleepers">
+  <section class="dk-rail-card dk-rail-cta" aria-label="Leo Membership trial">
+    <p class="dk-rail-eye">Leo Member Brief</p>
+    <h2 class="dk-rail-title">Unlock every NFL &amp; NBA breakdown</h2>
+    <ul class="dk-rail-list">
+      <li>Weekly NFL QB, wind &amp; red-zone breakdowns</li>
+      <li>Nightly NBA injury step-ups &amp; trap warnings</li>
+      <li>Live 21-lane Lab board across NFL, NBA &amp; MLB</li>
+    </ul>
+    <a class="dk-cta-btn" href="/membership/#join">Start 7-day free trial &rarr;</a>
+    <span class="dk-cta-sub">$0 for 7 days &middot; $10/wk or $50/mo &middot; <a href="/membership/#samples">Sample brief</a></span>
+  </section>
+  ${railTdSleep ? `<section class="dk-rail-card"><p class="dk-rail-eye">Value Longshots</p><h2 class="dk-rail-title">Week ${W.week} TD Sleepers</h2>${railTdSleep}<p style="margin:10px 0 0;font-size:.75rem"><a href="#sleepers" style="font-weight:800;color:var(--accent2)">All TD Sleepers &rarr;</a></p></section>` : ""}
+  <section class="dk-rail-card">
+    <p class="dk-rail-eye">NFL Desks</p>
+    <h2 class="dk-rail-title">More Week ${W.week} Boards</h2>
+    <div class="dk-mini-row"><div class="dk-mini-who"><b><a href="/nfl/receiving-yards/" style="color:inherit;text-decoration:none">WR1 &amp; WR2 Receiving Yards &rarr;</a></b><span>Projected yards vs. line</span></div></div>
+    <div class="dk-mini-row"><div class="dk-mini-who"><b><a href="/nfl/scoreboard/" style="color:inherit;text-decoration:none">NFL Scoreboard &rarr;</a></b><span>Live scores &amp; Leo leans</span></div></div>
+    <div class="dk-mini-row"><div class="dk-mini-who"><b><a href="/nfl/trends/" style="color:inherit;text-decoration:none">NFL Trends Desk &rarr;</a></b><span>Historical spots vs. Leo</span></div></div>
+  </section>
+</aside>
+</div>`;
   const pub = { "@type": "Organization", "@id": ORIGIN + "/#organization", name: "New Dawn Horizon", alternateName: "ND Horizon", url: ORIGIN + "/" };
   const jsonld = { "@context": "https://schema.org", "@graph": [
     { "@type": "Article", headline: title.replace(/\s*\|.*$/, ""), description: desc, url: ORIGIN + url, mainEntityOfPage: ORIGIN + url, author: pub, publisher: pub, dateModified: updated, isAccessibleForFree: true },
@@ -1224,6 +1267,7 @@ ${GA_HEAD}
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/live-props.css">
 <link rel="stylesheet" href="/css/props-hub-upgrade.css?v=20270101">
+<link rel="stylesheet" href="/css/desk-remake.css?v=20270101">
 <style>
 .td-table{width:100%;border-collapse:collapse;font-size:.9rem}
 .td-table th,.td-table td{padding:8px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
@@ -1346,7 +1390,7 @@ ${GA_HEAD}
 </head>
 <body>
 ${staticNav("nfl")}
-<main class="td-main">
+<main class="td-main dk-shell">
 ${body}
 <div class="notice warn" style="margin-top:28px">For entertainment and informational purposes. Leo&rsquo;s touchdown chances are information, not betting advice, and no model can promise outcomes. 21+. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</div>
 </main>

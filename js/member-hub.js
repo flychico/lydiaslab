@@ -1048,25 +1048,30 @@
             : renderGameBreakdownSection(dayAnalysis, dt, selectedGameId, fmtTipEt, fmtDateNice, boxByDate[dt]);
 
       ROOT.innerHTML = `
-        <header class="mh-topbar">
-          <div class="mh-topbar-left">
-            <h1 class="mh-topbar-title">Member Hub${user.name ? " · " + esc(user.name.split(" ")[0]) : ""}</h1>
-            <div class="mh-topbar-meta">
-              <span class="mh-dot-live">&#9679; Active</span>
-              <span>${esc(user.email)}</span>
+        <header class="mh-dash-cmd">
+          <div class="mh-dc-top">
+            <div class="mh-dc-left">
+              <div class="mh-dc-eyebrow"><span class="mh-dot-live">&#9679; Active Member</span> &middot; ${esc(user.email)}</div>
+              <h1 class="mh-dc-title">Leo Member Desk${user.name ? " &middot; " + esc(user.name.split(" ")[0]) : ""}</h1>
+            </div>
+            <div class="mh-dc-controls">
+              <div class="mh-date-inline" aria-label="Change date">
+                <button type="button" id="mh-prev-day" ${idx <= 0 ? "disabled" : ""} aria-label="Previous date">&larr;</button>
+                <select id="mh-date-pick" aria-label="Select date">${optionsHtml}</select>
+                <button type="button" id="mh-next-day" ${idx < 0 || idx >= allDates.length - 1 ? "disabled" : ""} aria-label="Next date">&rarr;</button>
+              </div>
+              <button type="button" class="mh-dc-logout" id="mh-logout-btn">Sign Out</button>
             </div>
           </div>
-          <div class="mh-topbar-right">
-            <div class="mh-date-inline" aria-label="Change date">
-              <button type="button" id="mh-prev-day" ${idx <= 0 ? "disabled" : ""} aria-label="Previous date">&larr;</button>
-              <select id="mh-date-pick" aria-label="Select date">${optionsHtml}</select>
-              <button type="button" id="mh-next-day" ${idx < 0 || idx >= allDates.length - 1 ? "disabled" : ""} aria-label="Next date">&rarr;</button>
-            </div>
-            <button type="button" class="mh-logout" id="mh-logout-btn">Sign Out</button>
+          <div class="mh-dc-kpis" aria-label="Member Desk summary">
+            <div class="mh-dc-kpi"><span>Live Lab Board</span><b>${esc(kpiLabBig)}</b><small>${esc(kpiLabSub)}</small></div>
+            <div class="mh-dc-kpi"><span>NBA Slate</span><b>${esc(kpiNbaBig)}</b><small>${esc(kpiNbaSub)}</small></div>
+            <div class="mh-dc-kpi"><span>NFL WR Board</span><b>${esc(kpiNflBig)}</b><small>${esc(kpiNflSub)}</small></div>
+            <div class="mh-dc-kpi"><span>Trends Alignment</span><b>${esc(kpiTrendBig)}</b><small>${esc(kpiTrendSub)}</small></div>
           </div>
         </header>
 
-        <div class="mh-workspace-tabs" role="navigation" aria-label="Member Hub views">
+        <div class="mh-workspace-tabs mh-ws-upgraded" role="navigation" aria-label="Member Hub views">
           <div class="mh-ws-group" role="tablist">
             <button type="button" role="tab" aria-selected="${activeTab === "games"}" class="mh-ws-tab${activeTab === "games" ? " active" : ""}" data-ws-tab="games">Games <span class="cnt">${dayAnalysisCount}</span></button>
             <button type="button" role="tab" aria-selected="${activeTab === "sheets"}" class="mh-ws-tab${activeTab === "sheets" ? " active" : ""}" data-ws-tab="sheets">Projections <span class="cnt">${nbaCalls.length}</span></button>
@@ -1074,7 +1079,8 @@
             <button type="button" role="tab" aria-selected="${activeTab === "trends"}" class="mh-ws-tab${activeTab === "trends" ? " active" : ""}" data-ws-tab="trends">Trends &amp; Briefs</button>
           </div>
           <div class="mh-ws-ext">
-            <a href="/nba/scoreboard/?d=${encodeURIComponent(dt)}">NBA Board &rarr;</a>
+            <a href="/nba/previews/">NBA Picks Desk &rarr;</a>
+            <a href="/nba/tools/player-props/">Player Props &rarr;</a>
             <a href="/nfl/scoreboard/">NFL Board &rarr;</a>
           </div>
         </div>

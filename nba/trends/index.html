@@ -29,11 +29,12 @@
 <link rel="stylesheet" href="/css/trends.css?v=20261227b">
 <link rel="stylesheet" href="/css/trends-hub.css?v=20261227b">
 <link rel="stylesheet" href="/css/props-hub-upgrade.css?v=20270101">
+<link rel="stylesheet" href="/css/desk-remake.css?v=20270101">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Leo NBA Trends Explorer","url":"https://ndhorizon.com/nba/trends/","applicationCategory":"SportsApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free NBA betting trends explorer: backtest spreads, moneylines, totals, rest days, back to backs, and blowout bounce-backs.","publisher":{"@id":"https://ndhorizon.com/#organization"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is an NBA betting trend?","acceptedAnswer":{"@type":"Answer","text":"A trend is how NBA teams in one situation have performed in the past, for example underdogs after a 15+ point win or teams on a back to back. Leo Trends grades every game in our 2025-26 and 2026-27 database at its closing line so you can verify a spot yourself."}},{"@type":"Question","name":"Do trends predict what happens next?","acceptedAnswer":{"@type":"Answer","text":"No. A trend is a record of the past. Always check the sample size, season split, and injury context."}},{"@type":"Question","name":"Where do the lines and results come from?","acceptedAnswer":{"@type":"Answer","text":"Leo saves the scores and closing lines for every NBA game. Spread and total units use -110; moneyline units use the closing moneyline. The line on each game card is the one Leo's own number was compared with."}},{"@type":"Question","name":"Does Leo use trends in its NBA picks?","acceptedAnswer":{"@type":"Answer","text":"No. Leo's official NBA calls come strictly from its statistical model and are frozen before tipoff and graded in public."}}]}]}</script>
 </head>
 <body data-trend-sport="nba">
 <nav id="nav"><div class="nav-inner"><a class="brand" href="/" aria-label="Leo by New Dawn Horizon (ND Horizon), home"><img class="brand-mark" src="/brand/logos/ndh-icon-gold.svg" alt="New Dawn Horizon" width="34" height="34"><span class="brand-words"><span class="brand-leo">Leo</span></span></a><div class="nav-links"><a class="navlink" href="/nba/scoreboard/">Scoreboard</a><a class="navlink" href="/nba/previews/">Picks</a><a class="navlink" href="/nba/tools/player-props/">Player Props</a><a class="navlink" href="/nba/trends/">Trends</a><a class="navlink" href="/nba/teams/">Teams</a><a class="navlink" href="/nba/stats/">Stats</a><a class="navlink" href="/nba/results/">Results</a><a class="navlink navlink-cta" href="/membership/">Join from $10</a></div></div></nav>
-<main class="tr-wrap th">
+<main class="tr-wrap th dk-shell">
   <div class="ph-proof-bar" role="region" aria-label="Verified model record across NFL, NBA, and MLB">
     <div class="php-links">
       <a href="/nfl/results/"><b>NFL</b> 222-146-2 <span class="php-pill">+21.1u</span></a>
@@ -45,22 +46,26 @@
       <a class="php-btn" href="/membership/#join">Start 7-day free trial</a>
     </div>
   </div>
-  <header class="tr-hero" id="top">
-    <p class="eyebrow">NBA &middot; Trends</p>
-    <h1>NBA betting trends for tonight&rsquo;s games</h1>
+  <header class="tr-hero dk-masthead" id="top">
+    <div>
+      <p class="eyebrow">NBA &middot; Trends Desk</p>
+      <h1>NBA betting trends for tonight&rsquo;s games</h1>
+      <p class="tr-updated" id="tr-updated">Data through Dec 31, 2026, every game since 2025</p>
+    </div>
     <div class="tr-sport-tabs" role="navigation" aria-label="Trends by sport">
       <a href="/nfl/trends/">NFL Trends</a>
       <a href="/nba/trends/" class="on" aria-current="page">NBA Trends</a>
       <a href="/mlb/trends/">MLB Trends</a>
     </div>
-    <p class="tr-updated" id="tr-updated">Data through Dec 31, 2026, every game since 2025</p>
   </header>
 
+  <div class="dk-grid">
+  <div class="dk-main">
   <section class="th-games" id="games" aria-label="NBA games">
-    <div class="th-band"><small>NBA · Next games</small><h2>Friday, January 1</h2></div>
+    <div class="th-band"><small>NBA · Tonight&rsquo;s games</small><h2>Friday, January 1</h2></div>
     <div class="th-chips" role="group" aria-label="Show games"><button type="button" class="on" aria-pressed="true" data-f="all">All games</button><button type="button" aria-pressed="false" data-f="agree">Leo and trend agree</button><button type="button" aria-pressed="false" data-f="gap">Biggest gap</button></div>
     <p class="th-none" id="th-none" role="status" hidden>No game has Leo and the trend leaning the same way right now.</p>
-    <div class="th-list" id="th-list">
+    <div class="th-list dk-trends-grid" id="th-list">
 <details class="th-card" data-key="noline" data-gap="" data-gid="401910235" data-start="2027-01-01T22:00:00.000Z">
 <summary><span class="th-top"><b>Spurs at Wizards</b><i>5:00 PM ET</i></span>
 <span class="th-nums"><span>Line <b>Not posted yet</b></span><span>Leo <b>Spurs by 15.3</b></span></span>
@@ -109,7 +114,7 @@
   </section>
 
   <details class="th-more" id="more-games"><summary>More games on tonight&rsquo;s slate (Show all 6 games)</summary>
-    <div class="th-list" id="th-rest">
+    <div class="th-list dk-trends-grid" id="th-rest">
 <details class="th-card" data-key="none" data-gap="5.9" data-gid="401910239" data-start="2027-01-02T01:30:00.000Z">
 <summary><span class="th-top"><b>Mavericks at Rockets</b><i>8:30 PM ET</i></span>
 <span class="th-nums"><span>Line <b>Rockets -15.5</b></span><span>Leo <b>Rockets by 9.6</b></span></span>
@@ -178,7 +183,7 @@
 <p class="tr-warn">When Leo is at least 1 point from the line and the trend leans the same way, that game goes in this test before it starts. One unit each at -110, counted from Dec 27, 2026. This is a test, not an official record.</p>
 <ul class="th-recs"><li><b>NFL</b><span>1-3-1, -2.09 units</span></li><li><b>NBA</b><span>1-1, -0.09 units</span></li><li><b>Both</b><span>2-4-1, -2.18 units</span></li></ul>
 <p class="th-bar">7 of 200 graded, too few games to mean anything yet</p>
-<div class="tr-tablewrap"><table class="tr-log"><thead><tr><th>Date</th><th>Game</th><th>Side</th><th>Leo</th><th>Result</th></tr></thead><tbody><tr><td>2027-01-03</td><td>Lions at Bears</td><td>Lions +5.5</td><td>Bears by 0.4</td><td>Not started</td></tr><tr><td>2027-01-03</td><td>Raiders at Cardinals</td><td>Cardinals +5.5</td><td>Raiders by 0.8</td><td>Not started</td></tr><tr><td>2027-01-03</td><td>Bills at Dolphins</td><td>Dolphins +16.5</td><td>Bills by 11.3</td><td>Not started</td></tr><tr><td>2027-01-03</td><td>Colts at Browns</td><td>Colts +6.5</td><td>Browns by 3</td><td>Not started</td></tr><tr><td>2026-12-31</td><td>Ravens at Bengals</td><td>Ravens +10.5</td><td>Bengals by 7.5</td><td>Not started</td></tr><tr><td>2026-12-31</td><td>Nuggets at Timberwolves</td><td>Timberwolves +2.5</td><td>Nuggets by 1.1</td><td>Lost</td></tr><tr><td>2026-12-29</td><td>Rockets at Lakers</td><td>Lakers +1.5</td><td>Rockets by 0.3</td><td>Won</td></tr><tr><td>2026-12-27</td><td>Titans at Raiders</td><td>Titans +2.5</td><td>Titans by 0.9</td><td>Lost</td></tr><tr><td>2026-12-27</td><td>Cardinals at Saints</td><td>Cardinals +7.5</td><td>Saints by 4.8</td><td>Lost</td></tr><tr><td>2026-12-27</td><td>Browns at Ravens</td><td>Browns +3</td><td>Ravens by 2</td><td>Push</td></tr><tr><td>2026-12-27</td><td>Chargers at Dolphins</td><td>Dolphins +4.5</td><td>Dolphins by 2.6</td><td>Won</td></tr><tr><td>2026-12-27</td><td>Patriots at Jets</td><td>Patriots +2.5</td><td>Jets by 0.3</td><td>Lost</td></tr></tbody></table></div>
+<div class="tr-tablewrap"><table class="tr-log"><thead><tr><th>Date</th><th>Game</th><th>Side</th><th>Leo</th><th>Result</th></tr></thead><tbody><tr><td>2027-01-03</td><td>Lions at Bears</td><td>Lions +5.5</td><td>Bears by 0.4</td><td>Not started</td></tr><tr><td>2027-01-03</td><td>Raiders at Cardinals</td><td>Cardinals +5.5</td><td>Raiders by 0.8</td><td>Not started</td></tr><tr><td>2027-01-03</td><td>Bills at Dolphins</td><td>Dolphins +16.5</td><td>Bills by 11.3</td><td>Not started</td></tr><tr><td>2027-01-03</td><td>Colts at Browns</td><td>Colts +6.5</td><td>Browns by 3</td><td>Not started</td></tr><tr><td>2026-12-31</td><td>Ravens at Bengals</td><td>Ravens +10.5</td><td>Bengals by 7.5</td><td>Waiting on the score</td></tr><tr><td>2026-12-31</td><td>Nuggets at Timberwolves</td><td>Timberwolves +2.5</td><td>Nuggets by 1.1</td><td>Lost</td></tr><tr><td>2026-12-29</td><td>Rockets at Lakers</td><td>Lakers +1.5</td><td>Rockets by 0.3</td><td>Won</td></tr><tr><td>2026-12-27</td><td>Titans at Raiders</td><td>Titans +2.5</td><td>Titans by 0.9</td><td>Lost</td></tr><tr><td>2026-12-27</td><td>Cardinals at Saints</td><td>Cardinals +7.5</td><td>Saints by 4.8</td><td>Lost</td></tr><tr><td>2026-12-27</td><td>Browns at Ravens</td><td>Browns +3</td><td>Ravens by 2</td><td>Push</td></tr><tr><td>2026-12-27</td><td>Chargers at Dolphins</td><td>Dolphins +4.5</td><td>Dolphins by 2.6</td><td>Won</td></tr><tr><td>2026-12-27</td><td>Patriots at Jets</td><td>Patriots +2.5</td><td>Jets by 0.3</td><td>Lost</td></tr></tbody></table></div>
       </div>
     </details>
 
@@ -194,6 +199,29 @@
 <div class="tr-faq"><h3>What is an NBA betting trend?</h3><p>A trend is how NBA teams in one situation have performed in the past, for example underdogs after a 15+ point win or teams on a back to back. Leo Trends grades every game in our 2025-26 and 2026-27 database at its closing line so you can verify a spot yourself.</p><h3>Do trends predict what happens next?</h3><p>No. A trend is a record of the past. Always check the sample size, season split, and injury context.</p><h3>Where do the lines and results come from?</h3><p>Leo saves the scores and closing lines for every NBA game. Spread and total units use -110; moneyline units use the closing moneyline. The line on each game card is the one Leo's own number was compared with.</p><h3>Does Leo use trends in its NBA picks?</h3><p>No. Leo's official NBA calls come strictly from its statistical model and are frozen before tipoff and graded in public.</p><p style="margin-top:12px"><a href="/nba/previews/">See Leo&rsquo;s official NBA calls tonight &rarr;</a> &middot; <a href="/nba/results/">Every Leo NBA call, graded &rarr;</a></p></div>
       </div>
     </details>
+  </div>
+  <aside class="dk-rail" aria-label="Leo Membership and Quick Tools">
+    <section class="dk-rail-card dk-rail-cta" aria-label="Leo Membership trial">
+      <p class="dk-rail-eye">Leo Member Brief</p>
+      <h2 class="dk-rail-title">Pair trends with Leo&rsquo;s pre-game edge</h2>
+      <ul class="dk-rail-list">
+        <li>Nightly NBA &amp; NFL matchup breakdowns</li>
+        <li>Trap lines to skip before tipoff or kickoff</li>
+        <li>Live 21-lane Lab board across NFL, NBA &amp; MLB</li>
+      </ul>
+      <a class="dk-cta-btn" href="/membership/#join">Start 7-day free trial &rarr;</a>
+      <span class="dk-cta-sub">$0 for 7 days &middot; $10/wk or $50/mo &middot; <a href="/membership/#samples">Sample brief</a></span>
+    </section>
+    <section class="dk-rail-card">
+      <p class="dk-rail-eye">Quick Desks</p>
+      <h2 class="dk-rail-title">Explore Today&rsquo;s Boards</h2>
+      <div class="dk-mini-row"><div class="dk-mini-who"><b><a href="/nba/previews/" style="color:inherit;text-decoration:none">NBA Picks Desk &rarr;</a></b><span>Leo spread vs. market line</span></div></div>
+      <div class="dk-mini-row"><div class="dk-mini-who"><b><a href="/nba/tools/player-props/" style="color:inherit;text-decoration:none">NBA Player Props &rarr;</a></b><span>PTS, REB, AST &amp; PRA workbench</span></div></div>
+      <div class="dk-mini-row"><div class="dk-mini-who"><b><a href="/nfl/anytime-touchdowns/" style="color:inherit;text-decoration:none">NFL Anytime TDs &rarr;</a></b><span>Red-zone probabilities &amp; calc</span></div></div>
+      <div class="dk-mini-row"><div class="dk-mini-who"><b><a href="/nfl/receiving-yards/" style="color:inherit;text-decoration:none">NFL WR Receiving Yards &rarr;</a></b><span>WR1 &amp; WR2 projections</span></div></div>
+    </section>
+  </aside>
+  </div>
 </main>
 <footer id="footer"><div><strong>New Dawn Horizon (ND Horizon)</strong> &middot; Leo Sports Predictions &amp; Analytics</div><div>Leo provides analysis and education only, not betting advice. Odds and stats can change quickly; always verify with your sportsbook. 21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</div><div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> &middot; <a href="/writers/lynold/">Lynold Rivera</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="mailto:support@ndhorizon.com">Contact</a></div></footer>
 <script src="/js/app.js"></script>

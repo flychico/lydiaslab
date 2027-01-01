@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="/css/live-props.css">
 <link rel="stylesheet" href="/css/test-leans.css?v=20261227">
 <link rel="stylesheet" href="/css/props-hub-upgrade.css?v=20270101">
+<link rel="stylesheet" href="/css/desk-remake.css?v=20270101">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does Leo project WR receiving yards?","acceptedAnswer":{"@type":"Answer","text":"Leo evaluates WR1 and WR2 wide receivers using zero sportsbook line inputs. The projection blends expected targets, yards per target, the opponent's pass defense, injury status and weather, and is shown beside the posted market line."}},{"@type":"Question","name":"Why does Leo focus on WR1 and WR2 receivers?","acceptedAnswer":{"@type":"Answer","text":"In live 2026 tracking across 700 graded receiving yards props (Weeks 2-12), WR1 and WR2 wide receivers showed steadier target volume and stronger results than depth receivers."}}]}</script>
 <style>
   .rc-wrap{max-width:1120px;margin:0 auto;padding:18px 16px 48px}
@@ -79,7 +80,7 @@
 </head>
 <body>
 <nav id="nav"><div class="nav-inner"><a class="brand" href="/" aria-label="Leo by New Dawn Horizon (ND Horizon), home"><img class="brand-mark" src="/brand/logos/ndh-icon-gold.svg" alt="New Dawn Horizon" width="34" height="34"><span class="brand-words"><span class="brand-leo">Leo</span></span></a><div class="nav-links"><a class="navlink" href="/nfl/scoreboard/">Scoreboard</a><a class="navlink" href="/nfl/previews/">Picks</a><a class="navlink" href="/nfl/week/">Week card</a><a class="navlink" href="/nfl/matchups/">Matchups</a><a class="navlink" href="/nfl/anytime-touchdowns/">Touchdowns</a><a class="navlink" href="/nfl/receiving-yards/">Receiving Yards</a><a class="navlink" href="/nfl/teams/">Teams</a><a class="navlink" href="/nfl/tools/">Lab</a><a class="navlink" href="/nfl/stats/">Stats</a><a class="navlink" href="/nfl/results/">Results</a><a class="navlink" href="/about/">About</a><a class="navlink navlink-cta" href="/membership/">Join from $10</a></div></div></nav>
-<main class="rc-wrap">
+<main class="rc-wrap dk-shell">
   <div class="ph-proof-bar" role="region" aria-label="Verified model record across NFL, NBA, and MLB">
     <div class="php-links">
       <a href="/nfl/results/"><b>NFL</b> 222-146-2 <span class="php-pill">+21.1u</span></a>
@@ -91,13 +92,18 @@
       <a class="php-btn" href="/membership/#join">Start 7-day free trial</a>
     </div>
   </div>
-  <section class="rc-hero">
-    <p class="rc-eyebrow"><a href="/nfl/">NFL</a> &middot; Receiving Yards &middot; Week 17</p>
-    <h1>WR1 &amp; WR2 Receiving Yards Projections</h1>
-    <p>WR1 and WR2 receiving yards projections beside the posted line. Qualifying spots are listed below as Leo Leans.</p>
-    <p class="rc-byline">By <a href="/nfl/how-leo-works/">Leo</a>, New Dawn Horizon &middot; 64 WRs projected (32 WR1 &middot; 32 WR2) &middot; Updated pre-kickoff</p>
-  </section>
+  <header class="rc-hero dk-masthead">
+    <div>
+      <p class="rc-eyebrow"><a href="/nfl/">NFL</a> &middot; Receiving Yards Desk &middot; Week 17</p>
+      <h1>WR1 &amp; WR2 Receiving Yards Projections</h1>
+      <p class="dk-sub">WR1 and WR2 receiving yards projections beside the posted line. By <a href="/nfl/how-leo-works/">Leo</a>, New Dawn Horizon &middot; 60 WRs projected (30 WR1 &middot; 30 WR2) &middot; Updated pre-kickoff.</p>
+    </div>
+  </header>
 
+  
+
+  <div class="dk-grid">
+  <div class="dk-main">
   
 
   <div id="test-leans"></div>
@@ -110,66 +116,26 @@
     <div>
       <div style="font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878">Free Game-Morning Delivery</div>
       <div style="font-family:'EB Garamond',Georgia,serif;font-size:1.38rem;font-weight:600;color:#fff;margin:2px 0 4px">Get Sunday&rsquo;s Free NFL Card Before Lines Move</div>
-      <p style="margin:0;font-size:.82rem;color:rgba(245,240,232,.8)">Delivered free by email before kickoff with game reads and projections. Moneyline and spread calls are graded in <a href="/nfl/results/" style="color:#E4C878">NFL Results</a>. Want the full Member Brief? <a href="/membership/#join" style="color:#E4C878;font-weight:800">Start 7 day free trial ($10/week or $50/month) &rarr;</a></p>
+      <p style="margin:0;font-size:.82rem;color:rgba(245,240,232,.8)">Delivered free by email before kickoff with game reads and projections. Moneyline and spread calls are graded in <a href="/nfl/results/" style="color:#E4C878">NFL Results</a>. Want the full Member Brief? <a href="/membership/#join" style="color:#E4C878;font-weight:800">Start 7-day free trial ($10/week or $50/month) &rarr;</a></p>
     </div>
     <form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. The next free card arrives before kickoff." style="display:flex;gap:8px;flex-wrap:wrap">
       <input type="hidden" name="bot-field">
       <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 160px;min-width:0;border:0;border-radius:9px;padding:9px 12px;background:#fff;color:#2A2620">
       <button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:9px 15px;font-weight:900;cursor:pointer">Send Free Card</button>
     </form>
-    <div style="grid-column:1/-1;font-size:.72rem;color:rgba(245,240,232,.74);margin-top:-4px">21+ only. Gambling problem? Call 1-800-MY-RESET (1-800-697-3738). Unsubscribe anytime.</div>
+    <div style="grid-column:1/-1;font-size:.72rem;color:rgba(245,240,232,.84);margin-top:-4px">21+ only. Gambling problem? Call 1-800-MY-RESET (1-800-697-3738). Unsubscribe anytime.</div>
   </section>
 
   <h2 class="rc-sec"><span>Full Week 17 WR1 &amp; WR2 Receiving Yards Board</span><span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a class="wk-link" href="/nfl/results/" style="font-size:.86rem">Graded NFL Results &rarr;</a><span id="rec-wb-share-slot"></span></span></h2>
   <div class="rc-controls">
     <input id="rec-q" type="search" placeholder="Search player, team, or matchup..." aria-label="Search WR receiving yards">
     <select id="rec-depth" aria-label="Filter depth"><option value="">WR1 &amp; WR2</option><option value="WR1">WR1 only</option><option value="WR2">WR2 only</option></select>
-    <select id="rec-game" aria-label="Filter game"><option value="">All games (16)</option><option value="BAL @ CIN">BAL @ CIN</option><option value="BUF @ MIA">BUF @ MIA</option><option value="DEN @ NE">DEN @ NE</option><option value="DET @ CHI">DET @ CHI</option><option value="HOU @ GB">HOU @ GB</option><option value="IND @ CLE">IND @ CLE</option><option value="KC @ LAC">KC @ LAC</option><option value="LA @ TB">LA @ TB</option><option value="LV @ ARI">LV @ ARI</option><option value="MIN @ NYJ">MIN @ NYJ</option><option value="NO @ ATL">NO @ ATL</option><option value="NYG @ DAL">NYG @ DAL</option><option value="PHI @ SF">PHI @ SF</option><option value="PIT @ TEN">PIT @ TEN</option><option value="SEA @ CAR">SEA @ CAR</option><option value="WAS @ JAX">WAS @ JAX</option></select>
+    <select id="rec-game" aria-label="Filter game"><option value="">All games (15)</option><option value="BUF @ MIA">BUF @ MIA</option><option value="DEN @ NE">DEN @ NE</option><option value="DET @ CHI">DET @ CHI</option><option value="HOU @ GB">HOU @ GB</option><option value="IND @ CLE">IND @ CLE</option><option value="KC @ LAC">KC @ LAC</option><option value="LA @ TB">LA @ TB</option><option value="LV @ ARI">LV @ ARI</option><option value="MIN @ NYJ">MIN @ NYJ</option><option value="NO @ ATL">NO @ ATL</option><option value="NYG @ DAL">NYG @ DAL</option><option value="PHI @ SF">PHI @ SF</option><option value="PIT @ TEN">PIT @ TEN</option><option value="SEA @ CAR">SEA @ CAR</option><option value="WAS @ JAX">WAS @ JAX</option></select>
   </div>
   <div class="rc-tbl-wrap">
     <table class="rc-tbl" id="rec-tbl">
       <thead><tr><th>Receiver</th><th>Depth</th><th class="num">Leo Proj</th><th class="num">Market Line</th><th class="num">Gap</th><th class="num">Projected Range</th><th class="num">Exp Tgts</th><th class="num">YPT</th><th class="num">Opp Adj</th></tr></thead>
-      <tbody><tr data-depth="WR1" data-game="BAL @ CIN" data-search="ja&#39;marr chase cin bal @ cin">
-      <td><b>Ja&#39;Marr Chase</b><div class="sub-td">CIN &middot; <a href="/nfl/matchups/bengals-vs-ravens/">BAL @ CIN</a> &middot; Thu, Dec 31</div></td>
-      <td><span class="rc-depth wr1">WR1</span></td>
-      <td class="num"><b>71</b></td>
-      <td class="num">90.5</td>
-      <td class="num"><span class="neg">-19.5 (Under)</span></td>
-      <td class="num"><b>21 to 122 yds</b><div class="sub-td">5 to 14 tgts</div></td>
-      <td class="num">9.6</td>
-      <td class="num">8.2</td>
-      <td class="num">+2.7%</td>
-    </tr><tr data-depth="WR2" data-game="BAL @ CIN" data-search="ja&#39;kobi lane bal bal @ cin">
-      <td><b>Ja&#39;Kobi Lane</b><div class="sub-td">BAL &middot; <a href="/nfl/matchups/bengals-vs-ravens/">BAL @ CIN</a> &middot; Thu, Dec 31</div></td>
-      <td><span class="rc-depth wr2">WR2</span></td>
-      <td class="num"><b>33</b></td>
-      <td class="num">49.5</td>
-      <td class="num"><span class="neg">-16.5 (Under)</span></td>
-      <td class="num"><b>2 to 70 yds</b><div class="sub-td">1 to 7 tgts</div></td>
-      <td class="num">4.2</td>
-      <td class="num">8.5</td>
-      <td class="num">+3.2%</td>
-    </tr><tr data-depth="WR2" data-game="BAL @ CIN" data-search="tee higgins cin bal @ cin">
-      <td><b>Tee Higgins</b><div class="sub-td">CIN &middot; <a href="/nfl/matchups/bengals-vs-ravens/">BAL @ CIN</a> &middot; Thu, Dec 31</div></td>
-      <td><span class="rc-depth wr2">WR2</span></td>
-      <td class="num"><b>56</b></td>
-      <td class="num">69.5</td>
-      <td class="num"><span class="neg">-13.5 (Under)</span></td>
-      <td class="num"><b>11 to 103 yds</b><div class="sub-td">3 to 10 tgts</div></td>
-      <td class="num">6.4</td>
-      <td class="num">9.7</td>
-      <td class="num">+2.7%</td>
-    </tr><tr data-depth="WR1" data-game="BAL @ CIN" data-search="zay flowers bal bal @ cin">
-      <td><b>Zay Flowers</b><div class="sub-td">BAL &middot; <a href="/nfl/matchups/bengals-vs-ravens/">BAL @ CIN</a> &middot; Thu, Dec 31</div></td>
-      <td><span class="rc-depth wr1">WR1</span></td>
-      <td class="num"><b>68</b></td>
-      <td class="num">76.5</td>
-      <td class="num"><span class="neg">-8.5 (Under)</span></td>
-      <td class="num"><b>20 to 118 yds</b><div class="sub-td">4 to 12 tgts</div></td>
-      <td class="num">8.2</td>
-      <td class="num">9.2</td>
-      <td class="num">+3.2%</td>
-    </tr><tr data-depth="WR1" data-game="SEA @ CAR" data-search="jaxon smith-njigba sea sea @ car">
+      <tbody><tr data-depth="WR1" data-game="SEA @ CAR" data-search="jaxon smith-njigba sea sea @ car">
       <td><b>Jaxon Smith-Njigba</b> <span class="av-tag av-rest" title="Not injury related - resting player · Did Not Participate In Practice">Rest</span><div class="sub-td">SEA &middot; <a href="/nfl/matchups/panthers-vs-seahawks/">SEA @ CAR</a> &middot; Sun, Jan 3</div></td>
       <td><span class="rc-depth wr1">WR1</span></td>
       <td class="num"><b>97</b></td>
@@ -774,6 +740,29 @@
   </div>
 
   <p class="small dim" style="margin-top:16px"><b>Method:</b> Projections blend volume-weighted yards per target, air-yards depth, rookie share adjustments, game-script blowout trim, quarterback-change adjustments, and opponent pass-defense splits. Projected ranges show floor-to-ceiling target and yardage variance; Questionable and Rest designations skip Over calls. Explore <a href="/nfl/anytime-touchdowns/">Anytime TDs</a> &middot; <a href="/nfl/teams/">Team Edge Explorer</a> &middot; <a href="/nfl/referees/">Referee ATS Trends</a> &middot; <a href="/nfl/results/">NFL Results</a>.</p>
+  </div>
+  <aside class="dk-rail" aria-label="Leo Membership and Top WR Gaps">
+    <section class="dk-rail-card dk-rail-cta" aria-label="Leo Membership trial">
+      <p class="dk-rail-eye">Leo Member Brief</p>
+      <h2 class="dk-rail-title">Unlock every NFL &amp; NBA breakdown</h2>
+      <ul class="dk-rail-list">
+        <li>Weekly NFL WR1/WR2 sheets &amp; wind checks</li>
+        <li>Nightly NBA injury step-ups &amp; trap warnings</li>
+        <li>Live 21-lane Lab board across NFL, NBA &amp; MLB</li>
+      </ul>
+      <a class="dk-cta-btn" href="/membership/#join">Start 7-day free trial &rarr;</a>
+      <span class="dk-cta-sub">$0 for 7 days &middot; $10/wk or $50/mo &middot; <a href="/membership/#samples">Sample brief</a></span>
+    </section>
+    
+    <section class="dk-rail-card">
+      <p class="dk-rail-eye">NFL Desks</p>
+      <h2 class="dk-rail-title">More Week 17 Boards</h2>
+      <div class="dk-mini-row"><div class="dk-mini-who"><b><a href="/nfl/anytime-touchdowns/" style="color:inherit;text-decoration:none">Anytime Touchdowns &rarr;</a></b><span>Red-zone probabilities &amp; calc</span></div></div>
+      <div class="dk-mini-row"><div class="dk-mini-who"><b><a href="/nfl/scoreboard/" style="color:inherit;text-decoration:none">NFL Scoreboard &rarr;</a></b><span>Live scores &amp; Leo leans</span></div></div>
+      <div class="dk-mini-row"><div class="dk-mini-who"><b><a href="/nfl/trends/" style="color:inherit;text-decoration:none">NFL Trends Desk &rarr;</a></b><span>Historical spots vs. Leo</span></div></div>
+    </section>
+  </aside>
+  </div>
 </main>
 <footer id="footer"><div><strong>New Dawn Horizon (ND Horizon)</strong> &middot; Leo Sports Predictions &amp; Analytics</div><div>Leo provides analysis and education only, not betting advice. Odds and stats can change quickly; always verify with your sportsbook. 21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</div><div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> &middot; <a href="/writers/lynold/">Lynold Rivera</a> &middot; <a href="/nfl/how-leo-works/">How Leo Works</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="mailto:support@ndhorizon.com">Contact</a></div></footer>
 <script src="/js/app.js"></script>
@@ -782,11 +771,11 @@
 <script src="/js/card-share.js"></script>
 <script>
 renderNav("/nfl/receiving-yards/"); renderFooter();
-if(window.LeoTestLeans) LeoTestLeans.mount(document.getElementById("test-leans"),"nfl",["2026-12-31","2027-01-02","2027-01-03","2027-01-04"]);
+if(window.LeoTestLeans) LeoTestLeans.mount(document.getElementById("test-leans"),"nfl",["2027-01-02","2027-01-03","2027-01-04"]);
 (function(){
   const q=document.getElementById("rec-q"), dp=document.getElementById("rec-depth"), gm=document.getElementById("rec-game");
   const rows=[...document.querySelectorAll("#rec-tbl tbody tr[data-depth]")];
-  const BOARD_ROWS=[{"player":"Ja'Marr Chase","team":"CIN","depth":"WR1","matchup":"BAL @ CIN","date":"2026-12-31","proj":71,"line":90.5,"over_price":-115,"under_price":-115,"official":false},{"player":"Ja'Kobi Lane","team":"BAL","depth":"WR2","matchup":"BAL @ CIN","date":"2026-12-31","proj":33,"line":49.5,"over_price":-113,"under_price":-110,"official":false},{"player":"Tee Higgins","team":"CIN","depth":"WR2","matchup":"BAL @ CIN","date":"2026-12-31","proj":56,"line":69.5,"over_price":-111,"under_price":-113,"official":false},{"player":"Zay Flowers","team":"BAL","depth":"WR1","matchup":"BAL @ CIN","date":"2026-12-31","proj":68,"line":76.5,"over_price":-112,"under_price":-113,"official":false},{"player":"Jaxon Smith-Njigba","team":"SEA","depth":"WR1","matchup":"SEA @ CAR","date":"2027-01-03","proj":97,"official":false},{"player":"CeeDee Lamb","team":"DAL","depth":"WR1","matchup":"NYG @ DAL","date":"2027-01-03","proj":79,"official":false},{"player":"Chris Olave","team":"NO","depth":"WR1","matchup":"NO @ ATL","date":"2027-01-03","proj":74,"official":false},{"player":"Amon-Ra St. Brown","team":"DET","depth":"WR1","matchup":"DET @ CHI","date":"2027-01-03","proj":72,"official":false},{"player":"George Pickens","team":"DAL","depth":"WR2","matchup":"NYG @ DAL","date":"2027-01-03","proj":68,"official":false},{"player":"Drake London","team":"ATL","depth":"WR1","matchup":"NO @ ATL","date":"2027-01-03","proj":67,"official":false},{"player":"DeVonta Smith","team":"PHI","depth":"WR1","matchup":"PHI @ SF","date":"2027-01-03","proj":67,"official":false},{"player":"Christian Watson","team":"GB","depth":"WR2","matchup":"HOU @ GB","date":"2027-01-04","proj":64,"official":false},{"player":"Malik Nabers","team":"NYG","depth":"WR1","matchup":"NYG @ DAL","date":"2027-01-03","proj":62,"official":false},{"player":"Justin Jefferson","team":"MIN","depth":"WR1","matchup":"MIN @ NYJ","date":"2027-01-03","proj":60,"official":false},{"player":"Carnell Tate","team":"TEN","depth":"WR1","matchup":"PIT @ TEN","date":"2027-01-03","proj":60,"official":false},{"player":"Tetairoa McMillan","team":"CAR","depth":"WR1","matchup":"SEA @ CAR","date":"2027-01-03","proj":59,"official":false},{"player":"Matthew Golden","team":"GB","depth":"WR1","matchup":"HOU @ GB","date":"2027-01-04","proj":59,"official":false},{"player":"Jameson Williams","team":"DET","depth":"WR2","matchup":"DET @ CHI","date":"2027-01-03","proj":57,"official":false},{"player":"Parker Washington","team":"JAX","depth":"WR1","matchup":"WAS @ JAX","date":"2027-01-02","proj":55,"official":false},{"player":"Garrett Wilson","team":"NYJ","depth":"WR1","matchup":"MIN @ NYJ","date":"2027-01-03","proj":55,"official":false},{"player":"Rome Odunze","team":"CHI","depth":"WR2","matchup":"DET @ CHI","date":"2027-01-03","proj":54,"official":false},{"player":"DK Metcalf","team":"PIT","depth":"WR1","matchup":"PIT @ TEN","date":"2027-01-03","proj":52,"official":false},{"player":"Luther Burden III","team":"CHI","depth":"WR1","matchup":"DET @ CHI","date":"2027-01-03","proj":52,"official":false},{"player":"Nico Collins","team":"HOU","depth":"WR1","matchup":"HOU @ GB","date":"2027-01-04","proj":52,"official":false},{"player":"Caleb Douglas","team":"MIA","depth":"WR1","matchup":"BUF @ MIA","date":"2027-01-03","proj":50,"official":false},{"player":"Harrison Wallace III","team":"ARI","depth":"WR1","matchup":"LV @ ARI","date":"2027-01-03","proj":50,"official":false},{"player":"Mike Evans","team":"SF","depth":"WR1","matchup":"PHI @ SF","date":"2027-01-03","proj":48,"official":false},{"player":"Stefon Diggs","team":"WAS","depth":"WR1","matchup":"WAS @ JAX","date":"2027-01-02","proj":44,"official":false},{"player":"Jakobi Meyers","team":"JAX","depth":"WR2","matchup":"WAS @ JAX","date":"2027-01-02","proj":44,"official":false},{"player":"Jaylen Waddle","team":"DEN","depth":"WR1","matchup":"DEN @ NE","date":"2027-01-03","proj":44,"official":false},{"player":"Khalil Shakir","team":"BUF","depth":"WR2","matchup":"BUF @ MIA","date":"2027-01-03","proj":43,"official":false},{"player":"Rashee Rice","team":"KC","depth":"WR1","matchup":"KC @ LAC","date":"2027-01-02","proj":42,"official":false},{"player":"DJ Moore","team":"BUF","depth":"WR1","matchup":"BUF @ MIA","date":"2027-01-03","proj":41,"official":false},{"player":"Pat Bryant","team":"DEN","depth":"WR2","matchup":"DEN @ NE","date":"2027-01-03","proj":41,"official":false},{"player":"Jalen Coker","team":"CAR","depth":"WR2","matchup":"SEA @ CAR","date":"2027-01-03","proj":40,"official":false},{"player":"KC Concepcion","team":"CLE","depth":"WR1","matchup":"IND @ CLE","date":"2027-01-03","proj":40,"official":false},{"player":"Tre Tucker","team":"LV","depth":"WR1","matchup":"LV @ ARI","date":"2027-01-03","proj":40,"official":false},{"player":"Jordyn Tyson","team":"NO","depth":"WR2","matchup":"NO @ ATL","date":"2027-01-03","proj":39,"official":false},{"player":"Denzel Boston","team":"CLE","depth":"WR2","matchup":"IND @ CLE","date":"2027-01-03","proj":38,"official":false},{"player":"Reggie Virgil","team":"ARI","depth":"WR2","matchup":"LV @ ARI","date":"2027-01-03","proj":38,"official":false},{"player":"Ladd McConkey","team":"LAC","depth":"WR1","matchup":"KC @ LAC","date":"2027-01-02","proj":37,"official":false},{"player":"Jordan Addison","team":"MIN","depth":"WR2","matchup":"MIN @ NYJ","date":"2027-01-03","proj":37,"official":false},{"player":"Emeka Egbuka","team":"TB","depth":"WR1","matchup":"LA @ TB","date":"2027-01-03","proj":37,"official":false},{"player":"Antonio Williams","team":"WAS","depth":"WR2","matchup":"WAS @ JAX","date":"2027-01-02","proj":36,"official":false},{"player":"Mack Hollins","team":"NE","depth":"WR1","matchup":"DEN @ NE","date":"2027-01-03","proj":36,"official":false},{"player":"Germie Bernard","team":"PIT","depth":"WR2","matchup":"PIT @ TEN","date":"2027-01-03","proj":35,"official":false},{"player":"Jahan Dotson","team":"ATL","depth":"WR2","matchup":"NO @ ATL","date":"2027-01-03","proj":33,"official":false},{"player":"DeMario Douglas","team":"NE","depth":"WR2","matchup":"DEN @ NE","date":"2027-01-03","proj":33,"official":false},{"player":"Malachi Fields","team":"NYG","depth":"WR2","matchup":"NYG @ DAL","date":"2027-01-03","proj":32,"official":false},{"player":"Makai Lemon","team":"PHI","depth":"WR2","matchup":"PHI @ SF","date":"2027-01-03","proj":31,"official":false},{"player":"Keenan Allen","team":"SF","depth":"WR2","matchup":"PHI @ SF","date":"2027-01-03","proj":31,"official":false},{"player":"Tre Harris","team":"LAC","depth":"WR2","matchup":"KC @ LAC","date":"2027-01-02","proj":30,"official":false},{"player":"Adonai Mitchell","team":"NYJ","depth":"WR2","matchup":"MIN @ NYJ","date":"2027-01-03","proj":30,"official":false},{"player":"Xavier Hutchinson","team":"HOU","depth":"WR2","matchup":"HOU @ GB","date":"2027-01-04","proj":30,"official":false},{"player":"Josh Downs","team":"KC","depth":"WR2","matchup":"KC @ LAC","date":"2027-01-02","proj":29,"official":false},{"player":"Konata Mumpfield","team":"LA","depth":"WR1","matchup":"LA @ TB","date":"2027-01-03","proj":29,"official":false},{"player":"Ted Hurst III","team":"TB","depth":"WR2","matchup":"LA @ TB","date":"2027-01-03","proj":28,"official":false},{"player":"Cooper Kupp","team":"SEA","depth":"WR2","matchup":"SEA @ CAR","date":"2027-01-03","proj":25,"official":false},{"player":"Chris Bell","team":"MIA","depth":"WR2","matchup":"BUF @ MIA","date":"2027-01-03","proj":24,"official":false},{"player":"Xavier Restrepo","team":"TEN","depth":"WR2","matchup":"PIT @ TEN","date":"2027-01-03","proj":22,"official":false},{"player":"Jalen Nailor","team":"LV","depth":"WR2","matchup":"LV @ ARI","date":"2027-01-03","proj":21,"official":false},{"player":"Laquon Treadwell","team":"IND","depth":"WR1","matchup":"IND @ CLE","date":"2027-01-03","proj":18,"official":false},{"player":"Tutu Atwell","team":"LA","depth":"WR2","matchup":"LA @ TB","date":"2027-01-03","proj":17,"official":false},{"player":"Ashton Dulin","team":"IND","depth":"WR2","matchup":"IND @ CLE","date":"2027-01-03","proj":14,"official":false}];
+  const BOARD_ROWS=[{"player":"Jaxon Smith-Njigba","team":"SEA","depth":"WR1","matchup":"SEA @ CAR","date":"2027-01-03","proj":97,"official":false},{"player":"CeeDee Lamb","team":"DAL","depth":"WR1","matchup":"NYG @ DAL","date":"2027-01-03","proj":79,"official":false},{"player":"Chris Olave","team":"NO","depth":"WR1","matchup":"NO @ ATL","date":"2027-01-03","proj":74,"official":false},{"player":"Amon-Ra St. Brown","team":"DET","depth":"WR1","matchup":"DET @ CHI","date":"2027-01-03","proj":72,"official":false},{"player":"George Pickens","team":"DAL","depth":"WR2","matchup":"NYG @ DAL","date":"2027-01-03","proj":68,"official":false},{"player":"Drake London","team":"ATL","depth":"WR1","matchup":"NO @ ATL","date":"2027-01-03","proj":67,"official":false},{"player":"DeVonta Smith","team":"PHI","depth":"WR1","matchup":"PHI @ SF","date":"2027-01-03","proj":67,"official":false},{"player":"Christian Watson","team":"GB","depth":"WR2","matchup":"HOU @ GB","date":"2027-01-04","proj":64,"official":false},{"player":"Malik Nabers","team":"NYG","depth":"WR1","matchup":"NYG @ DAL","date":"2027-01-03","proj":62,"official":false},{"player":"Justin Jefferson","team":"MIN","depth":"WR1","matchup":"MIN @ NYJ","date":"2027-01-03","proj":60,"official":false},{"player":"Carnell Tate","team":"TEN","depth":"WR1","matchup":"PIT @ TEN","date":"2027-01-03","proj":60,"official":false},{"player":"Tetairoa McMillan","team":"CAR","depth":"WR1","matchup":"SEA @ CAR","date":"2027-01-03","proj":59,"official":false},{"player":"Matthew Golden","team":"GB","depth":"WR1","matchup":"HOU @ GB","date":"2027-01-04","proj":59,"official":false},{"player":"Jameson Williams","team":"DET","depth":"WR2","matchup":"DET @ CHI","date":"2027-01-03","proj":57,"official":false},{"player":"Parker Washington","team":"JAX","depth":"WR1","matchup":"WAS @ JAX","date":"2027-01-02","proj":55,"official":false},{"player":"Garrett Wilson","team":"NYJ","depth":"WR1","matchup":"MIN @ NYJ","date":"2027-01-03","proj":55,"official":false},{"player":"Rome Odunze","team":"CHI","depth":"WR2","matchup":"DET @ CHI","date":"2027-01-03","proj":54,"official":false},{"player":"DK Metcalf","team":"PIT","depth":"WR1","matchup":"PIT @ TEN","date":"2027-01-03","proj":52,"official":false},{"player":"Luther Burden III","team":"CHI","depth":"WR1","matchup":"DET @ CHI","date":"2027-01-03","proj":52,"official":false},{"player":"Nico Collins","team":"HOU","depth":"WR1","matchup":"HOU @ GB","date":"2027-01-04","proj":52,"official":false},{"player":"Caleb Douglas","team":"MIA","depth":"WR1","matchup":"BUF @ MIA","date":"2027-01-03","proj":50,"official":false},{"player":"Harrison Wallace III","team":"ARI","depth":"WR1","matchup":"LV @ ARI","date":"2027-01-03","proj":50,"official":false},{"player":"Mike Evans","team":"SF","depth":"WR1","matchup":"PHI @ SF","date":"2027-01-03","proj":48,"official":false},{"player":"Stefon Diggs","team":"WAS","depth":"WR1","matchup":"WAS @ JAX","date":"2027-01-02","proj":44,"official":false},{"player":"Jakobi Meyers","team":"JAX","depth":"WR2","matchup":"WAS @ JAX","date":"2027-01-02","proj":44,"official":false},{"player":"Jaylen Waddle","team":"DEN","depth":"WR1","matchup":"DEN @ NE","date":"2027-01-03","proj":44,"official":false},{"player":"Khalil Shakir","team":"BUF","depth":"WR2","matchup":"BUF @ MIA","date":"2027-01-03","proj":43,"official":false},{"player":"Rashee Rice","team":"KC","depth":"WR1","matchup":"KC @ LAC","date":"2027-01-02","proj":42,"official":false},{"player":"DJ Moore","team":"BUF","depth":"WR1","matchup":"BUF @ MIA","date":"2027-01-03","proj":41,"official":false},{"player":"Pat Bryant","team":"DEN","depth":"WR2","matchup":"DEN @ NE","date":"2027-01-03","proj":41,"official":false},{"player":"Jalen Coker","team":"CAR","depth":"WR2","matchup":"SEA @ CAR","date":"2027-01-03","proj":40,"official":false},{"player":"KC Concepcion","team":"CLE","depth":"WR1","matchup":"IND @ CLE","date":"2027-01-03","proj":40,"official":false},{"player":"Tre Tucker","team":"LV","depth":"WR1","matchup":"LV @ ARI","date":"2027-01-03","proj":40,"official":false},{"player":"Jordyn Tyson","team":"NO","depth":"WR2","matchup":"NO @ ATL","date":"2027-01-03","proj":39,"official":false},{"player":"Denzel Boston","team":"CLE","depth":"WR2","matchup":"IND @ CLE","date":"2027-01-03","proj":38,"official":false},{"player":"Reggie Virgil","team":"ARI","depth":"WR2","matchup":"LV @ ARI","date":"2027-01-03","proj":38,"official":false},{"player":"Ladd McConkey","team":"LAC","depth":"WR1","matchup":"KC @ LAC","date":"2027-01-02","proj":37,"official":false},{"player":"Jordan Addison","team":"MIN","depth":"WR2","matchup":"MIN @ NYJ","date":"2027-01-03","proj":37,"official":false},{"player":"Emeka Egbuka","team":"TB","depth":"WR1","matchup":"LA @ TB","date":"2027-01-03","proj":37,"official":false},{"player":"Antonio Williams","team":"WAS","depth":"WR2","matchup":"WAS @ JAX","date":"2027-01-02","proj":36,"official":false},{"player":"Mack Hollins","team":"NE","depth":"WR1","matchup":"DEN @ NE","date":"2027-01-03","proj":36,"official":false},{"player":"Germie Bernard","team":"PIT","depth":"WR2","matchup":"PIT @ TEN","date":"2027-01-03","proj":35,"official":false},{"player":"Jahan Dotson","team":"ATL","depth":"WR2","matchup":"NO @ ATL","date":"2027-01-03","proj":33,"official":false},{"player":"DeMario Douglas","team":"NE","depth":"WR2","matchup":"DEN @ NE","date":"2027-01-03","proj":33,"official":false},{"player":"Malachi Fields","team":"NYG","depth":"WR2","matchup":"NYG @ DAL","date":"2027-01-03","proj":32,"official":false},{"player":"Makai Lemon","team":"PHI","depth":"WR2","matchup":"PHI @ SF","date":"2027-01-03","proj":31,"official":false},{"player":"Keenan Allen","team":"SF","depth":"WR2","matchup":"PHI @ SF","date":"2027-01-03","proj":31,"official":false},{"player":"Tre Harris","team":"LAC","depth":"WR2","matchup":"KC @ LAC","date":"2027-01-02","proj":30,"official":false},{"player":"Adonai Mitchell","team":"NYJ","depth":"WR2","matchup":"MIN @ NYJ","date":"2027-01-03","proj":30,"official":false},{"player":"Xavier Hutchinson","team":"HOU","depth":"WR2","matchup":"HOU @ GB","date":"2027-01-04","proj":30,"official":false},{"player":"Josh Downs","team":"KC","depth":"WR2","matchup":"KC @ LAC","date":"2027-01-02","proj":29,"official":false},{"player":"Konata Mumpfield","team":"LA","depth":"WR1","matchup":"LA @ TB","date":"2027-01-03","proj":29,"official":false},{"player":"Ted Hurst III","team":"TB","depth":"WR2","matchup":"LA @ TB","date":"2027-01-03","proj":28,"official":false},{"player":"Cooper Kupp","team":"SEA","depth":"WR2","matchup":"SEA @ CAR","date":"2027-01-03","proj":25,"official":false},{"player":"Chris Bell","team":"MIA","depth":"WR2","matchup":"BUF @ MIA","date":"2027-01-03","proj":24,"official":false},{"player":"Xavier Restrepo","team":"TEN","depth":"WR2","matchup":"PIT @ TEN","date":"2027-01-03","proj":22,"official":false},{"player":"Jalen Nailor","team":"LV","depth":"WR2","matchup":"LV @ ARI","date":"2027-01-03","proj":21,"official":false},{"player":"Laquon Treadwell","team":"IND","depth":"WR1","matchup":"IND @ CLE","date":"2027-01-03","proj":18,"official":false},{"player":"Tutu Atwell","team":"LA","depth":"WR2","matchup":"LA @ TB","date":"2027-01-03","proj":17,"official":false},{"player":"Ashton Dulin","team":"IND","depth":"WR2","matchup":"IND @ CLE","date":"2027-01-03","proj":14,"official":false}];
   function filter(){
     const qs=(q.value||"").trim().toLowerCase(), d=dp.value, g=gm.value;
     for(const r of rows){

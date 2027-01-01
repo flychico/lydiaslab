@@ -1,0 +1,316 @@
+/* New Dawn Horizon — Unified 2-Column Sports Desk Remake System
+   Powers /nba/double-doubles/, /nba/trends/, /nfl/trends/, /nfl/anytime-touchdowns/,
+   /nfl/receiving-yards/, and /nba/tools/player-props/ with the exact CBS-inspired
+   2-column desk architecture + sticky right Edge Rail from /nba/previews/. */
+
+.dk-shell {
+  max-width: 1220px !important;
+  margin: 0 auto !important;
+  padding: 12px 20px 64px !important;
+}
+
+/* 1. Two-Column Sports Desk Grid */
+.dk-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 332px;
+  gap: 18px;
+  align-items: start;
+}
+.dk-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.dk-rail {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: sticky;
+  top: 72px;
+}
+
+/* 2. Compact Masthead */
+.dk-masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding: 4px 0 12px;
+  border-bottom: 1px solid var(--border, #DED4C2);
+  margin-bottom: 14px;
+}
+.dk-masthead h1 {
+  margin: 0 !important;
+  font-family: "EB Garamond", Georgia, serif !important;
+  font-size: clamp(1.65rem, 2.7vw, 2.15rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--accent2, #1A2535) !important;
+  text-align: left !important;
+}
+.dk-masthead .dk-sub {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  color: var(--text-dim, #5E5548);
+  line-height: 1.45;
+  max-width: 720px;
+}
+
+/* 3. Top-3 Spotlight Cards (Dark Navy #1 + Two Crisp White Cards) */
+.dk-spot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.dk-spot {
+  background: #FFFFFF;
+  border: 1px solid var(--border, #DED4C2);
+  border-radius: 12px;
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+}
+.dk-spot.lead {
+  background: #1A2535;
+  color: #F5F0E8;
+  border-color: #1A2535;
+}
+.dk-spot.lead::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--accent, #C9A84C);
+}
+.dk-spot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dk-spot-rank {
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--gold-deep, #7A5D14);
+}
+.dk-spot.lead .dk-spot-rank {
+  color: #E4C878;
+}
+.dk-spot-who {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.dk-spot-who img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #F3ECDE;
+  padding: 3px;
+  box-sizing: border-box;
+  flex: none;
+}
+.dk-spot-name {
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--accent2, #1A2535);
+  line-height: 1.2;
+}
+.dk-spot-name a { color: inherit; text-decoration: none; }
+.dk-spot-name a:hover { text-decoration: underline; }
+.dk-spot.lead .dk-spot-name { color: #FFFFFF; }
+.dk-spot-meta {
+  font-size: 0.74rem;
+  color: var(--text-dim, #5E5548);
+}
+.dk-spot.lead .dk-spot-meta { color: rgba(245, 240, 232, 0.78); }
+.dk-spot-num {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: #F6F1E6;
+  font-variant-numeric: tabular-nums;
+}
+.dk-spot.lead .dk-spot-num {
+  background: rgba(255, 255, 255, 0.08);
+}
+.dk-spot-pct {
+  font-size: 1.32rem;
+  font-weight: 900;
+  color: var(--accent2, #1A2535);
+  line-height: 1;
+}
+.dk-spot.lead .dk-spot-pct { color: #FFFFFF; }
+.dk-spot-odds {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--gold-deep, #7A5D14);
+}
+.dk-spot.lead .dk-spot-odds { color: #E4C878; }
+.dk-spot-foot {
+  font-size: 0.74rem;
+  color: var(--text-dim, #5E5548);
+  margin-top: auto;
+  line-height: 1.38;
+}
+.dk-spot.lead .dk-spot-foot { color: rgba(245, 240, 232, 0.84); }
+
+/* 4. Sticky Right Rail Cards */
+.dk-rail-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border, #DED4C2);
+  border-radius: 12px;
+  padding: 14px 15px;
+}
+.dk-rail-eye {
+  margin: 0 0 2px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-deep, #7A5D14);
+}
+.dk-rail-title {
+  margin: 0 0 10px;
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent2, #1A2535);
+  line-height: 1.15;
+}
+.dk-rail-cta {
+  background: #1A2535;
+  color: #F5F0E8;
+  border: 0;
+  position: relative;
+  overflow: hidden;
+}
+.dk-rail-cta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--accent, #C9A84C);
+}
+.dk-rail-cta .dk-rail-eye { color: #E4C878; }
+.dk-rail-cta .dk-rail-title { color: #FFFFFF; }
+.dk-rail-list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dk-rail-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: rgba(245, 240, 232, 0.9);
+}
+.dk-rail-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent, #C9A84C);
+}
+.dk-cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 14px;
+  border-radius: 9px;
+  background: var(--accent, #C9A84C);
+  color: #141D29 !important;
+  font-weight: 900;
+  font-size: 0.84rem;
+  text-decoration: none !important;
+  box-sizing: border-box;
+}
+.dk-cta-sub {
+  display: block;
+  text-align: center;
+  margin-top: 8px;
+  font-size: 0.72rem;
+  color: rgba(245, 240, 232, 0.82);
+}
+.dk-cta-sub a { color: #E4C878; font-weight: 700; }
+
+.dk-mini-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border, #DED4C2);
+  font-size: 0.8rem;
+}
+.dk-mini-row:first-of-type { border-top: 0; padding-top: 0; }
+.dk-mini-who { min-width: 0; flex: 1; }
+.dk-mini-who b { display: block; color: var(--accent2, #1A2535); font-weight: 800; line-height: 1.2; }
+.dk-mini-who span { display: block; color: var(--text-dim, #5E5548); font-size: 0.72rem; }
+.dk-mini-val { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dk-mini-val b { display: block; color: var(--accent2, #1A2535); font-size: 0.92rem; }
+.dk-mini-val span { display: block; color: var(--gold-deep, #7A5D14); font-size: 0.7rem; font-weight: 700; }
+
+/* 5. Trends 2-Column Matchup Grid Upgrade */
+.th-list.dk-trends-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+.th-list.dk-trends-grid .th-card {
+  margin: 0 !important;
+  border-radius: 12px !important;
+  background: #FFFFFF !important;
+  border: 1px solid var(--border, #DED4C2) !important;
+}
+
+/* Responsive */
+@media (max-width: 1020px) {
+  .dk-grid { grid-template-columns: 1fr; }
+  .dk-rail { position: static; }
+}
+@media (max-width: 760px) {
+  .dk-shell { padding: 10px 12px 48px !important; }
+  .dk-spot-grid { grid-template-columns: 1fr; }
+  .th-list.dk-trends-grid { grid-template-columns: 1fr !important; }
+}
+
+/* Keep #test-leans grid spacious inside 2-column desk main pane */
+.dk-main #test-leans .tl-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+.dk-main #test-leans .tl-grid:not(:has(> :nth-child(4))) {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+@media (max-width: 680px) {
+  .dk-main #test-leans .tl-grid,
+  .dk-main #test-leans .tl-grid:not(:has(> :nth-child(4))) {
+    grid-template-columns: 1fr !important;
+  }
+}

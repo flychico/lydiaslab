@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="/css/live-props.css">
 <link rel="stylesheet" href="/css/test-leans.css?v=20261227">
 <link rel="stylesheet" href="/css/props-hub-upgrade.css?v=20270101">
+<link rel="stylesheet" href="/css/desk-remake.css?v=20270101">
 <style>
 .pp-main{max-width:1040px;margin:0 auto;padding:18px 16px 48px}
 .pp-dek{font-size:1.08rem;text-align:center;color:var(--text-dim);margin:6px auto 4px;max-width:600px}
@@ -216,8 +217,8 @@
 </head>
 <body>
 <nav id="nav"><div class="nav-inner"><a class="brand" href="/" aria-label="Leo by New Dawn Horizon, home"><img class="brand-mark" src="/brand/logos/ndh-icon-gold.svg" alt="" width="34" height="34"><span class="brand-words"><span class="brand-leo">Leo</span></span></a><div class="nav-sport-selector"><button class="nav-sport" data-sport="NFL">NFL</button><button class="nav-sport active" data-sport="NBA">NBA</button><button class="nav-sport" data-sport="MLB">MLB</button></div><button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button><div class="nav-links"><a class="navlink" href="/nba/scoreboard/">Scoreboard</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/nba/previews/">Picks ▾</a><span class="nav-drop-menu"><a href="/nba/previews/">Tonight’s picks</a><a href="/nba/predictions/">Predictions by night</a><a href="/nba/matchups/">Matchups</a></span></span><span class="nav-drop active-wrap"><a class="navlink nav-drop-toggle active" href="/nba/tools/player-props/">Props ▾</a><span class="nav-drop-menu"><a href="/nba/tools/player-props/">Player Props Workbench</a><a href="/nba/double-doubles/">Double-Doubles &amp; Triple-Doubles</a></span></span><a class="navlink" href="/nba/trends/">Trends</a><a class="navlink" href="/nba/teams/">Teams</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/nba/tools/">Lab ▾</a><span class="nav-drop-menu"><a href="/member-hub/">Member Hub (Sign In)</a><a href="/nba/referees/">Referee ATS Trends</a><a href="/nba/tools/player-props/">Player Props Workbench</a><a href="/nba/tools/model-tuner/">Model Tuner</a><a href="/nba/member-brief/">Daily Member Brief</a><a href="/nba/tools/injury-tracker/">Injury Tracker</a><a href="/nba/players/">Player Scoring</a><a href="/nba/stats/">Team Ratings</a></span></span><a class="navlink" href="/nba/stats/">Stats</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/nba/results/">Results ▾</a><span class="nav-drop-menu"><a href="/nba/results/">Season results</a></span></span><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/parlay/">More ▾</a><span class="nav-drop-menu"><a href="/member-hub/">Member Hub (Sign In)</a><a href="/parlay/">Leo Parlay</a><a href="/nfl/trends/">NFL Trends Explorer</a><a href="/nba/trends/">NBA Trends Explorer</a><a href="/tools/">Betting Calculators</a><a href="/nfl/referees/">NFL Referee Trends</a><a href="/nba/referees/">NBA Referee Trends</a><a href="/umpires/">MLB Umpire Trends</a><a href="/data-feed/">Data feed</a><a href="/articles/">Studies &amp; guides</a></span></span><a class="navlink navlink-signin" id="leo-nav-signin" href="/member-hub/">Sign In</a><a class="navlink navlink-cta" id="leo-nav-join" href="/membership/">Join from $10</a></div></div></nav>
-<main class="pp-main">
-<!-- prerendered 2027-01-01T04:54:25.955Z by scripts/prerender-hubs.js; replaced by the page script on load -->
+<main class="pp-main dk-shell">
+<!-- prerendered 2027-01-01T05:05:11.132Z by scripts/prerender-hubs.js; replaced by the page script on load -->
 <div class="ph-proof-bar" role="region" aria-label="Verified model record across NFL, NBA, and MLB">
   <div class="php-links">
     <a href="/nfl/results/"><b>NFL</b> 222-146-2 <span class="php-pill">+21.1u</span></a>
@@ -229,10 +230,14 @@
     <a class="php-btn" href="/membership/#join">Start 7-day free trial</a>
   </div>
 </div>
-<p class="pp-eyebrow"><a href="/nba/scoreboard/">NBA</a> · Player props</p>
-  <h1 class="pp-h1" id="page-h1">NBA player prop projections, Thursday, Dec 31</h1>
-  <p class="pp-dek">Leo’s independent points, rebounds, assists and PRA projections set before tip, side-by-side with market lines and Over/Under odds.</p>
-  <p class="pp-byline" id="page-byline">By <a href="/nba/tools/">Leo</a>, the New Dawn Horizon sports model · 9 games · 123 players (102 with market lines)</p>
+<header class="dk-masthead">
+  <div>
+    <p class="pp-eyebrow"><a href="/nba/scoreboard/">NBA</a> · Player Props Desk</p>
+    <h1 class="pp-h1" id="page-h1">NBA player prop projections, Thursday, Dec 31</h1>
+    <p class="dk-sub">Leo’s independent points, rebounds, assists, and PRA projections set before tip, side-by-side with market lines and Over/Under odds.</p>
+    <p class="pp-byline" id="page-byline">By <a href="/nba/tools/">Leo</a>, the New Dawn Horizon sports model · 9 games · 123 players (102 with market lines)</p>
+  </div>
+</header>
 
   <section class="pp-date-bar" aria-label="Game day controls">
     <button class="pp-date-btn" type="button" id="pp-prev-day" aria-label="Previous game day">←</button>
@@ -242,7 +247,10 @@
     <button class="pp-date-btn" type="button" id="pp-refresh-btn">Refresh</button>
   </section>
 
-  <div id="test-leans" data-tl-open="0"><section class="tl-box" aria-label="Leo Leans"><div class="tl-top"><div class="tl-eye">Tonight’s Leo Leans</div><div class="tl-title">NBA Leo Leans, Thursday, Dec 31</div></div><div class="tl-body"><div class="tl-head"><h2>Leo Leans</h2><span class="tl-tag">Tracked daily</span></div><p class="tl-note">Saved before each game and graded the next morning, wins and losses. Each game’s list is final 90 minutes before tip.</p><div class="tl-grid"><article class="tl-card"><div class="tl-row"><b class="tl-name">Aaron Gordon</b><span class="tl-game">Clippers at Cavaliers</span></div><div class="tl-call">Under 22.5 pts + reb + ast <span>-111</span></div><div class="tl-leo">Leo projects 19.3</div><div class="tl-bar"><i class="won" style="width:100%"></i></div><div class="tl-status won">Won: finished with 15</div></article><article class="tl-card"><div class="tl-row"><b class="tl-name">Dyson Daniels</b><span class="tl-game">Hawks vs Bucks</span></div><div class="tl-call">Over 8.5 rebounds <span>-126</span></div><div class="tl-leo">Leo projects 9.4</div><div class="tl-bar"><i class="won" style="width:100%"></i></div><div class="tl-status won">Won: finished with 11</div></article><article class="tl-card"><div class="tl-row"><b class="tl-name">Kel'el Ware</b><span class="tl-game">Bucks at Hawks</span></div><div class="tl-call">Over 10.5 rebounds <span>-121</span></div><div class="tl-leo">Leo projects 11.3</div><div class="tl-bar"><i class="won" style="width:100%"></i></div><div class="tl-status won">Won: finished with 13</div></article><article class="tl-card"><div class="tl-row"><b class="tl-name">Wendell Carter Jr.</b><span class="tl-game">Magic at Pacers</span></div><div class="tl-call">Over 7.5 rebounds <span>-110</span></div><div class="tl-leo">Leo projects 8.4</div><div class="tl-bar"><i class="lost" style="width:100%"></i></div><div class="tl-status lost">Lost: finished with 5</div></article><article class="tl-card"><div class="tl-row"><b class="tl-name">Darius Acuff Jr.</b><span class="tl-game">Kings vs Nets</span></div><div class="tl-call">Under 7.5 assists <span>-148</span></div><div class="tl-leo">Leo projects 6.3</div><div class="tl-bar"><i class="won" style="width:100%"></i></div><div class="tl-status won">Won: finished with 5</div></article><article class="tl-card"><div class="tl-row"><b class="tl-name">Domantas Sabonis</b><span class="tl-game">Kings vs Nets</span></div><div class="tl-call">Under 11.5 rebounds <span>+102</span></div><div class="tl-leo">Leo projects 10.7</div><div class="tl-bar"><i class="won" style="width:100%"></i></div><div class="tl-status won">Won: finished with 7</div></article><article class="tl-card"><div class="tl-row"><b class="tl-name">Aday Mara</b><span class="tl-game">Thunder vs Heat</span></div><div class="tl-call">Over 23.5 pts + reb + ast <span>-114</span></div><div class="tl-leo">Leo projects 25.6</div><div class="tl-bar"><i class="lost" style="width:100%"></i></div><div class="tl-status lost">Lost: finished with 14</div></article><article class="tl-card"><div class="tl-row"><b class="tl-name">Ziaire Williams</b><span class="tl-game">Lakers at Pelicans</span></div><div class="tl-call">Over 5.5 points <span>-130</span></div><div class="tl-leo">Leo projects 7.7</div><div class="tl-bar"><i class="lost" style="width:100%"></i></div><div class="tl-status lost">Lost: finished with 0</div></article></div><p class="tl-foot"><a href="/member-hub/">Members see the running record in the Lab</a></p></div></section></div>
+<div class="dk-grid">
+<div class="dk-main">
+
+  <div id="test-leans" data-tl-open="0"><section class="tl-box" aria-label="Leo Leans"><div class="tl-top"><div class="tl-eye">Leo Leans</div><div class="tl-title">NBA Leo Leans, Thursday, Dec 31</div></div><div class="tl-body"><div class="tl-head"><h2>Leo Leans</h2><span class="tl-tag">Tracked daily</span></div><p class="tl-note">Saved before each game and graded the next morning, wins and losses. Each game’s list is final 90 minutes before tip.</p><div class="tl-grid"><article class="tl-card"><div class="tl-row"><b class="tl-name">Aaron Gordon</b><span class="tl-game">Clippers at Cavaliers</span></div><div class="tl-call">Under 22.5 pts + reb + ast <span>-111</span></div><div class="tl-leo">Leo projects 19.3</div><div class="tl-bar"><i class="won" style="width:100%"></i></div><div class="tl-status won">Won: finished with 15</div></article><article class="tl-card"><div class="tl-row"><b class="tl-name">Dyson Daniels</b><span class="tl-game">Hawks vs Bucks</span></div><div class="tl-call">Over 8.5 rebounds <span>-126</span></div><div class="tl-leo">Leo projects 9.4</div><div class="tl-bar"><i class="won" style="width:100%"></i></div><div class="tl-status won">Won: finished with 11</div></article><article class="tl-card"><div class="tl-row"><b class="tl-name">Kel'el Ware</b><span class="tl-game">Bucks at Hawks</span></div><div class="tl-call">Over 10.5 rebounds <span>-121</span></div><div class="tl-leo">Leo projects 11.3</div><div class="tl-bar"><i class="won" style="width:100%"></i></div><div class="tl-status won">Won: finished with 13</div></article><article class="tl-card"><div class="tl-row"><b class="tl-name">Wendell Carter Jr.</b><span class="tl-game">Magic at Pacers</span></div><div class="tl-call">Over 7.5 rebounds <span>-110</span></div><div class="tl-leo">Leo projects 8.4</div><div class="tl-bar"><i class="lost" style="width:100%"></i></div><div class="tl-status lost">Lost: finished with 5</div></article><article class="tl-card"><div class="tl-row"><b class="tl-name">Darius Acuff Jr.</b><span class="tl-game">Kings vs Nets</span></div><div class="tl-call">Under 7.5 assists <span>-148</span></div><div class="tl-leo">Leo projects 6.3</div><div class="tl-bar"><i class="won" style="width:100%"></i></div><div class="tl-status won">Won: finished with 5</div></article><article class="tl-card"><div class="tl-row"><b class="tl-name">Domantas Sabonis</b><span class="tl-game">Kings vs Nets</span></div><div class="tl-call">Under 11.5 rebounds <span>+102</span></div><div class="tl-leo">Leo projects 10.7</div><div class="tl-bar"><i class="won" style="width:100%"></i></div><div class="tl-status won">Won: finished with 7</div></article><article class="tl-card"><div class="tl-row"><b class="tl-name">Aday Mara</b><span class="tl-game">Thunder vs Heat</span></div><div class="tl-call">Over 23.5 pts + reb + ast <span>-114</span></div><div class="tl-leo">Leo projects 25.6</div><div class="tl-bar"><i class="lost" style="width:100%"></i></div><div class="tl-status lost">Lost: finished with 14</div></article><article class="tl-card"><div class="tl-row"><b class="tl-name">Ziaire Williams</b><span class="tl-game">Lakers at Pelicans</span></div><div class="tl-call">Over 5.5 points <span>-130</span></div><div class="tl-leo">Leo projects 7.7</div><div class="tl-bar"><i class="lost" style="width:100%"></i></div><div class="tl-status lost">Lost: finished with 0</div></article></div><p class="tl-foot"><a href="/member-hub/">Members see the running record in the Lab</a></p></div></section></div>
 
   <!-- Visual Top-5 Leaderboard (matches /nfl/anytime-touchdowns/) -->
   <section class="ldr" id="leaders">
@@ -3480,6 +3488,29 @@
   <div class="notice warn" style="margin-top:22px">
     For research, entertainment, and informational purposes. Leo’s NBA player projections are tracked transparently against market lines; they are not guaranteed picks or betting advice. 21+. If gambling stops being fun, call 1-800-MY-RESET.
   </div>
+</div>
+<aside class="dk-rail" aria-label="Leo Membership and Quick NBA Desks">
+  <section class="dk-rail-card dk-rail-cta" aria-label="Leo Membership trial">
+    <p class="dk-rail-eye">Leo Member Brief</p>
+    <h2 class="dk-rail-title">Unlock every game breakdown &amp; trap warning</h2>
+    <ul class="dk-rail-list">
+      <li>Nightly NBA injury step-ups &amp; rotation shifts</li>
+      <li>Trap lines to skip before tipoff</li>
+      <li>Live 21-lane Lab board across NFL, NBA &amp; MLB</li>
+    </ul>
+    <a class="dk-cta-btn" href="/membership/#join">Start 7-day free trial →</a>
+    <span class="dk-cta-sub">$0 for 7 days · $10/wk or $50/mo · <a href="/membership/#samples">Sample brief</a></span>
+  </section>
+  <section class="dk-rail-card">
+    <p class="dk-rail-eye">NBA Desks</p>
+    <h2 class="dk-rail-title">More Tonight’s Boards</h2>
+    <div class="dk-mini-row"><div class="dk-mini-who"><b><a href="/nba/previews/" style="color:inherit;text-decoration:none">NBA Picks Desk →</a></b><span>Leo spread vs. market line</span></div></div>
+    <div class="dk-mini-row"><div class="dk-mini-who"><b><a href="/nba/double-doubles/" style="color:inherit;text-decoration:none">Double-Doubles &amp; TDs →</a></b><span>Top probabilities &amp; sleepers</span></div></div>
+    <div class="dk-mini-row"><div class="dk-mini-who"><b><a href="/nba/trends/" style="color:inherit;text-decoration:none">NBA Trends Desk →</a></b><span>Historical spots vs. Leo</span></div></div>
+    <div class="dk-mini-row"><div class="dk-mini-who"><b><a href="/member-hub/" style="color:inherit;text-decoration:none">Member Hub →</a></b><span>Live 21-lane model Lab</span></div></div>
+  </section>
+</aside>
+</div>
 </main>
 
 <!-- Interactive Player Research Drawer -->

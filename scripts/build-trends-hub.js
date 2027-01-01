@@ -324,11 +324,12 @@ function page(sp, doc) {
 <link rel="stylesheet" href="/css/trends.css?v=${V}">
 <link rel="stylesheet" href="/css/trends-hub.css?v=${V}">
 <link rel="stylesheet" href="/css/props-hub-upgrade.css?v=20270101">
+<link rel="stylesheet" href="/css/desk-remake.css?v=20270101">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 </head>
 <body data-trend-sport="${sp}">
 ${grab(/<nav id="nav">[\s\S]*?<\/nav>/)}
-<main class="tr-wrap th">
+<main class="tr-wrap th dk-shell">
   <div class="ph-proof-bar" role="region" aria-label="Verified model record across NFL, NBA, and MLB">
     <div class="php-links">
       <a href="/nfl/results/"><b>NFL</b> 222-146-2 <span class="php-pill">+21.1u</span></a>
@@ -340,22 +341,26 @@ ${grab(/<nav id="nav">[\s\S]*?<\/nav>/)}
       <a class="php-btn" href="/membership/#join">Start 7-day free trial</a>
     </div>
   </div>
-  <header class="tr-hero" id="top">
-    <p class="eyebrow">${N} &middot; Trends</p>
-    <h1>${on ? S.h1 : S.h1off}</h1>
+  <header class="tr-hero dk-masthead" id="top">
+    <div>
+      <p class="eyebrow">${N} &middot; Trends Desk</p>
+      <h1>${on ? S.h1 : S.h1off}</h1>
+      <p class="tr-updated" id="tr-updated">Data through ${day(doc.through, { month: "short", day: "numeric", year: "numeric" })}, ${S.span}</p>
+    </div>
     <div class="tr-sport-tabs" role="navigation" aria-label="Trends by sport">
       <a href="/nfl/trends/"${sp === "nfl" ? ' class="on" aria-current="page"' : ""}>NFL Trends</a>
       <a href="/nba/trends/"${sp === "nba" ? ' class="on" aria-current="page"' : ""}>NBA Trends</a>
       <a href="/mlb/trends/">MLB Trends</a>
     </div>
-    <p class="tr-updated" id="tr-updated">Data through ${day(doc.through, { month: "short", day: "numeric", year: "numeric" })}, ${S.span}</p>
   </header>
 
+  <div class="dk-grid">
+  <div class="dk-main">
   <section class="th-games" id="games" aria-label="${N} games">
     ${on ? `<div class="th-band"><small>${doc.eye}</small><h2>${doc.title}</h2></div>
     <div class="th-chips" role="group" aria-label="Show games"><button type="button" class="on" aria-pressed="true" data-f="all">All games</button><button type="button" aria-pressed="false" data-f="agree">Leo and trend agree</button><button type="button" aria-pressed="false" data-f="gap">Biggest gap</button></div>
     <p class="th-none" id="th-none" role="status" hidden>No game has Leo and the trend leaning the same way right now.</p>
-    <div class="th-list" id="th-list">
+    <div class="th-list dk-trends-grid" id="th-list">
 ${G.top}
     </div>` : `<div class="th-band"><small>${N}</small><h2>No games on the schedule right now</h2></div><p class="th-off">${S.off}</p>`}
     <p class="th-small">Trends describe the past. Leo does not use them in its calls.</p>
@@ -369,7 +374,7 @@ ${G.top}
   </section>
 ${G.rest ? `
   <details class="th-more" id="more-games"><summary>More games on tonight&rsquo;s slate (Show all ${G.count} games)</summary>
-    <div class="th-list" id="th-rest">
+    <div class="th-list dk-trends-grid" id="th-rest">
 ${G.rest}
     </div>
   </details>` : ""}
@@ -379,6 +384,29 @@ ${sec("agree", "Leo and trend agree: the running test", A.note, A.html)}
 ${sec("daily", "Daily trend call and its record", calls && calls.bets ? `${calls.won}-${calls.lost}${calls.pushed ? "-" + calls.pushed : ""}, ${units(calls.units)}` : "0-0", `<div id="tr-trend-calls" aria-label="Official ${N} trend calls"></div>`)}
 ${sp === "nfl" ? sec("pages", "Trend pages", "One page for each of the strongest trends", pages) : ""}
 ${sec("questions", "How Leo Trends works", "Questions and answers", `<div class="tr-faq">${S.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")}<p style="margin-top:12px">${S.links}</p></div>`)}
+  </div>
+  <aside class="dk-rail" aria-label="Leo Membership and Quick Tools">
+    <section class="dk-rail-card dk-rail-cta" aria-label="Leo Membership trial">
+      <p class="dk-rail-eye">Leo Member Brief</p>
+      <h2 class="dk-rail-title">Pair trends with Leo&rsquo;s pre-game edge</h2>
+      <ul class="dk-rail-list">
+        <li>Nightly NBA &amp; NFL matchup breakdowns</li>
+        <li>Trap lines to skip before tipoff or kickoff</li>
+        <li>Live 21-lane Lab board across NFL, NBA &amp; MLB</li>
+      </ul>
+      <a class="dk-cta-btn" href="/membership/#join">Start 7-day free trial &rarr;</a>
+      <span class="dk-cta-sub">$0 for 7 days &middot; $10/wk or $50/mo &middot; <a href="/membership/#samples">Sample brief</a></span>
+    </section>
+    <section class="dk-rail-card">
+      <p class="dk-rail-eye">Quick Desks</p>
+      <h2 class="dk-rail-title">Explore Today&rsquo;s Boards</h2>
+      <div class="dk-mini-row"><div class="dk-mini-who"><b><a href="/nba/previews/" style="color:inherit;text-decoration:none">NBA Picks Desk &rarr;</a></b><span>Leo spread vs. market line</span></div></div>
+      <div class="dk-mini-row"><div class="dk-mini-who"><b><a href="/nba/tools/player-props/" style="color:inherit;text-decoration:none">NBA Player Props &rarr;</a></b><span>PTS, REB, AST &amp; PRA workbench</span></div></div>
+      <div class="dk-mini-row"><div class="dk-mini-who"><b><a href="/nfl/anytime-touchdowns/" style="color:inherit;text-decoration:none">NFL Anytime TDs &rarr;</a></b><span>Red-zone probabilities &amp; calc</span></div></div>
+      <div class="dk-mini-row"><div class="dk-mini-who"><b><a href="/nfl/receiving-yards/" style="color:inherit;text-decoration:none">NFL WR Receiving Yards &rarr;</a></b><span>WR1 &amp; WR2 projections</span></div></div>
+    </section>
+  </aside>
+  </div>
 </main>
 ${grab(/<footer id="footer">[\s\S]*?<\/footer>/)}
 <script src="/js/app.js"></script>

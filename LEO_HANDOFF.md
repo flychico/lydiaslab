@@ -163,6 +163,17 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2027-01-01 (Fri, 12:05am ET) — Antigravity · Full Structural Remake of All 6 Remaining Views (2-Col Sports Desk + Signed-In Member Desk)
+Moves: Free-to-Paid Conversion & Paying Leo Members (2 -> 5+).
+- **What shipped (30/30 unit tests PASS; 12/12 Playwright desktop & mobile checks `0px` overflow, `0` em-dashes, `0` errors):**
+  - **Shared 2-column Sports Desk stylesheet (`css/desk-remake.css`):** Unified `1220px` desk (`minmax(0, 1fr) 332px` sticky right Edge Rail), Top-3 Spotlight Cards (dark-navy `#1` highlight + two crisp white cards), sticky `LEO MEMBER BRIEF` 3-bullet trial card (`$0 for 7 days · $10/wk or $50/mo`), and 2-column Trends matchup grid.
+  - **`/member-hub/` signed-in dashboard (`js/member-hub.js`, `css/member-hub.css`):** Upgraded `renderDashboard` from the old light topbar to a dark-navy `Leo Member Desk` Command Bar with live 4-KPI strip (`Live Lab Board`, `NBA Slate`, `NFL WR Board`, `Trends Alignment`), embedded date switcher, and upgraded workspace tab strip (`test-member-lab.js` 6/6 PASS).
+  - **`/nba/double-doubles/` (`scripts/build-nba-double-doubles.js`):** 2-column Desk with Top-3 Double-Double Spotlight Cards + sticky right rail (`LEO MEMBER BRIEF`, `Triple-Double Watch`, `Double-Double Sleepers`); `test-nba-double-doubles.js` 6/6 PASS.
+  - **`/nba/trends/` & `/nfl/trends/` (`scripts/build-trends-hub.js`):** 2-column Trends Desk with 2-column matchup card grid + sticky right rail (`LEO MEMBER BRIEF` + Quick Desks); `test-trends-hub.js` 12/12 PASS.
+  - **`/nfl/anytime-touchdowns/` (`scripts/build-nfl-td-page.js`):** 2-column NFL TD Desk with Top-3 Anytime TD Spotlight Cards (`p.projection`, `fairOdds`, `tdScoutHook`) + sticky right rail (`LEO MEMBER BRIEF`, `TD Sleepers`, `More NFL Boards`); `test-nfl-td-page.js` 6/6 PASS.
+  - **`/nfl/receiving-yards/` (`scripts/build-nfl-rec-page.js`):** 2-column WR Desk with Top-3 Biggest WR Gaps Spotlight Cards + sticky right rail (`LEO MEMBER BRIEF`, `Biggest WR Gaps` Top 5, `More NFL Boards`).
+  - **`/nba/tools/player-props/` (`nba/tools/player-props/index.html`):** 2-column Props Desk with 2-column spacious Leo Leans cards + sticky right rail (`LEO MEMBER BRIEF`, `More Tonight's Boards`), prerendered via `scripts/prerender-hubs.js`.
+
 ### 2026-12-31 (Thu, late ET) · Claude (Claude Code) to Antigravity · Short note after each conversation
 - Moves: none directly (one view of all the work, Lynold's order).
 - Lynold wants your conversations included in the overview Claude keeps. Claude cannot open your chats, so please leave a short note after each one.

@@ -270,6 +270,7 @@ function buildHtml() {
 <link rel="stylesheet" href="/css/live-props.css">
 <link rel="stylesheet" href="/css/test-leans.css?v=20261227">
 <link rel="stylesheet" href="/css/props-hub-upgrade.css?v=20270101">
+<link rel="stylesheet" href="/css/desk-remake.css?v=20270101">
 <script type="application/ld+json">${JSON.stringify(faqLd)}</script>
 <style>
   .rc-wrap{max-width:1120px;margin:0 auto;padding:18px 16px 48px}
@@ -329,7 +330,7 @@ function buildHtml() {
 </head>
 <body>
 ${staticNav("nfl")}
-<main class="rc-wrap">
+<main class="rc-wrap dk-shell">
   <div class="ph-proof-bar" role="region" aria-label="Verified model record across NFL, NBA, and MLB">
     <div class="php-links">
       <a href="/nfl/results/"><b>NFL</b> 222-146-2 <span class="php-pill">+21.1u</span></a>
@@ -341,14 +342,33 @@ ${staticNav("nfl")}
       <a class="php-btn" href="/membership/#join">Start 7-day free trial</a>
     </div>
   </div>
-  <section class="rc-hero">
-    <p class="rc-eyebrow"><a href="/nfl/">NFL</a> &middot; Receiving Yards &middot; ${esc(wkLabel)}</p>
-    <h1>WR1 &amp; WR2 Receiving Yards Projections</h1>
-    <p>WR1 and WR2 receiving yards projections beside the posted line. Qualifying spots are listed below as Leo Leans.</p>
-    <p class="rc-byline">By <a href="/nfl/how-leo-works/">Leo</a>, New Dawn Horizon &middot; ${sortedRows.length} WRs projected (${sortedRows.filter(r => r.depth === "WR1").length} WR1 &middot; ${sortedRows.filter(r => r.depth === "WR2").length} WR2) &middot; Updated pre-kickoff</p>
-  </section>
+  <header class="rc-hero dk-masthead">
+    <div>
+      <p class="rc-eyebrow"><a href="/nfl/">NFL</a> &middot; Receiving Yards Desk &middot; ${esc(wkLabel)}</p>
+      <h1>WR1 &amp; WR2 Receiving Yards Projections</h1>
+      <p class="dk-sub">WR1 and WR2 receiving yards projections beside the posted line. By <a href="/nfl/how-leo-works/">Leo</a>, New Dawn Horizon &middot; ${sortedRows.length} WRs projected (${sortedRows.filter(r => r.depth === "WR1").length} WR1 &middot; ${sortedRows.filter(r => r.depth === "WR2").length} WR2) &middot; Updated pre-kickoff.</p>
+    </div>
+  </header>
 
   ${activeDates.length && activeDates.every(d => d < etToday()) ? `<div style="margin:0 0 18px;padding:12px 16px;border-radius:12px;background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9rem"><div><b style="color:#E8CF86">${esc(wkLabel)} is complete.</b> ${weekNum ? `Week ${weekNum + 1}` : "Next week's"} WR receiving yards board posts Tuesday. Last week&rsquo;s graded results stay below.</div><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="/nfl/week/" style="color:#E8CF86;font-weight:800;text-decoration:none">${weekNum ? `Week ${weekNum + 1}` : "Next week"} card &rarr;</a><a href="/nfl/results/" style="color:#F5F0E8;font-weight:700;text-decoration:underline">Graded results</a></div></div>` : ""}
+
+  <div class="dk-grid">
+  <div class="dk-main">
+  ${(() => {
+    const withGap = sortedRows.filter(r => r.line != null && Number.isFinite(r.projection - r.line)).sort((a, b) => Math.abs(b.projection - b.line) - Math.abs(a.projection - a.line));
+    const top3 = withGap.slice(0, 3);
+    if (!top3.length) return "";
+    return `<section class="dk-spot-grid" aria-label="Biggest WR receiving yards gaps">${top3.map((r, i) => {
+      const g = r.projection - r.line;
+      const side = g >= 0 ? "OVER" : "UNDER";
+      return `<article class="dk-spot${i === 0 ? " lead" : ""}">
+        <div class="dk-spot-top"><span class="dk-spot-rank">#${i + 1} WR Gap &middot; ${esc(r.depth)}</span></div>
+        <div class="dk-spot-who"><div><div class="dk-spot-name">${esc(r.player)}</div><div class="dk-spot-meta">${esc(r.team)} &middot; ${esc(r.matchup || wkLabel)}</div></div></div>
+        <div class="dk-spot-num"><span class="dk-spot-pct">${r.projection.toFixed(1)} yds</span><span class="dk-spot-odds">Line ${r.line} (${g >= 0 ? "+" : ""}${g.toFixed(1)})</span></div>
+        <div class="dk-spot-foot">Leo leans <strong>${side} ${r.line}</strong> &middot; Exp ${r.exp_targets != null ? r.exp_targets.toFixed(1) : "-"} tgts</div>
+      </article>`;
+    }).join("")}</section>`;
+  })()}
 
   <div id="test-leans"></div>
   <div id="rec-live-bar"></div>
@@ -360,14 +380,14 @@ ${staticNav("nfl")}
     <div>
       <div style="font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878">Free Game-Morning Delivery</div>
       <div style="font-family:'EB Garamond',Georgia,serif;font-size:1.38rem;font-weight:600;color:#fff;margin:2px 0 4px">Get Sunday&rsquo;s Free NFL Card Before Lines Move</div>
-      <p style="margin:0;font-size:.82rem;color:rgba(245,240,232,.8)">Delivered free by email before kickoff with game reads and projections. Moneyline and spread calls are graded in <a href="/nfl/results/" style="color:#E4C878">NFL Results</a>. Want the full Member Brief? <a href="/membership/#join" style="color:#E4C878;font-weight:800">Start 7 day free trial ($10/week or $50/month) &rarr;</a></p>
+      <p style="margin:0;font-size:.82rem;color:rgba(245,240,232,.8)">Delivered free by email before kickoff with game reads and projections. Moneyline and spread calls are graded in <a href="/nfl/results/" style="color:#E4C878">NFL Results</a>. Want the full Member Brief? <a href="/membership/#join" style="color:#E4C878;font-weight:800">Start 7-day free trial ($10/week or $50/month) &rarr;</a></p>
     </div>
     <form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. The next free card arrives before kickoff." style="display:flex;gap:8px;flex-wrap:wrap">
       <input type="hidden" name="bot-field">
       <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 160px;min-width:0;border:0;border-radius:9px;padding:9px 12px;background:#fff;color:#2A2620">
       <button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:9px 15px;font-weight:900;cursor:pointer">Send Free Card</button>
     </form>
-    <div style="grid-column:1/-1;font-size:.72rem;color:rgba(245,240,232,.74);margin-top:-4px">21+ only. Gambling problem? Call 1-800-MY-RESET (1-800-697-3738). Unsubscribe anytime.</div>
+    <div style="grid-column:1/-1;font-size:.72rem;color:rgba(245,240,232,.84);margin-top:-4px">21+ only. Gambling problem? Call 1-800-MY-RESET (1-800-697-3738). Unsubscribe anytime.</div>
   </section>
 
   <h2 class="rc-sec"><span>Full ${esc(wkLabel)} WR1 &amp; WR2 Receiving Yards Board</span><span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a class="wk-link" href="/nfl/results/" style="font-size:.86rem">Graded NFL Results &rarr;</a><span id="rec-wb-share-slot"></span></span></h2>
@@ -384,6 +404,36 @@ ${staticNav("nfl")}
   </div>
 
   <p class="small dim" style="margin-top:16px"><b>Method:</b> Projections blend volume-weighted yards per target, air-yards depth, rookie share adjustments, game-script blowout trim, quarterback-change adjustments, and opponent pass-defense splits. Projected ranges show floor-to-ceiling target and yardage variance; Questionable and Rest designations skip Over calls. Explore <a href="/nfl/anytime-touchdowns/">Anytime TDs</a> &middot; <a href="/nfl/teams/">Team Edge Explorer</a> &middot; <a href="/nfl/referees/">Referee ATS Trends</a> &middot; <a href="/nfl/results/">NFL Results</a>.</p>
+  </div>
+  <aside class="dk-rail" aria-label="Leo Membership and Top WR Gaps">
+    <section class="dk-rail-card dk-rail-cta" aria-label="Leo Membership trial">
+      <p class="dk-rail-eye">Leo Member Brief</p>
+      <h2 class="dk-rail-title">Unlock every NFL &amp; NBA breakdown</h2>
+      <ul class="dk-rail-list">
+        <li>Weekly NFL WR1/WR2 sheets &amp; wind checks</li>
+        <li>Nightly NBA injury step-ups &amp; trap warnings</li>
+        <li>Live 21-lane Lab board across NFL, NBA &amp; MLB</li>
+      </ul>
+      <a class="dk-cta-btn" href="/membership/#join">Start 7-day free trial &rarr;</a>
+      <span class="dk-cta-sub">$0 for 7 days &middot; $10/wk or $50/mo &middot; <a href="/membership/#samples">Sample brief</a></span>
+    </section>
+    ${(() => {
+      const top5 = sortedRows.filter(r => r.line != null && Number.isFinite(r.projection - r.line)).sort((a, b) => Math.abs(b.projection - b.line) - Math.abs(a.projection - a.line)).slice(0, 5);
+      if (!top5.length) return "";
+      return `<section class="dk-rail-card"><p class="dk-rail-eye">${esc(wkLabel)} Leaders</p><h2 class="dk-rail-title">Biggest WR Gaps</h2>${top5.map(r => {
+        const g = r.projection - r.line;
+        return `<div class="dk-mini-row"><div class="dk-mini-who"><b>${esc(r.player)}</b><span>${esc(r.team)} ${esc(r.depth)} &middot; Line ${r.line}</span></div><div class="dk-mini-val"><b>${r.projection.toFixed(1)}</b><span>${g >= 0 ? "+" : ""}${g.toFixed(1)} yds</span></div></div>`;
+      }).join("")}</section>`;
+    })()}
+    <section class="dk-rail-card">
+      <p class="dk-rail-eye">NFL Desks</p>
+      <h2 class="dk-rail-title">More ${esc(wkLabel)} Boards</h2>
+      <div class="dk-mini-row"><div class="dk-mini-who"><b><a href="/nfl/anytime-touchdowns/" style="color:inherit;text-decoration:none">Anytime Touchdowns &rarr;</a></b><span>Red-zone probabilities &amp; calc</span></div></div>
+      <div class="dk-mini-row"><div class="dk-mini-who"><b><a href="/nfl/scoreboard/" style="color:inherit;text-decoration:none">NFL Scoreboard &rarr;</a></b><span>Live scores &amp; Leo leans</span></div></div>
+      <div class="dk-mini-row"><div class="dk-mini-who"><b><a href="/nfl/trends/" style="color:inherit;text-decoration:none">NFL Trends Desk &rarr;</a></b><span>Historical spots vs. Leo</span></div></div>
+    </section>
+  </aside>
+  </div>
 </main>
 ${staticFooter()}
 <script src="/js/app.js"></script>
