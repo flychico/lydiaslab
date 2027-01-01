@@ -62,6 +62,13 @@ Format, one block per request:
 
 ## Nightly log (newest first)
 
+### 2027-01-01 (Fri) Weekly Coaching — Week of Dec 28–31, 2026
+- Markets closed Jan 1; no session since Dec 31. Regime chop: SPX 7,265.61 (−2.22% on the week; 2026 +6.14%), 139 under its 200-day (7,404.78); the 7,218–7,250 floor held on the Dec 31 close. VIX 17.69. S&P 14/30 direction none.
+- Macro: FOMC minutes (almost all see more hikes as likely); 2-year 4.98%, 10-year 5.21%; Brent $90.33 on the Iran strike report (no decision).
+- Ideas: IWM Jan 22 $260 P in the entry zone (out on a 15-minute close over $262.24, target $255.45). TLT Jan 22 $77 P waiting (RICH 1.13). PLTR and AMZN calls waiting on the SPX 200-day rule. No new idea; ORCL call cancelled Dec 30.
+- Desk docs: weekly review entries in the scorecard, desk rules (Masters checklist), Fib curriculum (level scorecard, concept 3 on SPX), growth log, themes, watchlist and quiz log. No rule changes.
+- Market Desk: Weekly Coaching and the Dec 28–31 Levels note added (commit de29bbe).
+
 ### 2026-12-31 (Thu) Daily Debrief
 - Regime chop: SPX 7,265.61 (−0.90%, fourth straight loss; 2026 +6.1%), under its 200-day (7,404.78). The low 7,217.92 tagged the 7,218–7,250 floor (14-day, 30-day, two 38.2% levels) and closed over it. VIX 17.69. S&P 14/30 direction none.
 - Macro: Brent +6.9% to $90.17 on an NYT report of possible new strikes on Iran; 2-year ≈ 4.99% (+16bp), 10-year ≈ 5.21% (AP).
