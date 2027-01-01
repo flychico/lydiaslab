@@ -851,7 +851,7 @@
 
     rows.push('<tr><td style="padding:9px 16px 13px;border-top:1px solid #E4DCCB">' +
       '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' +
-      '<td style="font-family:' + SANS + ';font-size:12px;color:#5E6878">' + esc(stampBits.join(" · ")) + '</td>' +
+      '<td style="font-family:' + SANS + ';font-size:11px;color:#5E6878;padding-right:12px;line-height:1.4">' + esc(stampBits.join(" · ")) + '</td>' +
       (href ? '<td align="right" style="font-family:' + SANS + ';font-size:12.5px;font-weight:700;white-space:nowrap"><a href="' + esc(href) + '" style="color:#1A2535;text-decoration:none;border-bottom:1px solid #C9A84C">Full breakdown</a></td>' : '') +
       '</tr></table></td></tr>');
 

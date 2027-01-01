@@ -157,6 +157,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-31 (Thu, 11:10pm ET) — Antigravity · Design Loop Remake of Leo Conversion & Member Emails (9/9 Critic PASS vs Finimize Pro 2026)
+Moves: Paying Leo Members (Free-to-Paid Conversion).
+- **Piece 1 — Free Welcome Email (`cloudflare-worker/signup-worker.js` `sendFreeWelcome`):** Passed 3/3 critics (R6). Real Dec 30 Member Brief slice (`Pelicans at Pistons` spread vs unlocked prop edge & trap flag), explicit free-list confirmation, 3-sport parity with MLB 2027 guard, single gold pill CTA + `$0 for 7 days, then $10/wk` qualifier, zero 390px wraps.
+- **Piece 2 — Daily Free NBA Card + Yesterday Recap (`scripts/lib/email-theme.js`, `scripts/lib/nba-card-email.js`, `scripts/lib/game-card.js`):** Passed 3/3 critics (R3). Fixed `loadSlateMemberCounts` to read `top_props`, `injuries.{away,home}.step_ups`, and `traps`; upgraded `yesterdayBanner` with call-level W/L highlights and zero duplicate text; replaced 8-pick free giveaway with a dark-navy Member Brief FOMO card (1 unlocked edge + locked count/traps + 7-day trial CTA).
+- **Piece 3 — Paid Member Briefs (`scripts/lib/nba-member-email.js`, `scripts/lib/nfl-member-email.js`, `scripts/lib/trend-call-email.js`):** Passed 3/3 critics (R3). Open-canvas editorial headers, dark-navy scannable edge sheets sorted by largest gap with right-aligned gap pills, call-level NFL recap highlights, flattened Trend Call & game breakdown hairlines (NBA 37 KB, NFL 50 KB).
+- **Verification:** `test-signup-worker.js`, `test-lean-cutover.js`, `test-test-leans.js`, all `node --check`, and `check-conflict-markers.sh` passed; zero emails sent.
+- **Needs Lynold:** Deploy updated `cloudflare-worker/signup-worker.js` in Cloudflare Workers so the new Free Welcome Email goes live for new sign-ups.
+
 ### 2026-12-31 (Thu, 11:09pm ET) — Antigravity · Design Loop Piece 6 (Wave 2): Member Hub (`/member-hub/`) — 3/3 Critic PASS (R2)
 Moves: Free-to-Paid Conversion & Paying Leo Members (2 -> 5+).
 - **What shipped (unanimous 3/3 fresh-context Brief, System & Craft Critic PASS in Round 2):**

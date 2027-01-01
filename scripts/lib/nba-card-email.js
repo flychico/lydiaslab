@@ -95,41 +95,52 @@ function watchNote(games) {
 // Free card call to action (Lynold, 2026-11-22, from the outside review): one clear ask, the $10 week.
 // Free card vs member split (Lynold, 2026-11-23): the free card is win chances, the calls, one watch note and this
 // two-line ask; the reasoning per game and the next-morning miss reviews are for members.
-const MEMBER_LINE = "Members get game-by-game prop breakdowns, injury step-ups, trap warnings, and the live Lab board.";
-const MEMBER_CTA = "Try the Member Hub free for 7 days ($0 today, then $10/wk)";
+const MEMBER_LINE = "Members get game-by-game prop edges, injury step-ups, trap warnings, and the live Lab board.";
+const MEMBER_CTA = "Start 7-day free trial";
 function loadSlateMemberCounts(date) {
+  const empty = { games: 0, topProps: 0, stepUps: 0, traps: 0, topEdge: null, topTrap: null };
   try {
     const fs = require("fs");
     const path = require("path");
     const fp = path.join(__dirname, "..", "..", "data", "nba", `props-${date}.json`);
-    if (!fs.existsSync(fp)) return { stepUps: 0, traps: 0 };
+    if (!fs.existsSync(fp)) return empty;
     const d = JSON.parse(fs.readFileSync(fp, "utf8"));
     const ga = d && d.game_analysis;
     const list = Array.isArray(ga) ? ga : (ga && typeof ga === "object" ? Object.values(ga) : []);
-    let stepUps = 0, traps = 0;
+    let topProps = 0, stepUps = 0, traps = 0, topEdge = null, topTrap = null;
     for (const g of list) {
       if (!g || typeof g !== "object") continue;
-      if (Array.isArray(g.step_ups)) stepUps += g.step_ups.length;
-      if (Array.isArray(g.traps)) traps += g.traps.length;
+      for (const p of (Array.isArray(g.top_props) ? g.top_props : [])) {
+        topProps++;
+        if (!topEdge || Math.abs(Number(p.gap || 0)) > Math.abs(Number(topEdge.gap || 0))) topEdge = p;
+      }
+      const awaySu = g.injuries && g.injuries.away && Array.isArray(g.injuries.away.step_ups) ? g.injuries.away.step_ups.length : 0;
+      const homeSu = g.injuries && g.injuries.home && Array.isArray(g.injuries.home.step_ups) ? g.injuries.home.step_ups.length : 0;
+      const flatSu = Array.isArray(g.step_ups) ? g.step_ups.length : 0;
+      stepUps += (awaySu + homeSu) || flatSu;
+      for (const t of (Array.isArray(g.traps) ? g.traps : [])) {
+        traps++;
+        if (!topTrap) topTrap = t;
+      }
     }
-    return { stepUps, traps };
+    return { games: list.length, topProps, stepUps, traps, topEdge, topTrap };
   } catch (e) {
-    return { stepUps: 0, traps: 0 };
+    return empty;
   }
 }
 function memberTodayLine(games, picks, memberMeta = {}, date = "") {
   const gCount = games.length;
   const refCount = memberMeta.refCount || 0;
-  const refPart = refCount ? ` and ${refCount} ref crew splits` : "";
-  const counts = date ? loadSlateMemberCounts(date) : { stepUps: 0, traps: 0 };
+  const counts = date ? loadSlateMemberCounts(date) : { topProps: 0, stepUps: 0, traps: 0 };
   const slateLabel = gCount === 1 ? "tonight's game" : `all ${gCount} games`;
-  if (counts.stepUps > 0 || counts.traps > 0) {
-    const parts = [];
-    if (counts.stepUps > 0) parts.push(`${counts.stepUps} injury step-up${counts.stepUps === 1 ? "" : "s"}`);
-    if (counts.traps > 0) parts.push(`${counts.traps} trap warning${counts.traps === 1 ? "" : "s"}`);
-    return `Tonight's Member Brief flags ${parts.join(" and ")}${refPart} across ${slateLabel}, plus the live Lab board.`;
+  const parts = [];
+  if (counts.topProps > 0) parts.push(`${counts.topProps} prop edge${counts.topProps === 1 ? "" : "s"}`);
+  if (counts.stepUps > 0) parts.push(`${counts.stepUps} injury step-up${counts.stepUps === 1 ? "" : "s"}`);
+  if (counts.traps > 0) parts.push(`${counts.traps} trap warning${counts.traps === 1 ? "" : "s"}`);
+  if (parts.length) {
+    return `Tonight's Member Brief flags ${parts.join(", ")}${refCount ? `, and ${refCount} ref crew splits` : ""} across ${slateLabel}.`;
   }
-  return `Members get game-by-game prop breakdowns, injury step-ups, trap warnings${refPart} across ${slateLabel}, and the live Lab board.`;
+  return `Members get game-by-game prop edges, injury step-ups, trap warnings${refCount ? `, and ${refCount} ref crew splits` : ""} across ${slateLabel}.`;
 }
 
 function build(doc, { why, record, memberLine = false, winLine = "", memberMeta = null } = {}) {
@@ -175,7 +186,7 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
     const matchTxt = c.team_name && c.opp_name ? `${c.team_name} ${c.home ? "vs" : "at"} ${c.opp_name}` : `${c.team || ""} ${c.home ? "vs" : "at"} ${c.opp || ""}`;
     return callLine(
       `${esc(c.player)} <span style="font-weight:600;color:${T.dim}">&middot; ${side} ${esc(c.line)} ${esc(mkt)} (${esc(fmtMoney(c.price))})</span>`,
-      `${esc(matchTxt)} &middot; ${esc(tip(c.tip_utc))}`,
+      `${esc(matchTxt)} &middot; <span style="white-space:nowrap">${esc(tip(c.tip_utc))}</span>`,
       `Leo projects ${Number(c.proj).toFixed(1)}`
     );
   });
@@ -195,40 +206,127 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
       value: record && record.n ? `${record.won}-${record.lost}` : "0-0",
       sub: record && record.n ? `${record.units > 0 ? "+" : ""}${(+record.units).toFixed(2)}u (${record.n < 50 ? `${record.n} of 50` : `${record.n} graded`})` : "graded tomorrow"
     });
-  } else if (meta.refCount) {
-    tilesArr.push({ label: "Ref crews", value: meta.refCount, sub: "splits in Member Brief" });
-  } else {
-    tilesArr.push({ label: "Free tools", value: "Live", sub: "projections &amp; injuries" });
+    tilesArr.push(meta.refCount
+      ? { label: "Ref crews", value: meta.refCount, sub: "splits in Member Brief" }
+      : { label: "Free tools", value: "Live", sub: "projections &amp; injuries" });
   }
-  const hasSample = Boolean(memberLine && meta.sample);
-  const samplePanel = hasSample
-    ? E.panel("Inside tonight&rsquo;s Member Brief (1 unlocked game)",
-        meta.sample.html +
-        `<div style="margin-top:12px;padding-top:10px;border-top:1px solid ${T.border};font-family:${SANS};font-size:13px;line-height:1.5;color:${T.text}">${esc(memberTodayLine(games, picks, meta, date))}<br>` +
-        `<a href="${SITE}/membership/#join" style="display:inline-block;margin-top:8px;background:${T.navy};color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px">${MEMBER_CTA} &rarr;</a></div>`)
-    : "";
+  const counts = loadSlateMemberCounts(date);
+  const slateGames = counts.games || games.length;
+  const hasRichSlate = Boolean(memberLine && (counts.topEdge || counts.topProps || counts.traps || counts.stepUps));
+  const hasSample = Boolean(memberLine && (hasRichSlate || meta.sample));
+  const buildMemberFomoCard = () => {
+    const e = counts.topEdge;
+    const tr = counts.topTrap;
+    const mktTxt = e ? (e.market_label || String(e.market || "").toUpperCase()) : "";
+    const sideTxt = e ? (String(e.side || "").toLowerCase() === "under" ? "Under" : "Over") : "";
+    const gapNum = e && e.gap != null ? `${Number(e.gap) >= 0 ? "+" : ""}${Number(e.gap).toFixed(1)} ${mktTxt}` : "Edge";
+    const statParts = [];
+    if (counts.topProps) statParts.push(`${counts.topProps} prop edges`);
+    if (counts.stepUps) statParts.push(`${counts.stepUps} step-ups`);
+    if (counts.traps) statParts.push(`${counts.traps} traps`);
+    const countLine = statParts.length ? statParts.join(" &middot; ") : `${slateGames}-game Member Brief`;
+    const lockedCount = Math.max(0, counts.topProps - (e ? 1 : 0));
+    const lockedTitle = lockedCount && counts.traps
+      ? `${lockedCount} more prop edges + ${counts.traps} trap flags`
+      : lockedCount
+        ? `${lockedCount} more prop edges + injury step-ups`
+        : `Full prop edges, injury step-ups & trap flags`;
+    const leansPrefix = leoLeans.length ? `${leoLeans.length} Leo Leans, ` : "";
+    const lockedSub = tr && tr.player
+      ? `Includes ${leansPrefix}${tr.player} (${tr.team_nick || tr.team || "NBA"}) trap warning &amp; injury step-ups.`
+      : `Includes ${leansPrefix}full game breakdowns and the live Lab board.`;
+    const unlockedRow = e ? `
+      <tr>
+        <td style="padding:12px 16px;border-top:1px solid rgba(255,255,255,.12)">
+          ${tbl(`<tr>
+            <td style="vertical-align:top;padding-right:8px;font-family:${SANS}">
+              <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:${T.gold}">Unlocked tonight</div>
+              <div style="font-size:14px;font-weight:700;color:#FFFFFF;margin-top:3px">${esc(e.player)} ${esc(sideTxt)} ${esc(e.line)} ${esc(mktTxt)}</div>
+              <div style="font-size:12px;color:#C8D1DC;margin-top:2px">Leo ${Number(e.proj).toFixed(1)}${e.l5_avg != null ? ` &middot; L5 avg ${Number(e.l5_avg).toFixed(1)}` : ""}${e.team_nick ? ` &middot; ${esc(e.team_nick)}` : ""}</div>
+            </td>
+            <td align="right" valign="top" style="white-space:nowrap">
+              <span style="display:inline-block;padding:4px 9px;border-radius:999px;background:rgba(201,168,76,.18);border:1px solid rgba(201,168,76,.45);font-family:${SANS};font-size:11px;font-weight:700;color:${T.gold};white-space:nowrap">${esc(gapNum)}</span>
+            </td>
+          </tr>`)}
+        </td>
+      </tr>` : "";
+    const lockedRow = `
+      <tr>
+        <td style="padding:12px 16px;border-top:1px solid rgba(255,255,255,.12)">
+          ${tbl(`<tr>
+            <td style="vertical-align:top;padding-right:8px;font-family:${SANS}">
+              <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9EAAB8">Locked in Member Brief</div>
+              <div style="font-size:14px;font-weight:700;color:#FFFFFF;margin-top:3px">${esc(lockedTitle)}</div>
+              <div style="font-size:12px;color:#C8D1DC;margin-top:2px">${lockedSub}</div>
+            </td>
+            <td align="right" valign="top" style="white-space:nowrap">
+              <span style="display:inline-block;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);font-family:${SANS};font-size:11px;font-weight:700;color:#E8EEF4;white-space:nowrap">Members</span>
+            </td>
+          </tr>`)}
+        </td>
+      </tr>`;
+    return tbl(`
+      <tr>
+        <td style="padding:14px 16px 12px;font-family:${SANS}">
+          ${tbl(`<tr>
+            <td style="vertical-align:middle">
+              <div style="font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:${T.gold}">Inside tonight&rsquo;s Member Brief</div>
+              <div style="font-size:13px;font-weight:600;color:#E8EEF4;margin-top:3px">${countLine}</div>
+            </td>
+            <td align="right" valign="middle" style="white-space:nowrap">
+              <span style="display:inline-block;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.09);font-family:${SANS};font-size:11px;font-weight:600;color:#C8D1DC;white-space:nowrap">${slateGames}-game slate</span>
+            </td>
+          </tr>`)}
+        </td>
+      </tr>
+      ${unlockedRow}
+      ${lockedRow}
+      <tr>
+        <td align="center" style="padding:14px 16px 16px;border-top:1px solid rgba(255,255,255,.12);font-family:${SANS};text-align:center">
+          <a href="${SITE}/membership/#join" style="display:inline-block;background:${T.gold};color:${T.navy};text-decoration:none;font-family:${SANS};font-size:14px;font-weight:800;padding:12px 24px;border-radius:999px">${MEMBER_CTA}</a>
+          <div style="font-size:12px;color:#B8C4D2;margin-top:8px">$0 for 7 days, then $10/wk. Cancel anytime.</div>
+        </td>
+      </tr>
+    `, `background:${T.navy};border:1px solid ${T.navy};border-radius:18px;margin:0 0 18px`);
+  };
+  const samplePanel = hasRichSlate
+    ? buildMemberFomoCard()
+    : (memberLine && meta.sample)
+      ? E.panel("Inside tonight&rsquo;s Member Brief (1 unlocked game)",
+          meta.sample.html +
+          `<div style="margin-top:12px;padding-top:10px;border-top:1px solid ${T.border};font-family:${SANS};font-size:13px;line-height:1.5;color:${T.text}">${esc(memberTodayLine(games, picks, meta, date))}<br>` +
+          `<a href="${SITE}/membership/#join" style="display:inline-block;margin-top:10px;background:${T.navy};color:#ffffff;text-decoration:none;font-weight:800;font-size:14px;padding:11px 22px;border-radius:999px">${MEMBER_CTA}</a>` +
+          `<div style="font-size:12px;color:${T.dim};margin-top:6px">$0 for 7 days, then $10/wk. Cancel anytime.</div></div>`)
+      : "";
   const renderedCards = GC.sortCards(games.map(g =>
     GC.fromNbaGame({ ...g, url: g.url || URLS.gamePath({ ...g, date: g.date || date }) }, doc)
   ), "edge").map(c => GC.renderEmailCard(c, { site: SITE })).join("");
   const yest = E.yesterdayBanner("nba", date);
+  const subMetaParts = [
+    `${games.length} upcoming game${games.length === 1 ? "" : "s"}`,
+    first ? `First tip ${tip(first)}` : ""
+  ].filter(Boolean);
+  const openHero = tbl(`<tr><td align="center" style="padding:4px 12px 16px;font-family:${SANS};text-align:center">
+    <div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:${T.goldDeep}">Leo NBA &middot; ${esc(nice)}</div>
+    <div style="font-family:${E.SERIF};font-size:32px;line-height:1.12;font-weight:600;color:${T.text};margin:8px 0 8px">Tonight&rsquo;s free NBA card</div>
+    <div style="font-size:13px;line-height:1.5;color:${T.dim}">${esc(subMetaParts.join(" · "))}</div>
+  </td></tr>`, "margin:0 0 2px");
+  const watchClean = WATCH ? (() => { const s = WATCH.replace(/^Watch:\s*/i, ""); return s ? s.charAt(0).toUpperCase() + s.slice(1) : ""; })() : "";
+  const watchBlock = watchClean
+    ? `<div style="font-family:${SANS};font-size:13px;line-height:1.55;color:${T.dim};text-align:center;padding:2px 12px 14px"><b style="color:${T.text}">One to watch:</b> ${esc(watchClean)}</div>`
+    : "";
+  const slateHeading = `<div style="font-family:${SANS};font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:${T.dim};text-align:center;padding:12px 0 10px;border-top:1px solid ${T.border};margin-top:2px">Free slate projections (${games.length} game${games.length === 1 ? "" : "s"})</div>`;
   const bottomCta = memberLine
-    ? (hasSample
-        ? tbl(`<tr><td align="center" style="padding:12px 16px;font-family:${SANS};font-size:14px;line-height:1.5;color:${T.text}">${winLine ? `<b>${winLine}</b> &middot; ` : ""}<a href="${SITE}/membership/#join" style="color:${T.navy};font-weight:800;text-decoration:none">${MEMBER_CTA} &rarr;</a> &nbsp;&middot;&nbsp; <a href="${SITE}/membership/#samples" style="color:${T.dim};font-weight:700;text-decoration:underline">Sample brief</a></td></tr>`, `background:${T.heroBg};border:1px solid ${T.border};border-radius:14px;margin:0 0 16px`)
-        : tbl(`<tr><td style="padding:14px 16px;font-family:${SANS};font-size:14px;line-height:1.5;color:${T.text}">${winLine ? `<b>${winLine}</b><br>` : ""}${esc(memberTodayLine(games, picks, meta, date))}<br><a href="${SITE}/membership/#join" style="color:${T.navy};font-weight:800;text-decoration:none">${MEMBER_CTA} &rarr;</a> &nbsp;&middot;&nbsp; <a href="${SITE}/membership/#samples" style="color:${T.dim};font-weight:700;text-decoration:underline">Sample brief</a></td></tr>`, `background:${T.heroBg};border:1px solid ${T.border};border-radius:14px;margin:0 0 16px`))
+    ? tbl(`<tr><td align="center" style="padding:14px 16px;font-family:${SANS};font-size:13px;line-height:1.5;color:${T.dim};text-align:center">${winLine ? `<div style="font-weight:700;color:${T.text};margin-bottom:4px">${esc(winLine)}</div>` : ""}<a href="${SITE}/membership/#join" style="color:${T.navy};font-weight:800;text-decoration:none">${MEMBER_CTA} &rarr;</a> &nbsp;&middot;&nbsp; <a href="${SITE}/membership/#samples" style="color:${T.dim};font-weight:600;text-decoration:underline">Sample brief</a><div style="font-size:12px;color:${T.dim};margin-top:4px">$0 for 7 days, then $10/wk. Cancel anytime.</div></td></tr>`, `background:${T.card};border:1px solid ${T.border};border-radius:14px;margin:0 0 16px`)
     : "";
   const body = [
     E.header("NBA"),
-    E.hero({
-      eyebrow: `Leo NBA &middot; ${esc(nice)}`,
-      title: `Tonight&rsquo;s free card: ${games.length} game${games.length === 1 ? "" : "s"}`,
-      subtitle: "Pre-tip win chances, spreads, and Leo Leans beside the line."
-    }),
+    openHero,
     yest.html,
-    E.tiles(tilesArr),
-    officialPanel,
-    leoLeansPanel,
     samplePanel,
-    (WATCH ? E.panel("One to watch", `<div style="font-family:${SANS};font-size:14px;line-height:1.5;color:${T.text}">${esc(WATCH.replace(/^Watch: /, ""))}</div>`) : ""),
+    officialPanel,
+    watchBlock,
+    slateHeading,
     renderedCards,
     bottomCta,
     E.footer({
@@ -241,15 +339,16 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
     : `Free NBA win chances, spreads, and injury reads for all ${games.length} games tonight.`;
   const html = E.shell({ title: subject, preheader, body });
   const text = [`Leo NBA free card, ${nice}`, "",
+    ...(yest.text ? [yest.text, ""] : []),
     picks.length
       ? `Leo Picks (moneyline): ${pickList.join(", ")}. Graded at this price.`
       : `Pre-tip projections and injury reads for all ${games.length} games tonight. Free player props: ${SITE}/nba/tools/player-props/`,
-    ...(leoLeans.length ? [
+    ...(hasRichSlate ? [
       "",
-      `TONIGHT'S LEO LEANS (${leoLeans.length})${llRec.graded ? ` · Record: ${llRec.won}-${llRec.lost} (${llRec.units > 0 ? "+" : ""}${Number(llRec.units).toFixed(2)}u)` : ""}`,
-      ...leoLeans.map(c => `- ${c.player}: ${String(c.side || "").toLowerCase() === "under" ? "Under" : "Over"} ${c.line} ${MKT_TXT[String(c.market || "").toLowerCase()] || c.market} (${fmtMoney(c.price)}), Leo ${Number(c.proj).toFixed(1)}`)
-    ] : []),
-    ...(hasSample ? ["", "INSIDE TONIGHT'S MEMBER BRIEF (1 UNLOCKED GAME)", meta.sample.text] : []),
+      `INSIDE TONIGHT'S MEMBER BRIEF (${counts.topProps} prop edges, ${counts.stepUps} step-ups, ${counts.traps} traps${leoLeans.length ? `, ${leoLeans.length} Leo Leans` : ""})`,
+      ...(counts.topEdge ? [`Unlocked tonight: ${counts.topEdge.player} ${String(counts.topEdge.side || "").toLowerCase() === "under" ? "Under" : "Over"} ${counts.topEdge.line} ${counts.topEdge.market_label || String(counts.topEdge.market || "").toUpperCase()} (Leo ${Number(counts.topEdge.proj).toFixed(1)})`] : []),
+      `${MEMBER_CTA} ($0 for 7 days, then $10/wk): ${SITE}/membership/#join`
+    ] : (hasSample && meta.sample ? ["", "INSIDE TONIGHT'S MEMBER BRIEF (1 UNLOCKED GAME)", meta.sample.text] : [])),
     ...(WATCH ? ["", WATCH] : []),
     "",
     ...games.map(g => { const L = g.leo;

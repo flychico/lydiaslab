@@ -168,6 +168,7 @@ function yesterdayBanner(sport, date) {
 
   const LEANS = require("./lean-cutover").leansPublic(date);   // old prop-picks ledger froze on 2026-12-25; NBA Leo Leans started 2026-12-26
   let lastDate = "", w = 0, l = 0, p = 0, u = 0, detail = "", resultsUrl = `${SITE}/${sp}/results/`;
+  let highlights = [];
 
   if (sp === "nba") {
     const mlPaused = require("./nba-picks").isMlPaused(date);
@@ -189,8 +190,22 @@ function yesterdayBanner(sport, date) {
     const parts = [];
     if (mw + ml) parts.push(`ML ${mw}-${ml} (${fmtU(mu)})`);
     if (pw + pl) parts.push(`${LEANS ? "Props" : "Leo Leans"} ${pw}-${pl} (${fmtU(pu)})`);
-    if (parts.length > 1 || (!LEANS && pw + pl)) detail = parts.join(" · ");
+    if (parts.length > 1) detail = parts.join(" · ");
     if (!LEANS && pw + pl && !(mw + ml)) resultsUrl = `${SITE}/nba/scoreboard/?d=${lastDate}`;
+    if (!LEANS) {
+      const dayDoc = readJ(`data/nba/test-leans/${lastDate}.json`);
+      const graded = ((dayDoc && dayDoc.calls) || []).filter(c => (c.result === "W" || c.result === "L") && c.actual != null);
+      const mktShort = m => ({ pts: "PTS", reb: "REB", ast: "AST", pra: "PRA" }[String(m || "").toLowerCase()] || String(m || "").toUpperCase());
+      const fmtCall = c => ({
+        res: c.result,
+        pick: `${c.player} ${String(c.side || "").toLowerCase() === "under" ? "Under" : "Over"} ${c.line} ${mktShort(c.market)}`,
+        stat: `${c.actual} actual (${fmtU(c.units || 0)})`
+      });
+      const wins = graded.filter(c => c.result === "W").sort((a, b) => Number(b.units || 0) - Number(a.units || 0));
+      const losses = graded.filter(c => c.result === "L").sort((a, b) => Math.abs((a.actual || 0) - (a.line || 0)) - Math.abs((b.actual || 0) - (b.line || 0)));
+      if (wins[0]) highlights.push(fmtCall(wins[0]));
+      if (losses[0]) highlights.push(fmtCall(losses[0]));
+    }
   } else if (sp === "nfl") {
     const rv = readJ("data/nfl/results-review.json");
     const recDoc = LEANS ? readJ("data/nfl/rec-picks/record.json") : null;
@@ -214,24 +229,50 @@ function yesterdayBanner(sport, date) {
     if (rw + rl) parts.push(`WR Yards ${rw}-${rl} (${fmtU(ru)})`);
     if (tw + tl) parts.push(`TD ${tw}-${tl} (${fmtU(tu)})`);
     if (parts.length > 1) detail = parts.join(" · ");
+    const nflGraded = gCalls.filter(c => (c.result === "W" || c.result === "L") && c.text);
+    const fmtNflCall = c => ({
+      res: c.result,
+      pick: String(c.text).split(",")[0].trim(),
+      stat: fmtU(c.units || 0)
+    });
+    const nflWins = nflGraded.filter(c => c.result === "W").sort((a, b) => Number(b.units || 0) - Number(a.units || 0));
+    const nflLosses = nflGraded.filter(c => c.result === "L").sort((a, b) => Number(a.units || 0) - Number(b.units || 0));
+    if (nflWins[0]) highlights.push(fmtNflCall(nflWins[0]));
+    if (nflLosses[0]) highlights.push(fmtNflCall(nflLosses[0]));
   } else {
     return { html: "", text: "" };
   }
 
   if (w + l === 0) return { html: "", text: "" };
-  const labelTxt = isYesterday(lastDate) ? `Yesterday's record (${fmtDate(lastDate)})` : `Last slate record (${fmtDate(lastDate)})`;
+  const labelTxt = isYesterday(lastDate) ? `Yesterday · ${fmtDate(lastDate)}` : `Last slate · ${fmtDate(lastDate)}`;
   const recTxt = `${w}-${l}${p ? `-${p}` : ""} (${fmtU(u)})`;
   const pos = u > 0;
-  const bg = pos ? "#E3F2E8" : "#FBF7EE";
-  const bd = pos ? "#B7DEC4" : T.border;
   const valCol = pos ? "#1E5634" : T.navy;
-  const html = tbl(`<tr><td align="center" style="padding:12px 16px;font-family:${SANS};text-align:center">
-    <div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:${T.dim}">${esc(labelTxt)}</div>
-    <div style="font-size:20px;font-weight:800;color:${valCol};margin-top:3px">${esc(recTxt)}</div>
-    ${detail ? `<div style="font-size:12px;color:${T.dim};margin-top:3px">${esc(detail)}</div>` : ""}
-    <div style="font-size:11px;margin-top:5px"><a href="${resultsUrl}" style="color:${T.navy};font-weight:700;text-decoration:none">Graded in public &rarr;</a></div>
-  </td></tr>`, `background:${bg};border:1px solid ${bd};border-radius:14px;margin:0 0 14px`);
-  const text = `${labelTxt}: ${recTxt}${detail ? ` · ${detail}` : ""}`;
+  const hiHtml = highlights.length
+    ? `<tr><td colspan="2" style="padding:10px 16px 12px;border-top:1px solid #EAE2D3;font-family:${SANS}">${tbl(highlights.map((h, i) => {
+        const isW = h.res === "W";
+        const pillBg = isW ? "#E3F2E8" : "#F5E5E3";
+        const pillCol = isW ? "#1E5634" : "#A63A2E";
+        return `<tr>
+          <td style="padding:${i ? "6px" : "0"} 8px 0 0;vertical-align:middle;font-family:${SANS};font-size:13px;color:${T.text}">
+            <span style="display:inline-block;width:18px;text-align:center;font-size:10px;font-weight:800;padding:2px 0;border-radius:4px;background:${pillBg};color:${pillCol};margin-right:6px;vertical-align:middle">${h.res}</span><span style="vertical-align:middle;font-weight:600">${esc(h.pick)}</span>
+          </td>
+          <td align="right" style="padding:${i ? "6px" : "0"} 0 0 0;vertical-align:middle;font-family:${SANS};font-size:12px;font-weight:700;color:${isW ? "#1E5634" : T.dim};white-space:nowrap">${esc(h.stat)}</td>
+        </tr>`;
+      }).join(""))}</td></tr>`
+    : "";
+  const html = tbl(`<tr>
+    <td style="padding:12px 8px 12px 16px;vertical-align:middle;font-family:${SANS}">
+      <div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:${T.dim}">${esc(labelTxt)}</div>
+      <div style="font-size:20px;font-weight:800;color:${valCol};margin-top:2px;letter-spacing:-.01em">${esc(recTxt)}</div>
+      ${detail ? `<div style="font-size:12px;color:${T.dim};margin-top:2px">${esc(detail)}</div>` : ""}
+    </td>
+    <td align="right" style="padding:12px 16px 12px 8px;vertical-align:middle;font-family:${SANS};white-space:nowrap">
+      <a href="${resultsUrl}" style="font-size:12px;font-weight:700;color:${T.navy};text-decoration:none">Graded record &rarr;</a>
+    </td>
+  </tr>${hiHtml}`, `background:${T.card};border:1px solid ${pos ? "#B7DEC4" : T.border};border-radius:16px;margin:0 0 14px`);
+  const hiText = highlights.length ? ` | ${highlights.map(h => `${h.res} ${h.pick}: ${h.stat}`).join("; ")}` : "";
+  const text = `${labelTxt}: ${recTxt}${detail ? ` · ${detail}` : ""}${hiText}`;
   return { html, text };
 }
 
