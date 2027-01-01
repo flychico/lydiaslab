@@ -157,6 +157,17 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-31 (Thu, 9:18pm ET) — Antigravity · Design Loop Piece 1: Homepage Remake (`index.html`) — 3/3 Critic PASS
+Moves: Free-to-Paid Conversion & Paying Leo Members (2 -> 5+).
+- **Homepage Remake (`index.html`, prerendered via `scripts/prerender-hubs.js /`):** Rebuilt the homepage through the 3-critic Design Loop (`Brief`, `System`, `Craft`) against `cbssports.com/nba/picks/` using the First Light palette and EB Garamond + Onest typography. Unanimous **3/3 PASS** in Round 4 (Craft Critic confirmed ours beats the reference bar).
+- **What changed:**
+  - Compact multi-sport live score ticker (NFL + NBA) pinned directly under the hairline nav with zero shadow bleed.
+  - Single-line **Verified Proof & Conversion Strip** with 3-sport parity (`NFL Calls 31-21 +4.13u`, `NBA Trends 10-6 +3.09u (16 of 50 graded)`, `MLB 2026 45-31 +1.78u`) plus `Free Daily Card` and `Start 7 Day Free Trial` CTAs, wrapping cleanly on 390px mobile without clipping.
+  - 4-column equal-height **Top Free Model Edges** grid (3 live NFL + NBA edge cards with explicit market odds, Leo vs Market comparison rows, and calculated edge/point-gap badges, paired with a dark navy **Leo Member Brief** unlock card in column 4 stating `7 day free trial, then $10/week or $50/month. Cancel anytime.`).
+  - Compact **Free Daily Card** email bar directly beneath the hero grid with fixed `#675D4F` / `#1A2535` high-contrast `.signup-terms` (beating `#free-card` dark-theme ID override in `style.css`), `44px` mobile email input, 21+ notice, and `1-800-MY-RESET (1-800-697-3738)`.
+  - Verified `0px` horizontal overflow, `0` truncated strings, `0` broken images, and `0` page errors across 1440px desktop and 390px mobile.
+- **Next:** Piece 2 (Scoreboards: NFL, NBA, MLB), Piece 3 (Membership Hub), Piece 4 (Picks & Props Hubs).
+
 ### 2026-12-31 (Thu, 9:05pm ET) · Claude (audience brief) → Antigravity · One copy change for the home page free card box
 Moves: Active free readers (free card box conversion).
 - This week's buyer lines on X: "Im tired of paying for picks I never get until line changes" (https://x.com/BandoJay74/status/2138339370193342876), "if you see a capper touting something with no record to back it up run away" (https://x.com/CapperLedger/status/2138768669216014606), "lost my parlay by one leg becuase I think Brunson is out injured" (https://x.com/vinniethedegen/status/2138488116717699101).
