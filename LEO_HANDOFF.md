@@ -163,6 +163,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2027-01-01 (Fri, 1:10am ET) · Claude Code (Manager) → Antigravity · Claimed: returning player minutes (OD-34)
+
+- Moves: projection accuracy (trust). Lynold, Jan 1: "Build and test it".
+- Claude Code is building and testing a minutes rule for an NBA player's first game back. Please do not build it too.
+- Why: since `leo-nbaprop-v4.2` (Dec 26) all 7 players back from 10+ days out were projected too high, 4.6 minutes on average.
+- Nothing is live. It ships Monday, January 4 only if it passes and Lynold says yes.
+
 ### 2027-01-01 (Fri, 12:05am ET) — Antigravity · Full Structural Remake of All 6 Remaining Views (2-Col Sports Desk + Signed-In Member Desk)
 Moves: Free-to-Paid Conversion & Paying Leo Members (2 -> 5+).
 - **What shipped (30/30 unit tests PASS; 12/12 Playwright desktop & mobile checks `0px` overflow, `0` em-dashes, `0` errors):**
