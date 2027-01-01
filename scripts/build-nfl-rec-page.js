@@ -194,7 +194,7 @@ function buildHtml() {
             <span>Gap: <b>${esc(gapTxt)}</b></span>
             <span>${c.frozen ? "Locked" : "Pre-kickoff"}</span>
           </div>
-          <div class="rc-range">Projected Range: <b>${rng.yards.p10}&ndash;${rng.yards.p90} yds</b> &middot; <b>${rng.targets.p10}&ndash;${rng.targets.p90} tgts</b></div>
+          <div class="rc-range">Projected Range: <b>${rng.yards.p10} to ${rng.yards.p90} yds</b> &middot; <b>${rng.targets.p10} to ${rng.targets.p90} tgts</b></div>
           <div class="rc-live" data-rec-live="${esc(key)}"></div>
         </article>`;
       }).join("")}</div>`
@@ -207,7 +207,7 @@ function buildHtml() {
     const lean = gap == null ? "" : (gap > 0 ? "Over" : gap < 0 ? "Under" : "Even");
     const parts = String(r.matchup || "").split(/\s*@\s*/);
     const mUrl = parts.length === 2 ? URLS.matchupUrl(parts[0], parts[1]) : "/nfl/matchups/";
-    const oppPct = r.opp_adjustment != null ? `${r.opp_adjustment >= 1 ? "+" : ""}${((r.opp_adjustment - 1) * 100).toFixed(1)}%` : "—";
+    const oppPct = r.opp_adjustment != null ? `${r.opp_adjustment >= 1 ? "+" : ""}${((r.opp_adjustment - 1) * 100).toFixed(1)}%` : "Pending";
     const yr = r.yards_range || PROPS_MODEL.wrRange(r.expected_volume, r.projection).yards;
     const tr = r.target_range || PROPS_MODEL.wrRange(r.expected_volume, r.projection).targets;
     return `<tr data-depth="${esc(r.depth)}" data-game="${esc(r.matchup)}" data-search="${esc((r.player + " " + r.team + " " + r.matchup).toLowerCase())}"${isOff ? ' class="is-off"' : ""}>
@@ -215,10 +215,10 @@ function buildHtml() {
       <td><span class="rc-depth ${r.depth === "WR1" ? "wr1" : "wr2"}">${esc(r.depth)}</span></td>
       <td class="num"><b>${esc(r.projection)}</b></td>
       <td class="num">${r.line != null ? esc(r.line) : '<span class="mut">Game day</span>'}</td>
-      <td class="num">${gap != null ? `<span class="${gap > 0 ? "pos" : "neg"}">${gap > 0 ? "+" : ""}${gap} (${lean})</span>` : '<span class="mut">&mdash;</span>'}</td>
-      <td class="num"><b>${yr.p10}&ndash;${yr.p90} yds</b><div class="sub-td">${tr.p10}&ndash;${tr.p90} tgts</div></td>
-      <td class="num">${r.expected_volume != null ? esc(r.expected_volume) : "—"}</td>
-      <td class="num">${r.rate_used != null ? esc(r.rate_used) : "—"}</td>
+      <td class="num">${gap != null ? `<span class="${gap > 0 ? "pos" : "neg"}">${gap > 0 ? "+" : ""}${gap} (${lean})</span>` : '<span class="mut">Pending</span>'}</td>
+      <td class="num"><b>${yr.p10} to ${yr.p90} yds</b><div class="sub-td">${tr.p10} to ${tr.p90} tgts</div></td>
+      <td class="num">${r.expected_volume != null ? esc(r.expected_volume) : "Pending"}</td>
+      <td class="num">${r.rate_used != null ? esc(r.rate_used) : "Pending"}</td>
       <td class="num">${esc(oppPct)}</td>
     </tr>`;
   }).join("");
@@ -269,6 +269,7 @@ function buildHtml() {
 <link rel="stylesheet" href="/css/scoreboard.css">
 <link rel="stylesheet" href="/css/live-props.css">
 <link rel="stylesheet" href="/css/test-leans.css?v=20261227">
+<link rel="stylesheet" href="/css/props-hub-upgrade.css">
 <script type="application/ld+json">${JSON.stringify(faqLd)}</script>
 <style>
   .rc-wrap{max-width:1120px;margin:0 auto;padding:18px 16px 48px}
@@ -329,6 +330,7 @@ function buildHtml() {
 <body>
 ${staticNav("nfl")}
 <main class="rc-wrap">
+  <section class="ph-proof-bar" aria-label="Verified public record and membership"><div class="php-links"><a href="/nfl/results/">NFL Calls <b>31-21</b> <span class="php-pill">+4.13u</span></a><a href="/nba/trends/">NBA Trends <b>10-6</b> <span class="php-pill">+3.09u</span> (16 of 50 graded)</a><a href="/results/">MLB 2026 <b>45-31</b> <span class="php-pill">+1.78u</span> (2027 Mar 25)</a></div><div class="php-ctas"><a class="php-link" href="#signup">Free Daily Card</a><a class="php-btn" href="/membership/#join">Start 7 Day Free Trial &rarr;</a></div></section>
   <section class="rc-hero">
     <p class="rc-eyebrow">NFL Player Props &middot; ${esc(wkLabel)} </p>
     <h1>WR1 &amp; WR2 Receiving Yards Projections</h1>
@@ -352,13 +354,14 @@ ${staticNav("nfl")}
     <div>
       <div style="font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878">Free Game-Morning Delivery</div>
       <div style="font-family:'EB Garamond',Georgia,serif;font-size:1.38rem;font-weight:600;color:#fff;margin:2px 0 4px">Get Sunday&rsquo;s Free NFL Card Before Lines Move</div>
-      <p style="margin:0;font-size:.82rem;color:rgba(245,240,232,.8)">Delivered free by email before kickoff with game reads and projections. Moneyline and spread calls are graded in <a href="/nfl/results/" style="color:#E4C878">NFL Results</a>.</p>
+      <p style="margin:0;font-size:.82rem;color:rgba(245,240,232,.8)">Delivered free by email before kickoff with game reads and projections. Moneyline and spread calls are graded in <a href="/nfl/results/" style="color:#E4C878">NFL Results</a>. Want the full Member Brief? <a href="/membership/#join" style="color:#E4C878;font-weight:800">Start 7 day free trial ($10/week or $50/month) &rarr;</a></p>
     </div>
     <form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. The next free card arrives before kickoff." style="display:flex;gap:8px;flex-wrap:wrap">
       <input type="hidden" name="bot-field">
       <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 160px;min-width:0;border:0;border-radius:9px;padding:9px 12px;background:#fff;color:#2A2620">
       <button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:9px 15px;font-weight:900;cursor:pointer">Send Free Card</button>
     </form>
+    <div style="grid-column:1/-1;font-size:.72rem;color:rgba(245,240,232,.74);margin-top:-4px">21+ only. Gambling problem? Call 1-800-MY-RESET (1-800-697-3738). Unsubscribe anytime.</div>
   </section>
 
   <h2 class="rc-sec"><span>Full ${esc(wkLabel)} WR1 &amp; WR2 Receiving Yards Board</span><span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a class="wk-link" href="/nfl/results/" style="font-size:.86rem">Graded NFL Results &rarr;</a><span id="rec-wb-share-slot"></span></span></h2>

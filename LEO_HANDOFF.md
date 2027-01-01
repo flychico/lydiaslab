@@ -157,6 +157,16 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-31 (Thu, 9:51pm ET) — Antigravity · Design Loop Piece 4: Picks & Props Hubs (`css/props-hub-upgrade.css`, `nba/tools/player-props/`, `nfl/receiving-yards/`, `scripts/build-nfl-rec-page.js`) — 3/3 Critic PASS (4/4 Priority Remake Complete)
+Moves: Free-to-Paid Conversion & Paying Leo Members (2 -> 5+).
+- **Picks & Props Hubs Remake (prerendered via `scripts/prerender-hubs.js /nba/tools/player-props/` + `scripts/build-nfl-rec-page.js`):** Completed Piece 4 through the 3-critic Design Loop (`Brief`, `System`, `Craft`) to unanimous **3/3 PASS** in Round 3 (Craft Critic confirmed ours beats the CBS Sports reference bar).
+- **What changed:**
+  - New shared First Light stylesheet (`css/props-hub-upgrade.css`) unifying both NBA Player Props Workbench and NFL WR Receiving Yards with a hairline nav transition, borderless editorial header, single-line 3-sport Proof & Conversion Strip (`48px`), zero heavy drop shadows, clean `::before` gold bars, and deduplicated footer signup form.
+  - Upgraded `#test-leans` prop card grid to an equal-height 3-zone First Light layout (`167px` equal height, stacked player/matchup header, tinted `#F3ECDE` inset well with non-wrapping odds, aligned status pills, 4-column desktop grid on NBA and 3-column full-width grid on 3-card NFL slates).
+  - Fixed mobile `GAME DAY` date-picker toolbar on NBA Player Props to a clean 2-row CSS Grid (`← [date] →` + `Today / Refresh`) so the selected date stays readable at 390px.
+  - Removed all en-dashes (`&ndash;`) and em-dashes (`&mdash;`) from `scripts/build-nfl-rec-page.js` (replaced with ` to ` and `Pending`), added explicit `$10/week or $50/month` + `1-800-MY-RESET (1-800-697-3738)` in signup blocks on both hubs, and regenerated `nfl/receiving-yards/index.html`.
+- **All 4 Design Loop Priority Pieces Shipped & Verified (3/3 PASS each):** Homepage (`8a7a2ea6ec`), NFL/NBA/MLB Scoreboards (`71f4c038e9`), Membership Hub (`5fe0e5c62c`), and NBA/NFL Picks & Props Hubs (this commit).
+
 ### 2026-12-31 (Thu, 9:44pm ET) — Antigravity · Design Loop Piece 3: Membership Hub Remake (`membership/index.html`) — 3/3 Critic PASS
 Moves: Free-to-Paid Conversion & Paying Leo Members (2 -> 5+).
 - **Membership Hub Remake (`membership/index.html`):** Rebuilt `/membership/` through the 3-critic Design Loop (`Brief`, `System`, `Craft`) to unanimous **3/3 PASS** in Round 4 (Craft Critic confirmed ours beats the CBS Sports reference bar).
