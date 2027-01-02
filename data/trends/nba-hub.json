@@ -1,6 +1,6 @@
 {
  "sport": "nba",
- "updated_at": "2027-01-02T03:47:13.712Z",
+ "updated_at": "2027-01-02T04:47:01.779Z",
  "through": "2027-01-01",
  "games_in_data": 1510,
  "eye": "NBA · Tonight&rsquo;s games",
@@ -206,7 +206,7 @@
    "home": "HOU",
    "line": -13.5,
    "leo": 9.6,
-   "final": false,
+   "final": true,
    "playoff": false,
    "trends": [],
    "status": {
@@ -242,7 +242,9 @@
       }
      ]
     }
-   ]
+   ],
+   "hs": 104,
+   "as": 114
   },
   {
    "gid": "401910240",
@@ -303,10 +305,10 @@
     "p": 0
    },
    "since": {
-    "w": 20,
+    "w": 21,
     "l": 13,
     "p": 0,
-    "units": 5.18
+    "units": 6.09
    },
    "hash": "#m=ats&venue=road&role=dog&smin=8",
    "flip": false,
@@ -493,6 +495,26 @@
    "retired": "Won in 1 of 2 seasons"
   },
   {
+   "id": "nba-dog-after-win-15",
+   "title": "Underdogs after a 15+ point win",
+   "market": "ats",
+   "found_date": "2026-12-14",
+   "found_on": {
+    "w": 110,
+    "l": 69,
+    "p": 0
+   },
+   "since": {
+    "w": 9,
+    "l": 9,
+    "p": 0,
+    "units": -0.82
+   },
+   "hash": "#m=ats&role=dog&prevmin=15",
+   "flip": false,
+   "retired": "Losing since found (9-9, -0.82 units on 18 games since found)"
+  },
+  {
    "id": "nba-home-dog-rest-edge",
    "title": "Home underdogs with a rest edge",
    "market": "ats",
@@ -513,24 +535,24 @@
    "retired": "Won in 0 of 2 seasons"
   },
   {
-   "id": "nba-dog-after-win-15",
-   "title": "Underdogs after a 15+ point win",
+   "id": "nba-dog-after-win-10",
+   "title": "Underdogs after a 10+ point win",
    "market": "ats",
-   "found_date": "2026-12-14",
+   "found_date": "2026-12-23",
    "found_on": {
-    "w": 110,
-    "l": 69,
+    "w": 168,
+    "l": 133,
     "p": 0
    },
    "since": {
-    "w": 8,
-    "l": 9,
+    "w": 7,
+    "l": 11,
     "p": 0,
-    "units": -1.73
+    "units": -4.64
    },
-   "hash": "#m=ats&role=dog&prevmin=15",
+   "hash": "#m=ats&role=dog&prevmin=10",
    "flip": false,
-   "retired": "Losing since found (8-9, -1.73 units on 17 games since found)"
+   "retired": "Losing since found (7-11, -4.64 units on 18 games since found)"
   },
   {
    "id": "nba-home-dog-after-miss",
@@ -551,26 +573,6 @@
    "hash": "#m=ats&venue=home&role=dog&prevats=n",
    "flip": false,
    "retired": "Won in 0 of 2 seasons"
-  },
-  {
-   "id": "nba-dog-after-win-10",
-   "title": "Underdogs after a 10+ point win",
-   "market": "ats",
-   "found_date": "2026-12-23",
-   "found_on": {
-    "w": 168,
-    "l": 133,
-    "p": 0
-   },
-   "since": {
-    "w": 6,
-    "l": 11,
-    "p": 0,
-    "units": -5.55
-   },
-   "hash": "#m=ats&role=dog&prevmin=10",
-   "flip": false,
-   "retired": "Losing since found (6-11, -5.55 units on 17 games since found)"
   },
   {
    "id": "nba-road-dog-after-loss",
@@ -604,9 +606,9 @@
    },
    "since": {
     "w": 13,
-    "l": 20,
+    "l": 21,
     "p": 0,
-    "units": -8.18
+    "units": -9.18
    },
    "hash": "#m=ats&venue=home&role=fav&smax=-8",
    "flip": false,
@@ -672,6 +674,15 @@
   },
   {
    "date": "2027-01-01",
+   "matchup": "Mavericks at Rockets",
+   "trend": "Home big favorites (8 or more)",
+   "side": "Rockets -13.5",
+   "score": "114-104",
+   "result": "L",
+   "units": -1
+  },
+  {
+   "date": "2027-01-01",
    "matchup": "Spurs at Wizards",
    "trend": "Home underdogs after failing to cover",
    "side": "Wizards +12.5",
@@ -708,6 +719,15 @@
   },
   {
    "date": "2027-01-01",
+   "matchup": "Mavericks at Rockets",
+   "trend": "Road big underdogs (8 or more)",
+   "side": "Mavericks +13.5",
+   "score": "114-104",
+   "result": "W",
+   "units": 0.91
+  },
+  {
+   "date": "2027-01-01",
    "matchup": "76ers at Bucks",
    "trend": "Road favorites with a rest edge",
    "side": "76ers -11.5",
@@ -735,12 +755,30 @@
   },
   {
    "date": "2027-01-01",
+   "matchup": "Mavericks at Rockets",
+   "trend": "Underdogs after a 10+ point win",
+   "side": "Mavericks +13.5",
+   "score": "114-104",
+   "result": "W",
+   "units": 0.91
+  },
+  {
+   "date": "2027-01-01",
    "matchup": "Magic at Pistons",
    "trend": "Underdogs after a 15+ point win",
    "side": "Magic +6.5",
    "score": "104-119",
    "result": "L",
    "units": -1
+  },
+  {
+   "date": "2027-01-01",
+   "matchup": "Mavericks at Rockets",
+   "trend": "Underdogs after a 15+ point win",
+   "side": "Mavericks +13.5",
+   "score": "114-104",
+   "result": "W",
+   "units": 0.91
   },
   {
    "date": "2027-01-01",
