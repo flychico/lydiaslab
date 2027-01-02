@@ -297,7 +297,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       </div>
     </div>
     <div class="vl-body">
-      <p class="vl-disc"><b>Player projections:</b> This 1 player prop shows where Leo&rsquo;s projection sits furthest from the line. They are projections, not calls. Lines and projections update after each injury report.</p>
+      <p class="vl-disc"><b>Player projections:</b> These 3 player props show where Leo&rsquo;s projection sits furthest from the line. They are projections, not calls. Lines and projections update after each injury report.</p>
       <div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid"><article class="vl-item">
       <div class="vl-top">
@@ -308,11 +308,39 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Mavericks</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>16.5</b></div>
-        <div class="vl-num"><small>Line</small><b>19.5 (-113)</b></div>
+        <div class="vl-num"><small>Line</small><b>19.5 (-111)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-3</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="zaccharierisacher|pra" style="margin-top:8px"></div>
       <p class="vl-note">Leo projects 16.5 PRA against a 19.5 line (last 5 avg 18.2).</p>
+    </article><article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">PTS</span>
+        <span class="vl-badge" style="background:rgba(31,122,77,.12);color:#1F7A4D;border-color:rgba(31,122,77,.38)">PROJECTS OVER</span>
+      </div>
+      <h3 class="vl-title"><a href="/nba/players/amen-thompson/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Amen Thompson</a> Over 14.5 PTS</h3>
+      <div class="vl-sub">Rockets</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>16.4</b></div>
+        <div class="vl-num"><small>Line</small><b>14.5 (-125)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+1.9</b></div>
+      </div>
+      <div class="vl-live" data-nba-vl-live="amenthompson|pts" style="margin-top:8px"></div>
+      <p class="vl-note">Leo projects 16.4 PTS against a 14.5 line (last 5 avg 13).</p>
+    </article><article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">PTS</span>
+        <span class="vl-badge" style="background:rgba(31,122,77,.12);color:#1F7A4D;border-color:rgba(31,122,77,.38)">PROJECTS OVER</span>
+      </div>
+      <h3 class="vl-title"><a href="/nba/players/alperen-sengun/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Alperen Sengun</a> Over 21.5 PTS</h3>
+      <div class="vl-sub">Rockets</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>23</b></div>
+        <div class="vl-num"><small>Line</small><b>21.5 (-115)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+1.5</b></div>
+      </div>
+      <div class="vl-live" data-nba-vl-live="alperensengun|pts" style="margin-top:8px"></div>
+      <p class="vl-note">Leo projects 23 PTS against a 21.5 line (last 5 avg 26.8).</p>
     </article></div>
     </div>
   </section>
@@ -791,7 +819,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910239","tip_utc":"2027-01-02T01:30:00.000Z","player":"Zaccharie Risacher","market":"pra","side":"under","line":19.5,"price":-113}];
+  const leanCalls = [{"game_id":"401910239","tip_utc":"2027-01-02T01:30:00.000Z","player":"Zaccharie Risacher","market":"pra","side":"under","line":19.5,"price":-111},{"game_id":"401910239","tip_utc":"2027-01-02T01:30:00.000Z","player":"Amen Thompson","market":"pts","side":"over","line":14.5,"price":-125},{"game_id":"401910239","tip_utc":"2027-01-02T01:30:00.000Z","player":"Alperen Sengun","market":"pts","side":"over","line":21.5,"price":-115}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
