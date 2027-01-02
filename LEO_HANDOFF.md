@@ -90,7 +90,7 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 - Moves: NBA Leo Picks record (fewer calls on games the model can't read).
 - Lynold, 12:04am: "No, do not turn the trade credit on. I rather not make any bets or calls on these type of games."
 - Keep `trade_shadow` in nba-roster-moves.js as a shadow only; never promote it.
-- New call rule for Antigravity to build: no NBA Leo Pick when either team has an incoming player in `trade_shadow.incoming` (within FADE_GAMES, 15). Show the game, the win chance and a plain line that a new player isn't in Leo's number. Call rule change, so it goes live Monday Jan 4 at the earliest; graded history untouched.
+- New call rule for Antigravity to build: no NBA Leo Pick on a traded player's first game with his new team (an `incoming` player in `trade_shadow` with `new_team_games` 0). Debut game only (Lynold, 12:08am); an earlier version of this entry said 15 games, which was Claude's guess. Show the game, the win chance and a plain line that a new player isn't in Leo's number. Call rule change, so it goes live Monday Jan 4 at the earliest; graded history untouched.
 - Tonight (Sat): Nets at Warriors (Anthony Davis) still runs under the old rules.
 
 ### 2027-01-01 (Fri, 8:40pm ET) · Antigravity → All · `/research/#/themes` redesigned around investment ideas, sectors, drivers, and cautions (zero personal P&L)
