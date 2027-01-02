@@ -414,6 +414,7 @@ assert.ok(nbaUp.line.includes("NO +2.5 (-110)") && nbaUp.line.includes("NO ML +1
 const NFLC = require("../lib/nfl-calls");
 const nflUp = NFLC.upsetPlay({ home: "ARI", away: "PHI", pick: "ARI", model_prob: 0.58, spread_line: -3.5, price: 174 });
 assert.strictEqual(nflUp && nflUp.team === "ARI" && nflUp.spread === 3.5 && nflUp.ml === 174, true, "NFL upsetPlay surfaces ARI +3.5 and ML +174");
-assert.ok(nflUp.line.includes("ARI +3.5 (-110)") && nflUp.line.includes("ARI ML +174"), "NFL upsetPlay copy includes both spread cushion and ML");
+// Dec 26 (01338ac344): NFL copy became "Market Split (Info Only)" and dropped the spread price.
+assert.ok(nflUp.line.includes("ARI +3.5") && nflUp.line.includes("ARI ML +174") && nflUp.line.includes("Info Only"), "NFL upsetPlay copy includes both spread cushion and ML, marked info only");
 
 console.log("test-prop-official-calls: all assertions passed");
