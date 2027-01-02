@@ -1509,14 +1509,220 @@
     return allLoaded;
   }
 
+  function extractTickerSnapshot(sym, all) {
+    const parse = (html) => new DOMParser().parseFromString(html, 'text/html').body;
+    const snap = { price: '', day: '', wk: '', mo: '', ytd: '', trend: '', rsi: '', supp: '', res: '', ma14: '', ma30: '', ma50: '', ma200: '', atr: '', asOf: '', sourceId: '' };
+    const normMoney = (v) => {
+      if (!v || v === '—' || v === '-') return '';
+      const c = v.trim();
+      return /^\d/.test(c) ? '$' + c : c;
+    };
+    const normPct = (v) => (v || '').trim().replace(/^-/, '−');
+
+    // 1) Grab Close, Day, Wk, Mo, YTD, Trend, RSI, Supp, Res from newest Daily Debrief or Weekly Coaching
+    const quoteDocs = all
+      .filter(([x]) => (x.section === 'Daily Reports' || x.section === 'Weekly Reports' || x.section === 'Watchlist & Levels') && x.date)
+      .sort((a, b) => b[0].date.localeCompare(a[0].date));
+
+    for (const [x, , d] of quoteDocs.slice(0, 12)) {
+      if (snap.price && snap.day && snap.ytd) break;
+      const b = parse(d.html);
+      for (const tbl of b.querySelectorAll('table')) {
+        const ths = [...tbl.querySelectorAll('thead th')].map((th) => th.textContent.trim().toLowerCase());
+        const iTk = ths.findIndex((h) => h === 'ticker' || h === 'name');
+        const iClose = ths.indexOf('close');
+        const iDay = ths.indexOf('day');
+        const iWk = ths.indexOf('wk');
+        const iMo = ths.indexOf('mo');
+        const iYtd = ths.indexOf('ytd');
+        if (iTk === -1 || iClose === -1 || iDay === -1 || iYtd === -1) continue;
+        for (const tr of tbl.querySelectorAll('tbody tr')) {
+          const tds = [...tr.querySelectorAll('td')].map((td) => td.textContent.replace(/\s+/g, ' ').trim());
+          if ((tds[iTk] || '').toUpperCase() !== sym) continue;
+          const rawClose = tds[iClose] || '';
+          // Prefer exact cents ($134.85) over rounded integer (135)
+          if (!snap.price || (!snap.price.includes('.') && rawClose.includes('.'))) snap.price = normMoney(rawClose);
+          if (!snap.day) snap.day = normPct(tds[iDay]);
+          if (!snap.wk && iWk > -1) snap.wk = normPct(tds[iWk]);
+          if (!snap.mo && iMo > -1) snap.mo = normPct(tds[iMo]);
+          if (!snap.ytd) snap.ytd = normPct(tds[iYtd]);
+          const iTr = ths.indexOf('trend');
+          const iRsi = ths.indexOf('rsi');
+          const iSup = ths.indexOf('supp');
+          const iRes = ths.indexOf('res');
+          if (!snap.trend && iTr > -1) snap.trend = tds[iTr] || '';
+          if (!snap.rsi && iRsi > -1) snap.rsi = tds[iRsi] || '';
+          if (!snap.supp && iSup > -1) snap.supp = normMoney(tds[iSup]);
+          if (!snap.res && iRes > -1) snap.res = normMoney(tds[iRes]);
+          if (!snap.asOf) { snap.asOf = x.date; snap.sourceId = x.id; }
+          break;
+        }
+      }
+    }
+
+    // 2) Grab exact Close + 14/30/50/200 MAs + ATR from newest Levels doc
+    const levelDocs = all
+      .filter(([x]) => x.section === 'Watchlist & Levels' && /levels/i.test(x.id) && x.date)
+      .sort((a, b) => b[0].date.localeCompare(a[0].date));
+    for (const [x, , d] of levelDocs.slice(0, 4)) {
+      if (snap.ma14 && snap.ma200) break;
+      const b = parse(d.html);
+      for (const tbl of b.querySelectorAll('table')) {
+        const ths = [...tbl.querySelectorAll('thead th')].map((th) => th.textContent.trim().toLowerCase());
+        const iTk = ths.findIndex((h) => h === 'name' || h === 'ticker');
+        const i14 = ths.indexOf('14');
+        const i30 = ths.indexOf('30');
+        const i50 = ths.indexOf('50');
+        const i200 = ths.indexOf('200');
+        const iAtr = ths.indexOf('atr');
+        const iClose = ths.indexOf('close');
+        const iTr = ths.indexOf('trend');
+        if (iTk === -1 || i14 === -1 || i200 === -1) continue;
+        for (const tr of tbl.querySelectorAll('tbody tr')) {
+          const tds = [...tr.querySelectorAll('td')].map((td) => td.textContent.replace(/\s+/g, ' ').trim());
+          if ((tds[iTk] || '').toUpperCase() !== sym) continue;
+          if (iClose > -1 && tds[iClose] && (!snap.price || !snap.price.includes('.'))) snap.price = normMoney(tds[iClose]);
+          snap.ma14 = normMoney(tds[i14]);
+          if (i30 > -1) snap.ma30 = normMoney(tds[i30]);
+          if (i50 > -1) snap.ma50 = normMoney(tds[i50]);
+          snap.ma200 = normMoney(tds[i200]);
+          if (iAtr > -1) snap.atr = normMoney(tds[iAtr]);
+          if (!snap.trend && iTr > -1) snap.trend = tds[iTr] || '';
+          if (!snap.asOf) { snap.asOf = x.date; snap.sourceId = x.id; }
+          break;
+        }
+      }
+    }
+    return snap;
+  }
+
+  function extractCompanyAnalysis(sym, all, earn) {
+    const parse = (html) => new DOMParser().parseFromString(html, 'text/html').body;
+    const reports = all
+      .filter(([x]) => (x.section === 'Daily Reports' || x.section === 'Weekly Reports') && x.date)
+      .sort((a, b) => b[0].date.localeCompare(a[0].date));
+
+    let latestBrief = null;
+    let companyWatch = null;
+
+    for (const [x, , d] of reports.slice(0, 20)) {
+      if (latestBrief && companyWatch) break;
+      const b = parse(d.html);
+      for (const h4 of b.querySelectorAll('h4')) {
+        const txt = h4.textContent.replace(/\s+/g, ' ').trim();
+        // Dedicated ticker card heading: "NVDA $134.85 (−1.3%) · ..."
+        if (!latestBrief && new RegExp('^' + sym + '\\s+\\$', 'i').test(txt)) {
+          let n = h4.nextElementSibling, htmlBuf = '';
+          while (n && !/^H[1-4]$/.test(n.tagName)) {
+            if (n.tagName !== 'FIGURE' && n.tagName !== 'SVG') htmlBuf += n.outerHTML;
+            n = n.nextElementSibling;
+          }
+          if (htmlBuf.trim()) {
+            latestBrief = { date: x.date, docId: x.id, docTitle: cleanTitle(x.title), heading: txt.replace(new RegExp('\\s*' + sym + '$'), '').trim(), html: htmlBuf };
+          }
+        }
+        // Company watch block: "NVDA and ANT: company watch"
+        if (!companyWatch && /company watch/i.test(txt) && new RegExp('\\b' + sym + '\\b', 'i').test(txt)) {
+          let n = h4.nextElementSibling, htmlBuf = '', capturing = false;
+          while (n && !/^H[1-4]$/.test(n.tagName)) {
+            if (n.tagName === 'P' && n.querySelector('strong') && n.textContent.trim().length <= 12) {
+              capturing = n.textContent.trim().toUpperCase() === sym;
+            } else if (capturing) {
+              htmlBuf += n.outerHTML;
+            }
+            n = n.nextElementSibling;
+          }
+          if (htmlBuf.trim()) {
+            companyWatch = { date: x.date, docId: x.id, html: htmlBuf };
+          }
+        }
+      }
+    }
+
+    let latestEarnings = null;
+    if (earn && earn.length) {
+      const [ex, , ed] = earn[0];
+      const eb = parse(ed.html);
+      eb.querySelectorAll('style, svg, figure').forEach((el) => el.remove());
+      const leadP = [...eb.querySelectorAll('p')].find((p) => p.textContent.trim().length > 40 && !/research,\s*not investment advice/i.test(p.textContent));
+      const shortH = [...eb.querySelectorAll('h2, h3')].find((h) => /short version|summary|takeaway|key numbers/i.test(h.textContent));
+      let shortHtml = '';
+      if (shortH) {
+        let n = shortH.nextElementSibling;
+        while (n && !/^H[1-3]$/.test(n.tagName)) {
+          if (n.tagName === 'UL' || n.tagName === 'P') { shortHtml += n.outerHTML; if (n.tagName === 'UL') break; }
+          n = n.nextElementSibling;
+        }
+      } else {
+        const firstUl = eb.querySelector('ul');
+        if (firstUl) shortHtml = firstUl.outerHTML;
+      }
+      if (leadP || shortHtml) {
+        latestEarnings = {
+          date: ex.date,
+          docId: ex.id,
+          title: cleanTitle(ex.title),
+          html: (leadP ? `<p><strong>${escH(leadP.textContent.trim())}</strong></p>` : '') + shortHtml
+        };
+      }
+    }
+    return { latestBrief, companyWatch, latestEarnings };
+  }
+
+  function extractOptionContracts(sym, all) {
+    const parse = (html) => new DOMParser().parseFromString(html, 'text/html').body;
+    const reports = all
+      .filter(([x]) => (x.section === 'Daily Reports' || x.section === 'Weekly Reports') && x.date)
+      .sort((a, b) => b[0].date.localeCompare(a[0].date));
+    const seen = new Set();
+    const contracts = [];
+    const reContract = new RegExp('\\b' + sym + '\\s+((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\\s+\\d{1,2}\\s+\\$[\\d.]+\\s+(?:call|put|[CP]))\\b', 'i');
+
+    for (const [x, , d] of reports.slice(0, 35)) {
+      if (contracts.length >= 4) break;
+      const b = parse(d.html);
+      for (const h4 of b.querySelectorAll('h4')) {
+        const txt = h4.textContent.replace(/\s+/g, ' ').trim();
+        const m = txt.match(reContract);
+        if (!m) continue;
+        const contractName = m[1].replace(/\s+/g, ' ').trim();
+        const key = contractName.toLowerCase();
+        if (seen.has(key)) continue;
+        seen.add(key);
+        let n = h4.nextElementSibling, htmlBuf = '';
+        while (n && !/^H[1-4]$/.test(n.tagName)) {
+          if (n.tagName !== 'FIGURE' && n.tagName !== 'SVG') htmlBuf += n.outerHTML;
+          n = n.nextElementSibling;
+        }
+        const statusClean = txt.replace(/^\d+\.\s*/, '').replace(new RegExp('^' + sym + '\\s+' + sym + '\\s+', 'i'), sym + ' ');
+        contracts.push({
+          contract: `${sym} ${contractName}`,
+          heading: statusClean,
+          date: x.date,
+          docId: x.id,
+          docTitle: cleanTitle(x.title),
+          html: htmlBuf
+        });
+        if (contracts.length >= 4) break;
+      }
+    }
+    return contracts;
+  }
+
   async function ticker(sym) {
     sym = sym.toUpperCase().replace(/[^A-Z.]/g, '');
     markNav('');
-    $('#view').innerHTML = `<div class="sub-wrap"><p class="crumb"><a href="#/">Overview</a> / Tickers</p><h1 class="page-h1">${escH(sym)}</h1><p class="busy">Gathering research on ${escH(sym)}…</p></div>`;
+    $('#view').innerHTML = `<div class="sub-wrap"><p class="crumb"><a href="#/">Overview</a> / Companies</p><h1 class="page-h1">${escH(sym)}</h1><p class="busy">Gathering price data, analysis, and option contracts for ${escH(sym)}…</p></div>`;
     const all = await loadAll();
     const re = new RegExp('(^|[^A-Za-z0-9$])' + sym.replace('.', '\\.') + '(?![A-Za-z0-9])');
     const parse = (html) => new DOMParser().parseFromString(html, 'text/html').body;
-    let levels = '', plays = '', chart = '';
+
+    const snap = extractTickerSnapshot(sym, all);
+    const earn = all.filter(([x]) => x.section === 'Earnings' && new RegExp('^' + sym + '\\b').test(x.title)).sort((a, b) => (b[0].date || '').localeCompare(a[0].date || ''));
+    const analysis = extractCompanyAnalysis(sym, all, earn);
+    const contracts = extractOptionContracts(sym, all);
+
+    let levels = '', chart = '';
     for (const [x, , d] of all.filter(([x]) => x.section === 'Fib Library')) {
       const b = parse(d.html);
       for (const hd of b.querySelectorAll('h3,h4')) {
@@ -1526,12 +1732,12 @@
         levels += `<h3>${escH(hd.textContent)}</h3>${buf}`;
       }
     }
-    const earn = all.filter(([x]) => x.section === 'Earnings' && new RegExp('^' + sym + '\\b').test(x.title)).sort((a, b) => (b[0].date || '').localeCompare(a[0].date || ''));
-    const earnHtml = earn.length ? `<h2 class="sec-h2" style="margin-top:34px">Earnings</h2><div class="list" style="margin-top:12px">${earn.map(([x]) => rowHTML(x, false)).join('')}</div>` : '';
+
+    const earnHtml = earn.length ? `<h2 class="sec-h2" style="margin-top:34px">All Earnings Breakdowns</h2><div class="list" style="margin-top:12px">${earn.map(([x]) => rowHTML(x, false)).join('')}</div>` : '';
     const dated = all.filter(([x]) => x.date).sort((a, b) => b[0].date.localeCompare(a[0].date));
     for (const [x, , d] of dated) {
       const m = d.html.match(new RegExp('<figure class="chart"><svg[^>]*data-ticker="' + sym + '"[\\s\\S]*?</svg></figure>'));
-      if (m) { chart = `${m[0]}<p class="lead" style="font-size:.86rem">From <a href="#/doc/${x.id}">${escH(cleanTitle(x.title))}</a></p>`; break; }
+      if (m) { chart = `${m[0]}<p class="lead" style="font-size:.86rem">Chart from <a href="#/doc/${x.id}">${escH(cleanTitle(x.title))}</a></p>`; break; }
     }
     const hits = all.filter(([x, text]) => x.section !== 'Scorecard' && (re.test(x.title) || re.test(text))).sort((a, b) => (b[0].date || '').localeCompare(a[0].date || ''));
     const cleanProseSnip = (x, d) => {
@@ -1543,7 +1749,106 @@
     };
     const thData = await loadThemes();
     const matchedThemes = (thData.themes || []).filter((th) => th.tickers.includes(sym));
-    const latestDateStr = hits[0]?.[0]?.date ? fmt(hits[0][0].date) : '';
+    const latestDateStr = snap.asOf ? fmt(snap.asOf) : (hits[0]?.[0]?.date ? fmt(hits[0][0].date) : '');
+
+    const pctClass = (v) => !v ? '' : v.startsWith('+') ? 'is-good' : (v.startsWith('−') || v.startsWith('-')) ? 'is-bad' : '';
+    const pillClass = (v) => !v ? 'is-flat' : v.startsWith('+') ? 'is-up' : (v.startsWith('−') || v.startsWith('-')) ? 'is-dn' : 'is-flat';
+    const priceNum = parseFloat((snap.price || '').replace(/[^0-9.]/g, ''));
+    const maCls = (maStr) => {
+      const m = parseFloat((maStr || '').replace(/[^0-9.]/g, ''));
+      if (!Number.isFinite(priceNum) || !Number.isFinite(m)) return '';
+      return priceNum >= m ? 'is-up' : 'is-dn';
+    };
+
+    const perfKpiHtml = (snap.price || snap.day || snap.wk || snap.mo || snap.ytd) ? `
+      <div class="ds-kpi-strip" style="margin-top:0">
+        <div class="ds-kpi"><span class="ds-kpi-lbl">Daily Change</span><span class="ds-kpi-val ${pctClass(snap.day)}">${escH(snap.day || '—')}</span><span class="ds-kpi-sub">Close ${escH(snap.price || '—')}${snap.asOf ? ' · ' + fmt(snap.asOf) : ''}</span></div>
+        <div class="ds-kpi"><span class="ds-kpi-lbl">Weekly Change</span><span class="ds-kpi-val ${pctClass(snap.wk)}">${escH(snap.wk || '—')}</span><span class="ds-kpi-sub">5-session move</span></div>
+        <div class="ds-kpi"><span class="ds-kpi-lbl">Monthly Change</span><span class="ds-kpi-val ${pctClass(snap.mo)}">${escH(snap.mo || '—')}</span><span class="ds-kpi-sub">1-month move</span></div>
+        <div class="ds-kpi"><span class="ds-kpi-lbl">YTD Change</span><span class="ds-kpi-val ${pctClass(snap.ytd)}">${escH(snap.ytd || '—')}</span><span class="ds-kpi-sub">2026 full-year return</span></div>
+      </div>` : '';
+
+    const maItems = [
+      snap.trend && `<span class="tk-ma-item"><span class="tk-ma-lbl">Trend</span><span class="tk-ma-val">${escH(snap.trend)}</span></span>`,
+      snap.rsi && `<span class="tk-ma-item"><span class="tk-ma-lbl">RSI(14)</span><span class="tk-ma-val">${escH(snap.rsi)}</span></span>`,
+      snap.ma14 && `<span class="tk-ma-item"><span class="tk-ma-lbl">14-day</span><span class="tk-ma-val ${maCls(snap.ma14)}">${escH(snap.ma14)}</span></span>`,
+      snap.ma30 && `<span class="tk-ma-item"><span class="tk-ma-lbl">30-day</span><span class="tk-ma-val ${maCls(snap.ma30)}">${escH(snap.ma30)}</span></span>`,
+      snap.ma50 && `<span class="tk-ma-item"><span class="tk-ma-lbl">50-day</span><span class="tk-ma-val ${maCls(snap.ma50)}">${escH(snap.ma50)}</span></span>`,
+      snap.ma200 && `<span class="tk-ma-item"><span class="tk-ma-lbl">200-day</span><span class="tk-ma-val ${maCls(snap.ma200)}">${escH(snap.ma200)}</span></span>`,
+      snap.atr && `<span class="tk-ma-item"><span class="tk-ma-lbl">ATR</span><span class="tk-ma-val">${escH(snap.atr)}</span></span>`,
+      snap.supp && `<span class="tk-ma-item"><span class="tk-ma-lbl">Support</span><span class="tk-ma-val">${escH(snap.supp)}</span></span>`,
+      snap.res && `<span class="tk-ma-item"><span class="tk-ma-lbl">Resistance</span><span class="tk-ma-val">${escH(snap.res)}</span></span>`,
+    ].filter(Boolean);
+    const maStripHtml = maItems.length ? `<div class="tk-ma-strip" aria-label="Technical levels and moving averages">${maItems.join('')}</div>` : '';
+
+    const analysisCards = [];
+    if (analysis.latestBrief || analysis.companyWatch) {
+      const briefDate = analysis.latestBrief?.date || analysis.companyWatch?.date;
+      const briefDocId = analysis.latestBrief?.docId || analysis.companyWatch?.docId;
+      analysisCards.push(`<article class="tk-analysis-card">
+        <div class="tk-analysis-hd">
+          <h3 class="tk-analysis-title">Latest Market &amp; Technical Analysis</h3>
+          <span class="tk-contract-meta">${fmt(briefDate)}</span>
+        </div>
+        <div class="tk-analysis-body">
+          ${analysis.latestBrief ? analysis.latestBrief.html : ''}
+          ${analysis.companyWatch ? `<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)"><strong>Company Watch (${fmt(analysis.companyWatch.date)}):</strong>${analysis.companyWatch.html}</div>` : ''}
+        </div>
+        <div class="tk-analysis-foot">
+          <span>Source: Daily Market Debrief</span>
+          <a href="#/doc/${briefDocId}">Read full session report →</a>
+        </div>
+      </article>`);
+    }
+    if (analysis.latestEarnings) {
+      analysisCards.push(`<article class="tk-analysis-card is-earnings">
+        <div class="tk-analysis-hd">
+          <h3 class="tk-analysis-title">${escH(analysis.latestEarnings.title)}</h3>
+          <span class="tk-contract-meta">${fmt(analysis.latestEarnings.date)}</span>
+        </div>
+        <div class="tk-analysis-body">${analysis.latestEarnings.html}</div>
+        <div class="tk-analysis-foot">
+          <span>Fundamental &amp; Earnings Breakdown</span>
+          <a href="#/doc/${analysis.latestEarnings.docId}">Read full earnings report →</a>
+        </div>
+      </article>`);
+    }
+    const analysisSectionHtml = analysisCards.length ? `
+      <div class="sec-head" style="margin-top:8px;margin-bottom:8px">
+        <div>
+          <span class="kicker">Up-to-Date Analysis</span>
+          <h2 class="sec-h2">${escH(sym)} Research Summary</h2>
+        </div>
+      </div>
+      <div class="tk-analysis-grid${analysisCards.length === 1 ? ' is-single' : ''}">
+        ${analysisCards.join('')}
+      </div>` : '';
+
+    const contractsSectionHtml = `
+      <div class="sec-head" style="margin-top:28px;margin-bottom:8px">
+        <div>
+          <span class="kicker">Options Research</span>
+          <h2 class="sec-h2">${escH(sym)} Option Contracts &amp; Structure</h2>
+        </div>
+        <a class="sec-link" href="#/doc/options-playbook">Options Playbook →</a>
+      </div>
+      ${contracts.length ? `<div class="tk-contract-grid${contracts.length === 1 ? ' is-single' : ''}">
+        ${contracts.map((c) => `
+          <article class="tk-contract-card">
+            <div class="tk-contract-hd">
+              <h3 class="tk-contract-name">${escH(c.contract)}</h3>
+              <span class="tk-contract-meta">${fmt(c.date)}</span>
+            </div>
+            <div class="tk-contract-body">${c.html || `<p>${escH(c.heading)}</p>`}</div>
+            <div class="tk-analysis-foot" style="margin-top:12px">
+              <span>${escH(c.docTitle)}</span>
+              <a href="#/doc/${c.docId}">Open report →</a>
+            </div>
+          </article>`).join('')}
+      </div>` : `<div class="tk-analysis-card" style="margin:12px 0 24px">
+        <div class="tk-analysis-body"><p>No active ${escH(sym)} option contract is currently on deck in the latest session reports. Check the <a href="#/doc/options-playbook">Options Playbook</a> or <a href="#/doc/options-cheap-liquid-options">Cheap &amp; Liquid Options screen</a> for liquidity and contract-selection standards.</p></div>
+      </div>`}`;
+
     const themeContextHtml = matchedThemes.length ? `
       <div class="sec-head" style="margin-top:34px;margin-bottom:14px">
         <div>
@@ -1561,12 +1866,17 @@
         <div class="md-container">
           <div class="dossier-grid">
             <div>
-              <span class="kicker kicker-light">Company Research · Market Desk</span>
-              <h1 class="hero-h1" style="margin:6px 0 6px">${escH(sym)}</h1>
+              <span class="kicker kicker-light">Company Research · Market Desk${latestDateStr ? ' · As of ' + escH(latestDateStr) : ''}</span>
+              <div class="dossier-title-row">
+                <h1 class="hero-h1" style="margin:6px 0 6px">${escH(sym)}</h1>
+                ${snap.price ? `<span class="dossier-price">${escH(snap.price)}</span>` : ''}
+                ${snap.day ? `<span class="dossier-chg-pill ${pillClass(snap.day)}">${escH(snap.day)} today</span>` : ''}
+              </div>
               <div class="dossier-meta">
                 <span><strong>${hits.length}</strong> Research Notes</span>
                 <span><strong>${earn.length}</strong> Earnings Breakdowns</span>
-                ${latestDateStr ? `<span>Latest Mention <strong>${escH(latestDateStr)}</strong></span>` : ''}
+                ${snap.trend ? `<span>Trend <strong>${escH(snap.trend)}</strong></span>` : ''}
+                ${snap.rsi ? `<span>RSI <strong>${escH(snap.rsi)}</strong></span>` : ''}
               </div>
               ${matchedThemes.length ? `<div class="dossier-themes">${matchedThemes.map((th) => `<a class="dossier-theme-tag" href="#/themes">Theme: ${escH(th.name)}</a>`).join('')}</div>` : ''}
             </div>
@@ -1575,14 +1885,18 @@
         </div>
       </section>
       <div class="sub-wrap" style="padding-top:24px">
+        ${perfKpiHtml}
+        ${maStripHtml}
+        ${analysisSectionHtml}
         ${chart ? `${chart}` : ''}
+        ${contractsSectionHtml}
         ${themeContextHtml}
         ${earnHtml}
         ${levels ? `<h2 class="sec-h2" style="margin-top:34px">Key Levels</h2><article class="doc">${levels}</article>` : ''}
         <h2 class="sec-h2" style="margin-top:34px">Recent Coverage</h2>
         ${hits.length ? `<div class="list" style="margin-top:12px">${hits.slice(0, 15).map(([x, , d]) => { const sn = cleanProseSnip(x, d); return `<a class="row" href="#/doc/${x.id}"><span class="d">${fmt(x.date)}</span><span class="tt"><span class="tag">${escH(x.section)}</span>${escH(cleanTitle(x.title))}</span>${sn ? `<span class="sm">${sn}</span>` : ''}</a>`; }).join('')}</div>` : '<p class="empty">No notes mention it yet.</p>'}
       </div>`;
-    document.title = sym + ' · Market Desk';
+    document.title = (snap.price ? `${sym} ${snap.price} · ` : `${sym} · `) + 'Market Desk';
     enhanceCharts();
     enhanceTables();
     window.scrollTo(0, 0);
