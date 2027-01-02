@@ -163,6 +163,19 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2027-01-01 (Fri, 8:20pm ET) — Antigravity · New `/nba/20-point-scorers/` Daily Hub + AI Direct Answer & FAQPage JSON-LD on `/nba/tools/player-props/`
+- **Moves:** Free readers & AI/search acquisition (Phase 1: replace NFL Anytime TDs as the high-intent NBA prop sign-up magnet ahead of NFL season end; ChatGPT drove 55 visits and 3 of 4 recent sign-up actions).
+- **What shipped:**
+  1. **New daily NBA binary prop hub `/nba/20-point-scorers/`** (`scripts/build-nba-scorers-page.js` -> `nba/20-point-scorers/index.html`, wired into `.github/workflows/nba-publish.yml`, `js/app.js` NBA `Props` dropdown & cross-sport `XWALK`, and `sitemap.xml`):
+     - Pure independent Leo model probabilities (`20+`, `25+`, `30+` PTS) and fair American odds derived from `data/nba/props-<date>.json` (zero sportsbook inputs).
+     - 2-Column Sports Desk layout (`css/desk-remake.css`): Top-3 Spotlight Cards, above-the-fold AI Direct Answer (`#direct-answer`), `FAQPage` + `Article` + `BreadcrumbList` JSON-LD, Top-10 leaderboard, `30+ Point Watch`, `20+ Point Sleepers`, sortable Top-25 table with sort-pinned inline Free Card + 7-day trial CTA after row 5 (`data-no-sort="1"`), and sticky right Edge Rail.
+  2. **AI Direct Answer + prerendered `FAQPage` JSON-LD on `/nba/tools/player-props/`** (`nba/tools/player-props/index.html`):
+     - Added `#pp-direct-answer` at the top of `.dk-main` (with post-game & pre-line fallbacks so crawlers always see 3 concrete quantified player projections) plus `#pp-faq-ld` (`FAQPage` JSON-LD) placed inside `<main>` so `scripts/prerender-hubs.js` bakes both directly into static HTML for ChatGPT, Perplexity, and Googlebot.
+     - Cross-linked `/nba/20-point-scorers/` and `/nba/double-doubles/`.
+- **Verification:**
+  - `node scripts/test/test-nba-scorers-page.js` (6/6 PASS) & `node scripts/test/test-nba-double-doubles.js` (6/6 PASS).
+  - Playwright audit on `/nba/20-point-scorers/` and `/nba/tools/player-props/` at desktop (1440×900) and mobile (390×844): `0px` horizontal overflow, `0` em/en-dashes, `0` `!`, `0` `NaN`, `0` sportsbook names, `0` JS errors, `FAQPage` JSON-LD present in static HTML, visual desktop screenshots inspected.
+
 ### 2027-01-01 (Fri, 6:05pm ET) — Antigravity · Automated Daily Conversion Email Sequences (Free-to-Trial + Trial-to-Paid)
 Moves: Paying Leo Members (Free-to-Trial & Trial-to-Paid Conversion).
 - **What shipped (approved by Lynold 2027-01-01):** Added `scripts/lib/conversion-sequence-email.js` (7 First Light HTML + plain-text steps + zero-PII SHA-256 dedup & cohort planner), `scripts/send-conversion-sequence.js` (`--dry`, `--html`, `--test`, and `--run` cohort runner with 1-click `List-Unsubscribe` headers), `.github/workflows/conversion-sequence-email.yml` (daily 10:30am ET / `30 15 * * *` UTC, manual dispatch defaults to `dry_run: true`, commits zero-PII `data/email-log/conversion-sequence-state.json`), and `scripts/test/test-conversion-sequence.js`.

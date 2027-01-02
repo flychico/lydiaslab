@@ -229,6 +229,7 @@ jobs:
           node scripts/build-nba-team-pages.js || true   # team pages (SEO-07); never fails the run
           node scripts/build-nba-player-pages.js || true   # top 64+ NBA star player prop projection pages
           node scripts/build-nba-double-doubles.js || true   # /nba/double-doubles/ (NBA equivalent of NFL Anytime TDs)
+          node scripts/build-nba-scorers-page.js || true     # /nba/20-point-scorers/ (daily 20+/25+/30+ pt binary prop hub)
           node scripts/build-llms-full.js || true   # /llms-full.txt AI citation reference (Lynold, 2026-12-06)
           node scripts/generate-sitemap.js
 

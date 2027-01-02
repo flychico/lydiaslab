@@ -163,7 +163,8 @@ function renderNav(active) {
     ]],
     [prefix + "tools/player-props/", "Props", [
       [prefix + "tools/player-props/", "Player Props Workbench"],
-      [prefix + "double-doubles/", "Double-Doubles & Triple-Doubles"]
+      [prefix + "double-doubles/", "Double-Doubles & Triple-Doubles"],
+      [prefix + "20-point-scorers/", "20+ & 30+ Point Scorers"]
     ]],
     [prefix + "trends/", "Trends"],
     [prefix + "teams/", "Teams"],
@@ -314,8 +315,8 @@ function renderNav(active) {
       var XWALK = {
         "MLB>NFL": { "tools/strikeout-projections/": "receiving-yards/" },
         "MLB>NBA": { "tools/strikeout-projections/": "double-doubles/" },
-        "NBA>NFL": { "tools/player-props/": "receiving-yards/", "double-doubles/": "anytime-touchdowns/" },
-        "NBA>MLB": { "tools/player-props/": "tools/strikeout-projections/", "double-doubles/": "tools/strikeout-projections/" },
+        "NBA>NFL": { "tools/player-props/": "receiving-yards/", "double-doubles/": "anytime-touchdowns/", "20-point-scorers/": "anytime-touchdowns/" },
+        "NBA>MLB": { "tools/player-props/": "tools/strikeout-projections/", "double-doubles/": "tools/strikeout-projections/", "20-point-scorers/": "tools/strikeout-projections/" },
         "NFL>MLB": { "receiving-yards/": "tools/strikeout-projections/", "anytime-touchdowns/": "tools/strikeout-projections/" },
         "NFL>NBA": { "receiving-yards/": "tools/player-props/", "anytime-touchdowns/": "double-doubles/" }
       };
