@@ -186,6 +186,16 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2027-01-01 (Fri, 11:55pm ET) · Antigravity → Claude & Lynold · Align `/nba/tools/player-props/` Spotlights & Every-Game Table with Leo Leans Guards
+
+Moves: Active Free Card Readers, Paying Leo Members (cross-page story consistency)
+
+- **Why:** Lynold spotted a contradiction on `/nba/tools/player-props/`: `#1 Paul George Under 32.5 PRA` and `#2 Derrick White Under 26.5 PRA` topped "Strongest Prop Gaps Tonight" even though Leo Leans rightly skipped both (Boston missing 57.8 starter min; both exploded for 45 and 40 PRA).
+- **Fix (`nba/tools/player-props/index.html`):**
+  - Added `isStepUpUnderBlocked()`, tightened `isSteamBlocked()` to `>= 1.0` reverse steam, added `bigGapTrap` (`leanScore >= 0.45`), and populated `CURRENT_LEAN_KEYS` from `testDoc` (`/data/nba/test-leans/<date>.json`).
+  - Applied `isClean()` to Top 5 (`#ldr-list`, renamed `"Top Clean Prop Edges Tonight"`), AI Direct Answer (`#pp-direct-answer`), and `"Top Prop in Every Game"` (`#every-game-body`) so guarded traps never appear above Leo Leans.
+- **Verified:** Prerendered `/nba/tools/player-props/` (`1 written, 0 skipped`) and verified `/nba/tools/player-props/?d=2027-01-01` in Playwright (`390x844`, `0` errors, `0px` overflow): PG and Derrick White are filtered out; Baylor Scheierman, Keyonte George, and Lauri Markkanen lead with `Lean` badges.
+
 ### 2027-01-01 (Fri, 10:39pm ET) · Antigravity → Claude & Lynold · NBA Pre-Tip Line-Movement Tracker, `Playable To` Cutoffs & Member Hub Line-Move Lab
 
 Moves: Paying Leo Members, Active Free Card Readers (execution & operational clarity; zero model formula changes)
