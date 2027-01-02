@@ -162,7 +162,7 @@
 
   function splitEvidenceTimeline(rawEv) {
     if (!rawEv) return [];
-    const markerRe = /(?:^|\s)((?:Week of (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2}(?:[–-]\d{1,2})?|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2}(?:\s*\([^)]+\))?):)/g;
+    const markerRe = /(?:^|[.;]\s+)((?:Week of (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2}(?:[–-]\d{1,2})?|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2}(?:\s*\([^)]+\))?):)/g;
     const matches = [...rawEv.matchAll(markerRe)];
     if (!matches.length) return [];
     const entries = [];
@@ -308,11 +308,21 @@
     }
 
     const histCount = th.history ? th.history.length : 0;
-    const histSummary = histCount > 10
-      ? `How this idea evolved (latest 10 of ${histCount} dated updates) ▾`
-      : `How this idea evolved (${histCount} dated updates) ▾`;
+    const renderTlItem = (e) => {
+      let cleanTxt = cleanSummary(scrubDeskJargon(e.text), 135);
+      if (cleanTxt) cleanTxt = cleanTxt.charAt(0).toUpperCase() + cleanTxt.slice(1);
+      return `<li class="idea-tl-item"><span class="idea-tl-dot" aria-hidden="true"></span><span class="idea-tl-date">${escH(e.date)}</span><p class="idea-tl-text">${escH(cleanTxt)}</p></li>`;
+    };
+    const recentHist = histCount ? th.history.slice(0, 6) : [];
+    const olderHist = histCount > 6 ? th.history.slice(6) : [];
+    const histSummary = histCount > 6
+      ? `How this idea evolved (${recentHist.length} key milestones · ${histCount} total) ▾`
+      : `How this idea evolved (${histCount} updates) ▾`;
     const histHTML = histCount
-      ? `<details class="theme-hist"><summary>${histSummary}</summary><ul>${th.history.slice(0, 10).map((e) => `<li><strong>${escH(e.date)}:</strong> ${escH(e.text)}</li>`).join('')}</ul></details>`
+      ? `<details class="theme-hist"><summary>${histSummary}</summary>
+          <ol class="idea-timeline">${recentHist.map(renderTlItem).join('')}</ol>
+          ${olderHist.length ? `<details style="margin-top:6px"><summary style="font-size:.76rem;color:var(--text-dim);cursor:pointer;font-weight:600">Show all ${olderHist.length} earlier updates ▾</summary><ol class="idea-timeline">${olderHist.map(renderTlItem).join('')}</ol></details>` : ''}
+        </details>`
       : '';
 
     const companyPills = th.tickers.map((t) => {
@@ -1455,11 +1465,216 @@
         takeaway = `${tickerSym || 'Price'} daily price action and key desk levels.`;
       }
 
+      // Parse candle geometry (x, topY, botY, isUp) for vector zoom & quantitative pattern recognition
+      const wickMap = new Map();
+      svg.querySelectorAll('line.c-up, line.c-dn').forEach((ln) => {
+        const x = Math.round(Number(ln.getAttribute('x1') || 0));
+        const y1 = Number(ln.getAttribute('y1') || 0);
+        const y2 = Number(ln.getAttribute('y2') || 0);
+        wickMap.set(x, { hiY: Math.min(y1, y2), loY: Math.max(y1, y2) });
+      });
+      const candles = candleRects.map((r) => {
+        const x = Number(r.getAttribute('x') || 0) + Number(r.getAttribute('width') || 0) / 2;
+        const y = Number(r.getAttribute('y') || 0);
+        const h = Number(r.getAttribute('height') || 0);
+        const wk = wickMap.get(Math.round(x)) || { hiY: y, loY: y + h };
+        return { x, hiY: Math.min(y, wk.hiY), loY: Math.max(y + h, wk.loY), midY: y + h / 2, isUp: r.classList.contains('c-up') };
+      }).sort((a, b) => a.x - b.x);
+
+      // Quantitative chart-pattern detector (SVG Y decreases as price increases)
+      function detectChartPattern(cs, lvls) {
+        if (cs.length < 18) return null;
+        const win = cs.slice(-65);
+        const minY = Math.min(...win.map((c) => c.hiY));
+        const maxY = Math.max(...win.map((c) => c.loY));
+        const spanY = Math.max(10, maxY - minY);
+        const swingHighs = [];
+        const swingLows = [];
+        const k = 3;
+        for (let i = k; i < win.length - k; i++) {
+          const slice = win.slice(i - k, i + k + 1);
+          if (win[i].hiY <= Math.min(...slice.map((c) => c.hiY))) swingHighs.push(win[i]);
+          if (win[i].loY >= Math.max(...slice.map((c) => c.loY))) swingLows.push(win[i]);
+        }
+        const fitLine = (pts) => {
+          if (pts.length < 2) return null;
+          const n = pts.length;
+          const mx = pts.reduce((a, p) => a + p.x, 0) / n;
+          const my = pts.reduce((a, p) => a + p.y, 0) / n;
+          let num = 0, den = 0;
+          for (const p of pts) { num += (p.x - mx) * (p.y - my); den += (p.x - mx) ** 2; }
+          const slope = den > 1 ? num / den : 0;
+          const intercept = my - slope * mx;
+          const x1 = win[0].x, x2 = win[win.length - 1].x;
+          return { x1, y1: slope * x1 + intercept, x2, y2: slope * x2 + intercept, slope };
+        };
+        const hiPts = swingHighs.slice(-4).map((c) => ({ x: c.x, y: c.hiY }));
+        const loPts = swingLows.slice(-4).map((c) => ({ x: c.x, y: c.loY }));
+        const upperLine = fitLine(hiPts);
+        const lowerLine = fitLine(loPts);
+
+        // Remember SVG Y is inverted: positive slope = falling price, negative slope = rising price
+        const hiPriceSlope = upperLine ? -upperLine.slope * (win[win.length - 1].x - win[0].x) / spanY : 0;
+        const loPriceSlope = lowerLine ? -lowerLine.slope * (win[win.length - 1].x - win[0].x) / spanY : 0;
+
+        const recent14 = win.slice(-14);
+        const recSpan = Math.max(...recent14.map((c) => c.loY)) - Math.min(...recent14.map((c) => c.hiY));
+        const compression = recSpan / spanY;
+
+        let name = 'Range-Bound Channel';
+        let bias = 'Neutral / Watch';
+        let biasCls = 'is-neutral';
+        let desc = 'Price is rotating between established horizontal support and resistance without a confirmed breakout yet.';
+
+        const last2Lows = loPts.slice(-2);
+        const last2Highs = hiPts.slice(-2);
+        const isDoubleBottom = last2Lows.length === 2 && Math.abs(last2Lows[0].y - last2Lows[1].y) / spanY < 0.06 && (last2Lows[1].x - last2Lows[0].x) > 45;
+        const isDoubleTop = last2Highs.length === 2 && Math.abs(last2Highs[0].y - last2Highs[1].y) / spanY < 0.06 && (last2Highs[1].x - last2Highs[0].x) > 45;
+
+        if (compression < 0.28) {
+          name = 'Tight Consolidation Box';
+          bias = 'Coiling for Breakout';
+          biasCls = 'is-neutral';
+          desc = `The last 14 sessions compressed into ${(compression * 100).toFixed(0)}% of the recent price range. Tight boxes typically resolve with a sharp directional move once either boundary breaks on volume.`;
+        } else if (isDoubleBottom && win[win.length - 1].midY < last2Lows[1].y - spanY * 0.08) {
+          name = 'Double Bottom / Floor Base';
+          bias = 'Bullish Base Watch';
+          biasCls = 'is-bull';
+          desc = 'Two separate swing lows held nearly the same horizontal floor, suggesting buyers are defending demand at support. Needs a close above interim resistance to confirm.';
+        } else if (isDoubleTop && win[win.length - 1].midY > last2Highs[1].y + spanY * 0.08) {
+          name = 'Double Top / Ceiling Rejection';
+          bias = 'Bearish Caution';
+          biasCls = 'is-bear';
+          desc = 'Two rallies stalled near the same resistance ceiling, signaling supply overhead. Watch support closely for breakdown risk.';
+        } else if (hiPriceSlope < -0.18 && Math.abs(loPriceSlope) <= 0.14) {
+          name = 'Descending Triangle';
+          bias = 'Bearish Compression';
+          biasCls = 'is-bear';
+          desc = 'Lower highs are pressing down against a flat support shelf. A clean close below support confirms continuation lower; reclaiming the upper trendline negates it.';
+        } else if (loPriceSlope > 0.18 && Math.abs(hiPriceSlope) <= 0.14) {
+          name = 'Ascending Triangle';
+          bias = 'Bullish Compression';
+          biasCls = 'is-bull';
+          desc = 'Higher lows are building pressure beneath a flat resistance ceiling. A volume breakout above resistance confirms upward continuation.';
+        } else if (hiPriceSlope < -0.14 && loPriceSlope > 0.14) {
+          name = 'Symmetrical Triangle / Wedge';
+          bias = 'Volatility Squeeze';
+          biasCls = 'is-neutral';
+          desc = 'Lower highs and higher lows are converging into an apex. Wait for a confirmed break outside the converging trendlines before committing direction.';
+        } else if (hiPriceSlope < -0.16 && loPriceSlope < -0.12) {
+          name = 'Descending Channel (Lower Highs)';
+          bias = 'Downtrend Structure';
+          biasCls = 'is-bear';
+          desc = 'Both swing highs and swing lows are stepping downward inside a falling channel. Rallies toward the upper channel line face supply until structure breaks higher.';
+        } else if (hiPriceSlope > 0.16 && loPriceSlope > 0.12) {
+          name = 'Ascending Channel (Higher Lows)';
+          bias = 'Uptrend Structure';
+          biasCls = 'is-bull';
+          desc = 'Swing highs and swing lows are stepping upward consistently. Pullbacks toward the lower channel line have attracted buyers.';
+        }
+
+        const topLv = lvls.length ? lvls[0] : null;
+        const botLv = lvls.length ? lvls[lvls.length - 1] : null;
+        return { name, bias, biasCls, desc, upperLine, lowerLine, hiPts, loPts, topLv, botLv, recent14 };
+      }
+
+      const pattern = detectChartPattern(candles, levelPairs);
+      if (pattern) {
+        const NS = 'http://www.w3.org/2000/svg';
+        const pg = document.createElementNS(NS, 'g');
+        pg.setAttribute('class', 'chart-pattern-overlay');
+        if (pattern.upperLine) {
+          const u = document.createElementNS(NS, 'line');
+          u.setAttribute('x1', pattern.upperLine.x1.toFixed(1));
+          u.setAttribute('y1', Math.max(24, Math.min(376, pattern.upperLine.y1)).toFixed(1));
+          u.setAttribute('x2', pattern.upperLine.x2.toFixed(1));
+          u.setAttribute('y2', Math.max(24, Math.min(376, pattern.upperLine.y2)).toFixed(1));
+          u.setAttribute('stroke', '#1A2535');
+          u.setAttribute('stroke-width', '2.2');
+          u.setAttribute('stroke-dasharray', '6 4');
+          pg.appendChild(u);
+        }
+        if (pattern.lowerLine) {
+          const l = document.createElementNS(NS, 'line');
+          l.setAttribute('x1', pattern.lowerLine.x1.toFixed(1));
+          l.setAttribute('y1', Math.max(24, Math.min(376, pattern.lowerLine.y1)).toFixed(1));
+          l.setAttribute('x2', pattern.lowerLine.x2.toFixed(1));
+          l.setAttribute('y2', Math.max(24, Math.min(376, pattern.lowerLine.y2)).toFixed(1));
+          l.setAttribute('stroke', '#C9A84C');
+          l.setAttribute('stroke-width', '2.2');
+          l.setAttribute('stroke-dasharray', '6 4');
+          pg.appendChild(l);
+        }
+        [...pattern.hiPts, ...pattern.loPts].forEach((pt, idx) => {
+          const c = document.createElementNS(NS, 'circle');
+          c.setAttribute('cx', pt.x.toFixed(1));
+          c.setAttribute('cy', pt.y.toFixed(1));
+          c.setAttribute('r', '4');
+          c.setAttribute('fill', idx < pattern.hiPts.length ? '#1A2535' : '#C9A84C');
+          c.setAttribute('stroke', '#FDFBF7');
+          c.setAttribute('stroke-width', '1.4');
+          pg.appendChild(c);
+        });
+        svg.appendChild(pg);
+      }
+
+      const origVB = (svg.getAttribute('viewBox') || '0 0 760 400').split(/\s+/).map(Number);
+      // Scrub personal "your " phrasing from right-edge level labels & store original x coords for clean zoom repositioning
+      rTexts.forEach((tx) => {
+        tx.dataset.origX = tx.getAttribute('x') || '616';
+        tx.childNodes.forEach((nd) => {
+          if (nd.nodeType === 3 && /\byour\s+/i.test(nd.nodeValue)) {
+            nd.nodeValue = nd.nodeValue.replace(/\byour\s+/gi, '');
+          }
+        });
+      });
+      levelPairs.forEach((lv) => {
+        lv.label = lv.label.replace(/\byour\s+/gi, '').trim();
+        if (lv.line) lv.line.dataset.origX2 = lv.line.getAttribute('x2') || '610';
+      });
+
+      function applyZoom(rangeKey) {
+        if (rangeKey === 'full' || candles.length < 28) {
+          svg.setAttribute('viewBox', origVB.join(' '));
+          rTexts.forEach((tx) => tx.setAttribute('x', tx.dataset.origX || '616'));
+          levelPairs.forEach((lv) => { if (lv.line && lv.line.dataset.origX2) lv.line.setAttribute('x2', lv.line.dataset.origX2); });
+          return;
+        }
+        const isDesktop = window.innerWidth > 720;
+        const count = rangeKey === '1m' ? (isDesktop ? 42 : 24) : 64;
+        const slice = candles.slice(-Math.min(count, candles.length));
+        const lastX = slice[slice.length - 1].x;
+        let xMin = Math.max(0, slice[0].x - 24);
+        const visible = candles.filter((c) => c.x >= xMin - 2 && c.x <= lastX + 4);
+        const yMin = Math.max(0, Math.min(...visible.map((c) => c.hiY)) - 26);
+        const yMax = Math.min(368, Math.max(...visible.map((c) => c.loY)) + 20);
+        const vbH = Math.max(130, yMax - yMin);
+        const labelPad = 118;
+        let labelX = lastX + 14;
+        let xMax = labelX + labelPad;
+        // On desktop, match the wide container aspect ratio (~2.15) by expanding cleanly across the full card width
+        if (isDesktop) {
+          const targetW = Math.min(origVB[2], vbH * 2.18);
+          if ((xMax - xMin) < targetW) {
+            const need = targetW - (xMax - xMin);
+            const takeLeft = Math.min(xMin, need * 0.65);
+            xMin = Math.max(0, xMin - takeLeft);
+            xMax = Math.min(origVB[2], xMin + targetW);
+            labelX = xMax - labelPad;
+          }
+        }
+        rTexts.forEach((tx) => tx.setAttribute('x', labelX.toFixed(1)));
+        levelPairs.forEach((lv) => { if (lv.line) lv.line.setAttribute('x2', (labelX - 6).toFixed(1)); });
+        svg.setAttribute('viewBox', `${xMin.toFixed(1)} ${yMin.toFixed(1)} ${Math.max(180, xMax - xMin).toFixed(1)} ${vbH.toFixed(1)}`);
+      }
+
       const plot = document.createElement('div');
       plot.className = 'chart-plot';
       svg.parentNode.insertBefore(plot, svg);
       plot.appendChild(svg);
 
+      const hasZoom = candles.length >= 30;
+      const defaultZoom = hasZoom && candles.length > 75 ? '3m' : 'full';
       const hd = document.createElement('div');
       hd.className = 'chart-hd';
       hd.innerHTML = `<div class="chart-hd-left">
@@ -1469,20 +1684,53 @@
           </div>
           <h4 class="chart-takeaway">${escH(takeaway)}</h4>
         </div>
-        ${noiseCount > 0 ? `<div class="chart-controls" role="group" aria-label="Chart detail">
-          <button type="button" class="chart-btn on" data-mode="clean">Clean View</button>
-          <button type="button" class="chart-btn" data-mode="full">Full Annotations</button>
-        </div>` : ''}`;
+        <div class="chart-toolbar">
+          ${hasZoom ? `<div class="chart-zoom-grp" role="group" aria-label="Chart zoom">
+            <button type="button" class="chart-zoom-btn${defaultZoom === '1m' ? ' on' : ''}" data-zoom="1m">1M Zoom</button>
+            <button type="button" class="chart-zoom-btn${defaultZoom === '3m' ? ' on' : ''}" data-zoom="3m">3M</button>
+            <button type="button" class="chart-zoom-btn${defaultZoom === 'full' ? ' on' : ''}" data-zoom="full">Full</button>
+          </div>` : ''}
+          <div class="chart-controls" role="group" aria-label="Chart view mode">
+            <button type="button" class="chart-btn on" data-mode="clean">Clean View</button>
+            ${pattern ? `<button type="button" class="chart-btn" data-mode="pattern">Chart Pattern</button>` : ''}
+            ${noiseCount > 0 ? `<button type="button" class="chart-btn" data-mode="full">Full Annotations</button>` : ''}
+          </div>
+        </div>`;
       fig.insertBefore(hd, plot);
 
-      if (noiseCount > 0) {
-        hd.querySelectorAll('.chart-btn').forEach((btn) => {
+      if (hasZoom) {
+        applyZoom(defaultZoom);
+        hd.querySelectorAll('.chart-zoom-btn').forEach((btn) => {
           btn.onclick = () => {
-            const isClean = btn.dataset.mode === 'clean';
-            fig.classList.toggle('chart-clean', isClean);
-            hd.querySelectorAll('.chart-btn').forEach((b) => b.classList.toggle('on', b === btn));
+            applyZoom(btn.dataset.zoom);
+            hd.querySelectorAll('.chart-zoom-btn').forEach((b) => b.classList.toggle('on', b === btn));
           };
         });
+      }
+
+      hd.querySelectorAll('.chart-btn').forEach((btn) => {
+        btn.onclick = () => {
+          const mode = btn.dataset.mode;
+          fig.classList.toggle('chart-clean', mode === 'clean');
+          fig.classList.toggle('chart-pattern-on', mode === 'pattern');
+          hd.querySelectorAll('.chart-btn').forEach((b) => b.classList.toggle('on', b === btn));
+        };
+      });
+
+      if (pattern) {
+        const patEl = document.createElement('div');
+        patEl.className = 'chart-pattern-panel';
+        patEl.innerHTML = `<div class="chart-pat-top">
+            <h5 class="chart-pat-name">Recognized Pattern: ${escH(pattern.name)}</h5>
+            <span class="chart-pat-bias ${pattern.biasCls}">${escH(pattern.bias)}</span>
+          </div>
+          <p class="chart-pat-desc">${escH(pattern.desc)}</p>
+          <div class="chart-pat-lvls">
+            ${pattern.topLv ? `<span>Breakout / Resistance: <strong>${escH(pattern.topLv.price)}</strong> (${escH(pattern.topLv.label)})</span>` : ''}
+            ${pattern.botLv ? `<span>Support / Floor: <strong>${escH(pattern.botLv.price)}</strong> (${escH(pattern.botLv.label)})</span>` : ''}
+            <span>Overlay: <strong>Navy</strong> upper trend · <strong>Gold</strong> lower trend</span>
+          </div>`;
+        fig.appendChild(patEl);
       }
 
       const mobileLevels = kept.length ? kept : levelPairs.slice(0, 4);
@@ -1639,30 +1887,148 @@
       }
     }
 
+    function buildEarningsVisualHTML(eb, leadText) {
+      const shortH = [...eb.querySelectorAll('h2, h3')].find((h) => /short version|summary|takeaway|key numbers/i.test(h.textContent));
+      let shortUl = null;
+      if (shortH) {
+        let n = shortH.nextElementSibling;
+        while (n && !/^H[1-3]$/.test(n.tagName)) {
+          if (n.tagName === 'UL') { shortUl = n; break; }
+          n = n.nextElementSibling;
+        }
+      }
+      if (!shortUl) shortUl = eb.querySelector('ul');
+      const map = { demand: '', guidance: '', worry: '' };
+      if (shortUl) {
+        shortUl.querySelectorAll('li').forEach((li) => {
+          const raw = li.textContent.replace(/\s+/g, ' ').trim();
+          if (/^demand:/i.test(raw)) map.demand = raw.replace(/^demand:\s*/i, '').trim();
+          else if (/^guidance:/i.test(raw)) map.guidance = raw.replace(/^guidance:\s*/i, '').trim();
+          else if (/^(biggest worry|worry|risk|caution):/i.test(raw)) map.worry = raw.replace(/^[^:]+:\s*/i, '').trim();
+        });
+      }
+      const combined = `${map.demand} ${map.guidance} ${map.worry}`;
+      if (!combined.trim() && !leadText) return '';
+
+      // 1) Expected Growth / Trajectory Outlook Badge
+      const gLower = map.guidance.toLowerCase();
+      const dLower = map.demand.toLowerCase();
+      let outlookLbl = 'Outlook: Mixed / Watch';
+      let outlookCls = 'is-warn';
+      if (/raised|higher|up\s+to/i.test(gLower)) {
+        outlookLbl = /slow|cut|weak/i.test(dLower) ? 'Guidance Raised · Mixed Demand' : 'Expected Growth · Guidance Raised';
+        outlookCls = 'is-up';
+      } else if (/cut|lower|miss|decline|down/i.test(gLower) || /slowing|fell|declined/i.test(dLower)) {
+        outlookLbl = 'Caution · Slowing / Lowered';
+        outlookCls = 'is-dn';
+      } else if (/held|reaffirmed|inline|in line/i.test(gLower)) {
+        outlookLbl = 'Outlook Steady · Guidance Held';
+        outlookCls = 'is-warn';
+      }
+
+      // 2) Extract Visual KPI Tiles (up to 4)
+      const tiles = [];
+      const revGrowth = map.demand.match(/(?:revenue|oci|sales|commercial)[^.;]*?([+−-]?\d+(?:\.\d+)?%|\bup\s+\d+(?:\.\d+)?%|\bdown\s+\d+(?:\.\d+)?%)/i);
+      if (revGrowth) {
+        let v = revGrowth[1].replace(/^up\s+/i, '+').replace(/^down\s+/i, '−').replace(/^-/, '−');
+        if (!/^[+−]/.test(v)) v = '+' + v;
+        tiles.push({ lbl: 'Demand Growth', val: v, cls: v.startsWith('−') ? 'is-bad' : 'is-good', sub: 'Latest reported pace' });
+      }
+      const revVal = map.demand.match(/revenue\s+(\$[\d.]+[BMK])/i);
+      if (revVal && tiles.length < 4) {
+        tiles.push({ lbl: 'Quarter Revenue', val: revVal[1], cls: '', sub: 'Reported top line' });
+      }
+      const revGuide = map.guidance.match(/(?:202\d|q[1-4]|fy\d+)?\s*revenue\s+(\$[\d.]+[BMK]?(?:[–-]\$?[\d.]+[BMK]?)?)/i);
+      if (revGuide && tiles.length < 4) {
+        tiles.push({ lbl: 'Revenue Guide', val: revGuide[1], cls: outlookCls === 'is-up' ? 'is-good' : '', sub: /raised/i.test(map.guidance) ? 'Raised outlook' : 'Management guide' });
+      }
+      const epsGuide = map.guidance.match(/(?:non-gaap\s+)?eps\s+(\$[\d.]+(?:[–-]\$?[\d.]+)?)/i);
+      if (epsGuide && tiles.length < 4) {
+        tiles.push({ lbl: 'EPS Outlook', val: epsGuide[1], cls: outlookCls === 'is-up' ? 'is-good' : '', sub: 'Guided range' });
+      }
+      const gmMatch = combined.match(/gross margin[^.;]*?(\d+(?:\.\d+)?(?:[–-]\d+(?:\.\d+)?)?%)/i);
+      if (gmMatch && tiles.length < 4) {
+        tiles.push({ lbl: 'Gross Margin', val: gmMatch[1], cls: '', sub: 'Profitability floor' });
+      }
+      const fcfMatch = combined.match(/free cash flow[^.;]*?([+−-]?\$[\d.]+(?:[–-]\$?[\d.]+)?[BMK])/i);
+      if (fcfMatch && tiles.length < 4) {
+        const fv = fcfMatch[1].replace(/^-/, '−');
+        tiles.push({ lbl: 'Free Cash Flow', val: fv, cls: fv.startsWith('−') ? 'is-bad' : 'is-good', sub: 'Cash generation' });
+      }
+
+      // 3) Visual Comparison Bars: Prior -> New Guidance revisions & Customer Concentration
+      const visBars = [];
+      const parseRangeMid = (str) => {
+        const nums = (str.match(/[\d.]+/g) || []).map(Number).filter(Number.isFinite);
+        return nums.length >= 2 ? (nums[0] + nums[1]) / 2 : (nums[0] || 0);
+      };
+      const revRevise = map.guidance.match(/revenue\s+(\$[\d.]+[BMK]?(?:[–-]\$?[\d.]+[BMK]?)?),?\s*\(?from\s+(\$[\d.]+[BMK]?(?:[–-]\$?[\d.]+[BMK]?)?)\)?/i);
+      if (revRevise) {
+        const newMid = parseRangeMid(revRevise[1]);
+        const oldMid = parseRangeMid(revRevise[2]);
+        if (newMid > 0 && oldMid > 0) {
+          const pctChg = ((newMid - oldMid) / oldMid) * 100;
+          const priorPct = Math.min(92, Math.max(20, (oldMid / Math.max(newMid, oldMid)) * 100));
+          const liftPct = Math.max(4, 100 - priorPct);
+          visBars.push(`<div class="earn-bar-box">
+            <div class="earn-bar-top"><strong>Revenue Guidance Revision</strong><span class="earn-bar-delta ${pctChg >= 0 ? 'is-good' : 'is-bad'}">${pctChg >= 0 ? '▲ +' : '▼ −'}${Math.abs(pctChg).toFixed(1)}% midpoint</span></div>
+            <div class="earn-bar-track"><span class="earn-bar-seg is-prior" style="width:${priorPct.toFixed(1)}%"></span><span class="earn-bar-seg ${pctChg >= 0 ? 'is-new' : 'is-risk1'}" style="width:${liftPct.toFixed(1)}%"></span></div>
+            <div class="earn-bar-legend"><span>Prior: ${escH(revRevise[2])}</span><span>Updated: <strong>${escH(revRevise[1])}</strong></span></div>
+          </div>`);
+        }
+      }
+      const epsRevise = map.guidance.match(/eps\s+(\$[\d.]+(?:[–-]\$?[\d.]+)?),?\s*\(?from\s+(\$[\d.]+(?:[–-]\$?[\d.]+)?)\)?/i);
+      if (epsRevise) {
+        const newMid = parseRangeMid(epsRevise[1]);
+        const oldMid = parseRangeMid(epsRevise[2]);
+        if (newMid > 0 && oldMid > 0) {
+          const pctChg = ((newMid - oldMid) / oldMid) * 100;
+          const priorPct = Math.min(92, Math.max(20, (oldMid / Math.max(newMid, oldMid)) * 100));
+          const liftPct = Math.max(4, 100 - priorPct);
+          visBars.push(`<div class="earn-bar-box">
+            <div class="earn-bar-top"><strong>EPS Guidance Revision</strong><span class="earn-bar-delta ${pctChg >= 0 ? 'is-good' : 'is-bad'}">${pctChg >= 0 ? '▲ +' : '▼ −'}${Math.abs(pctChg).toFixed(1)}% midpoint</span></div>
+            <div class="earn-bar-track"><span class="earn-bar-seg is-prior" style="width:${priorPct.toFixed(1)}%"></span><span class="earn-bar-seg ${pctChg >= 0 ? 'is-new' : 'is-risk1'}" style="width:${liftPct.toFixed(1)}%"></span></div>
+            <div class="earn-bar-legend"><span>Prior: ${escH(epsRevise[2])}</span><span>Updated: <strong>${escH(epsRevise[1])}</strong></span></div>
+          </div>`);
+        }
+      }
+      const concMatch = map.worry.match(/(\d+(?:\.\d+)?)%\s+and\s+(\d+(?:\.\d+)?)%\s+of\s+revenue/i);
+      if (concMatch) {
+        const c1 = Number(concMatch[1]), c2 = Number(concMatch[2]), rest = Math.max(0, 100 - c1 - c2);
+        visBars.push(`<div class="earn-bar-box">
+          <div class="earn-bar-top"><strong>Customer Revenue Concentration</strong><span class="earn-bar-delta is-bad">${(c1 + c2).toFixed(0)}% in top 2 customers</span></div>
+          <div class="earn-bar-track"><span class="earn-bar-seg is-risk1" style="width:${c1}%"></span><span class="earn-bar-seg is-risk2" style="width:${c2}%"></span><span class="earn-bar-seg is-rest" style="width:${rest}%"></span></div>
+          <div class="earn-bar-legend"><span>Customer #1: ${c1}%</span><span>Customer #2: ${c2}%</span><span>All others: ${rest.toFixed(0)}%</span></div>
+        </div>`);
+      }
+
+      // 4) Non-repetitive Driver vs. Risk callouts (strip redundant opener when Driver + Risk already cover it)
+      const driverText = cleanSummary(map.demand || leadText, 145);
+      const riskText = cleanSummary(map.worry, 145);
+      const fallbackLead = (!driverText && !riskText && leadText) ? `<p>${escH(cleanSummary(leadText, 210))}</p>` : '';
+
+      return `<div class="earn-outlook-row"><span class="earn-outlook-badge ${outlookCls}">${escH(outlookLbl)}</span></div>
+        ${tiles.length ? `<div class="earn-kpi-grid">${tiles.map((t) => `<div class="earn-kpi-tile"><span class="earn-kpi-lbl">${escH(t.lbl)}</span><span class="earn-kpi-val ${t.cls}">${escH(t.val)}</span><span class="earn-kpi-sub">${escH(t.sub)}</span></div>`).join('')}</div>` : ''}
+        ${visBars.length ? `<div class="earn-vis-list">${visBars.join('')}</div>` : ''}
+        ${(driverText || riskText) ? `<div class="earn-split-notes">
+          ${driverText ? `<div class="earn-note-box is-driver"><strong>Growth Driver</strong>${escH(driverText)}</div>` : ''}
+          ${riskText ? `<div class="earn-note-box is-risk"><strong>Key Risk</strong>${escH(riskText)}</div>` : ''}
+        </div>` : fallbackLead}`;
+    }
+
     let latestEarnings = null;
     if (earn && earn.length) {
       const [ex, , ed] = earn[0];
       const eb = parse(ed.html);
       eb.querySelectorAll('style, svg, figure').forEach((el) => el.remove());
       const leadP = [...eb.querySelectorAll('p')].find((p) => p.textContent.trim().length > 40 && !/research,\s*not investment advice/i.test(p.textContent));
-      const shortH = [...eb.querySelectorAll('h2, h3')].find((h) => /short version|summary|takeaway|key numbers/i.test(h.textContent));
-      let shortHtml = '';
-      if (shortH) {
-        let n = shortH.nextElementSibling;
-        while (n && !/^H[1-3]$/.test(n.tagName)) {
-          if (n.tagName === 'UL' || n.tagName === 'P') { shortHtml += n.outerHTML; if (n.tagName === 'UL') break; }
-          n = n.nextElementSibling;
-        }
-      } else {
-        const firstUl = eb.querySelector('ul');
-        if (firstUl) shortHtml = firstUl.outerHTML;
-      }
-      if (leadP || shortHtml) {
+      const visHtml = buildEarningsVisualHTML(eb, leadP ? leadP.textContent.trim() : '');
+      if (visHtml) {
         latestEarnings = {
           date: ex.date,
           docId: ex.id,
           title: cleanTitle(ex.title),
-          html: (leadP ? `<p><strong>${escH(leadP.textContent.trim())}</strong></p>` : '') + shortHtml
+          html: visHtml
         };
       }
     }
@@ -1857,7 +2223,7 @@
         </div>
         <a class="sec-link" href="#/themes">All Investment Themes →</a>
       </div>
-      <div class="themes-grid themes-grid-detailed">
+      <div class="themes-grid themes-grid-detailed${matchedThemes.length === 1 ? ' is-single' : ''}">
         ${matchedThemes.map((th) => themeCardHTML(th, true, true)).join('')}
       </div>` : '';
 
@@ -1874,7 +2240,7 @@
               </div>
               <div class="dossier-meta">
                 <span><strong>${hits.length}</strong> Research Notes</span>
-                <span><strong>${earn.length}</strong> Earnings Breakdowns</span>
+                <span><strong>${earn.length}</strong> Earnings Breakdown${earn.length === 1 ? '' : 's'}</span>
                 ${snap.trend ? `<span>Trend <strong>${escH(snap.trend)}</strong></span>` : ''}
                 ${snap.rsi ? `<span>RSI <strong>${escH(snap.rsi)}</strong></span>` : ''}
               </div>

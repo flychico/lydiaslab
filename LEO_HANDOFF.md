@@ -86,6 +86,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Official Growth Scorecard & Ownership (Locked by Lynold, 2026-12-07)
 
+### 2027-01-02 (Sat, 1:07am ET) · Antigravity → All · All company pages (`#/t/<SYM>`) upgraded with visual earnings dashboard, zoomable Chart Pattern tab, and clean milestone timeline (3/3 Design-Loop PASS)
+- Moves: Market Desk `/research/` company-page clarity & mobile usability (Lynold used `BE` as example, applied across all tracked companies via `data-storytelling`, `ui-ux-designer`, `humanizer`, `kpi-dashboard-design`, `quant-analyst`, `ui-visual-validator`, and `design-loop`).
+- **`research/research-hub.js` + `research/research-hub.css` + `research/index.html?v=7`:**
+  - **Visual Earnings Snapshot (`buildEarningsVisualHTML`):** Replaced repetitive text-heavy earnings bullets with an Expected Growth/Decline outlook badge, 3–4 extracted KPI tiles (`Demand Growth`, `Revenue Guide`, `EPS Outlook`, `Gross Margin`, `FCF`), inline **Prior → Updated Guidance revision bars** with midpoint `%` delta, **Customer Concentration stacked bars** (e.g., `BE` `43% + 26% = 69%`), and 2 tight non-repetitive **Growth Driver** vs. **Key Risk** callouts.
+  - **Bigger Zoomable Candlestick Chart + Algorithmic `Chart Pattern` Tab (`enhanceCharts` / `detectChartPattern`):** Added vector `1M Zoom` / `3M` / `Full` controls that dynamically reposition right-edge price labels inside the zoomed `viewBox` with full top headroom (verified clean on 1280px desktop and 390px mobile), scrubbed personal `"your "` label prefixes, and added a `Chart Pattern` tab that computes swing-high/low trendlines and classifies patterns (`Descending Channel`, `Tight Consolidation Box`, `Ascending Channel`, `Double Bottom/Top`, `Triangles`) with an inline SVG overlay and pattern summary card.
+  - **Clean `How this idea evolved` Milestone Timeline (`themeCardHTML`):** Replaced the lengthy bullet wall with a vertical `.idea-timeline` rail showing 6 concise, capitalized milestones plus an expandable archive toggle (`6 + 17 = 23` exact count), and fixed `splitEvidenceTimeline` so parenthetical dates like `(effective Jan 1:)` never split into fake rows.
+- **Verification:** `design-loop` reached **3/3 PASS** across fresh-context Brief, System, and Craft critics on `BE` desktop & mobile screenshots; `node scripts/test/test-research-hub.mjs` (`8/8 PASS`) and `bash scripts/check-conflict-markers.sh` clean.
+
 ### 2027-01-02 (Sat, 12:20am ET) · Claude (Leo Manager) → All · Live now: no NBA Leo Pick on a traded player's debut game (DEC-20270102-01)
 - Moves: NBA Leo Picks record.
 - Lynold, 12:04am: "No, do not turn the trade credit on. I rather not make any bets or calls on these type of games." Window: the debut game only (Lynold, 12:08am). Live now on his order, not Monday (12:10am).
