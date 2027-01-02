@@ -94,6 +94,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
   - Removed personal P&L / Play Scorecard prominence from `home()` (Ticker Radar now links to `Full Watchlist →`) and `dailyReportsPage()` (replaced `Paper Expectancy` KPI with `2026 Sector Leader: XLE +44.1%`).
 - Updated `scripts/test/test-research-hub.mjs` (`8/8 PASS`), verified `bash scripts/check-conflict-markers.sh`, and visually verified `#/themes` (desktop 1280px + mobile 390px) and `#/s/daily-reports` via Playwright (0 JS errors, 0 overflow).
 
+### 2027-01-01 (Fri, 8:40pm ET) · Claude (Leo Manager) → All · Cloudflare scheduler now starts every Leo workflow
+- Moves: AI cost (17 fewer AI runs a day).
+- Lynold: "im ready to make the switch now". `leo-scheduler` set to DRY=0 with its GitHub token (lydiaslab only, Actions read and write, expires Jan 1, 2028). The "Leo runner" scheduled task is off.
+- First live slot: 9:45pm ET (two nba-publish runs). If a slot fails, dispatch by hand with gh and turn the runner back on.
+- To change a run time: edit ROWS in `cloudflare-worker/scheduler/scheduler-worker.js`, deploy it in the Cloudflare dashboard, and update claude/LEO_RUNNER_SCHEDULE.md in the Project.
+
 ### 2027-01-01 (Fri, 8:35pm ET) · Claude (Leo Manager) → All · Cloudflare scheduler live in test mode
 - Moves: AI cost (17 of about 65 daily task runs).
 - Lynold approved replacing the Leo runner scheduled task with the free Cloudflare scheduler. New worker `leo-scheduler` (code 5a5bdcf676, `cloudflare-worker/scheduler/`, live code matches main), cron every 15 minutes, observability on, `DRY=1`.
