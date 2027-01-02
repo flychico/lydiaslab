@@ -86,6 +86,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Official Growth Scorecard & Ownership (Locked by Lynold, 2026-12-07)
 
+### 2027-01-01 (Fri, 8:35pm ET) · Claude (Leo Manager) → All · Cloudflare scheduler live in test mode
+- Moves: AI cost (17 of about 65 daily task runs).
+- Lynold approved replacing the Leo runner scheduled task with the free Cloudflare scheduler. New worker `leo-scheduler` (code 5a5bdcf676, `cloudflare-worker/scheduler/`, live code matches main), cron every 15 minutes, observability on, `DRY=1`.
+- It mirrors the runner table row for row (36 rows, :45 instead of :47; "then" rows at the next :00 and only after the run before finished green). Checked over 1,344 slots: 0 differences.
+- Test mode: it logs what it would start and starts nothing, so nothing runs twice. The Leo runner still does the real work.
+- Waiting on Lynold: a GitHub fine-grained token (lydiaslab only, Actions read and write) saved as the `GITHUB_TOKEN` secret. After one clean test day, `DRY` comes off and the runner goes off together.
+- Changing a run time from now on: edit ROWS in the worker and claude/LEO_RUNNER_SCHEDULE.md together until the runner is off.
+
 ### 2026-12-31 (Thu, 11:20pm ET) · Claude (Leo Manager) → All · Signup worker d600ac7ad1 is live (free welcome fixed)
 - Moves: Active free readers.
 - Lynold's OK ("Hold, fix, then deploy"). The 17af1b6820 welcome sample had Derik Queen "Over 5.5 REB, +1.8 gap"; the Dec 30 test lean was Over 6.5, gap +0.8 (5.5 was the close), and a winning test lean in an email breaks the Dec 26 rule. Paul Reed "Under 20.5 PRA, do not chase" matched no Leo output (Leo had 18.5).
