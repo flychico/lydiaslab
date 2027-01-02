@@ -546,44 +546,38 @@
   }
 
   function buildSectorPerformanceSVG(sectors, spxYtd = 6.14) {
-    const W = 820, rowH = 26, gap = 8, padL = 178, padR = 138, padT = 30, padB = 34;
-    const H = padT + sectors.length * (rowH + gap) + padB;
-    const minV = -8, maxV = 48;
-    const xOf = (v) => padL + ((v - minV) / (maxV - minV)) * (W - padL - padR);
-    const x0 = xOf(0);
-    const xSpx = xOf(spxYtd);
-    const ticks = [-5, 0, 10, 20, 30, 40];
+    const minV = -6, maxV = 46;
+    const pctOf = (v) => ((v - minV) / (maxV - minV)) * 100;
+    const zeroPct = pctOf(0);
+    const spxPct = pctOf(spxYtd);
 
-    const grid = ticks.map((t) => {
-      const x = xOf(t).toFixed(1);
-      const isZero = t === 0;
-      return `<line x1="${x}" y1="${padT - 8}" x2="${x}" y2="${H - padB}" stroke="${isZero ? '#1A2535' : '#DED4C2'}" stroke-width="${isZero ? '1.5' : '1'}" ${isZero ? '' : 'stroke-dasharray="3 3"'}/>` +
-        `<text x="${x}" y="${H - 12}" text-anchor="middle" fill="#675D4F" font-family="Onest, sans-serif" font-size="10.5">${t > 0 ? '+' + t + '%' : t + '%'}</text>`;
-    }).join('');
-
-    const spxLine = `<line x1="${xSpx.toFixed(1)}" y1="${padT - 10}" x2="${xSpx.toFixed(1)}" y2="${H - padB}" stroke="#C9A84C" stroke-width="2" stroke-dasharray="4 3"/>` +
-      `<text x="${(xSpx + 5).toFixed(1)}" y="${padT - 14}" text-anchor="start" fill="#7A5D14" font-family="Onest, sans-serif" font-size="10" font-weight="700">SPX +${spxYtd.toFixed(1)}%</text>`;
-
-    const bars = sectors.map((s, i) => {
-      const y = padT + i * (rowH + gap);
-      const xVal = xOf(s.ytd);
-      const bx = Math.min(x0, xVal).toFixed(1);
-      const bw = Math.max(4, Math.abs(xVal - x0)).toFixed(1);
-      const fill = s.ytd < 0 ? '#9E2A2B' : s.ytd >= spxYtd ? '#1F6F54' : '#5C6B7A';
+    const rowsHTML = sectors.map((s) => {
+      const valPct = pctOf(s.ytd);
+      const left = Math.min(zeroPct, valPct).toFixed(2);
+      const width = Math.max(1.2, Math.abs(valPct - zeroPct)).toFixed(2);
+      const cls = s.ytd < 0 ? 'is-neg' : s.ytd >= spxYtd ? 'is-beat' : 'is-lag';
       const ytdStr = (s.ytd >= 0 ? '+' : '−') + Math.abs(s.ytd).toFixed(1) + '%';
-      const wkStr = typeof s.wk === 'number' ? ` · wk ${s.wk >= 0 ? '+' : '−'}${Math.abs(s.wk).toFixed(1)}%` : '';
-      const lblX = (Math.max(x0, xVal) + 8).toFixed(1);
-      return `<text x="${padL - 12}" y="${(y + 16.5).toFixed(1)}" text-anchor="end" fill="#1A2535" font-family="Onest, sans-serif" font-size="11.5" font-weight="600">${escH(s.name)} <tspan fill="#675D4F" font-weight="500">(${escH(s.etf)})</tspan></text>` +
-        `<rect x="${bx}" y="${y + 3}" width="${bw}" height="${rowH - 6}" rx="4" fill="${fill}" opacity="0.9"/>` +
-        `<text x="${lblX}" y="${(y + 16.5).toFixed(1)}" text-anchor="start" fill="${fill}" font-family="Onest, sans-serif" font-size="11" font-weight="700">${ytdStr}<tspan fill="#675D4F" font-weight="500">${escH(wkStr)}</tspan></text>`;
+      const wkStr = typeof s.wk === 'number' ? `wk ${s.wk >= 0 ? '+' : '−'}${Math.abs(s.wk).toFixed(1)}%` : '';
+      return `<div class="hbar-row">
+        <div class="hbar-label"><span class="hbar-name">${escH(s.name)}</span><span class="hbar-sub">${escH(s.etf)}</span></div>
+        <div class="hbar-track" role="img" aria-label="${escH(s.name)} ${ytdStr}">
+          <span class="hbar-zero" style="left:${zeroPct.toFixed(2)}%"></span>
+          <span class="hbar-bench" style="left:${spxPct.toFixed(2)}%" title="SPX +${spxYtd.toFixed(1)}%"></span>
+          <span class="hbar-bar ${cls}" style="left:${left}%;width:${width}%"></span>
+        </div>
+        <div class="hbar-vals ${cls}"><span>${ytdStr}</span>${wkStr ? `<span class="hbar-wk">${escH(wkStr)}</span>` : ''}</div>
+      </div>`;
     }).join('');
 
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="2026 S&amp;P Sector Performance vs SPX" xmlns="http://www.w3.org/2000/svg">
-      <rect x="0" y="0" width="${W}" height="${H}" fill="#FDFBF7"/>
-      ${grid}
-      ${spxLine}
-      ${bars}
-    </svg>`;
+    return `<div class="hbar-chart" role="region" aria-label="2026 S&amp;P Sector Performance vs SPX">
+      <div class="hbar-legend">
+        <span class="hbar-legend-item"><span class="hbar-dot" style="background:var(--good)"></span>Beat SPX (+${spxYtd.toFixed(1)}%)</span>
+        <span class="hbar-legend-item"><span class="hbar-dot" style="background:#5C6B7A"></span>Positive, under SPX</span>
+        <span class="hbar-legend-item"><span class="hbar-dot" style="background:var(--danger)"></span>Negative 2026</span>
+        <span class="hbar-legend-item"><span style="width:12px;border-top:2px dashed var(--accent);display:inline-block"></span>SPX +${spxYtd.toFixed(1)}% line</span>
+      </div>
+      ${rowsHTML}
+    </div>`;
   }
 
   function buildFedRatePathSVG() {
@@ -759,41 +753,35 @@
   }
 
   function buildDailyMoversSVG(movers) {
-    const W = 820, rowH = 26, gap = 8, padL = 132, padR = 132, padT = 26, padB = 30;
-    const H = padT + movers.length * (rowH + gap) + padB;
     const maxAbs = Math.max(3, ...movers.map((m) => Math.abs(m.day)));
-    const bound = Math.ceil(maxAbs + 0.8);
-    const xOf = (v) => padL + ((v + bound) / (2 * bound)) * (W - padL - padR);
-    const x0 = xOf(0);
-    const step = bound <= 4 ? 2 : bound <= 8 ? 3 : 5;
-    const ticks = [-step * 2, -step, 0, step, step * 2].filter((t) => Math.abs(t) <= bound);
+    const bound = Math.ceil(maxAbs + 0.6);
+    const pctOf = (v) => ((v + bound) / (2 * bound)) * 100;
+    const zeroPct = pctOf(0);
 
-    const grid = ticks.map((t) => {
-      const x = xOf(t).toFixed(1);
-      const isZero = t === 0;
-      return `<line x1="${x}" y1="${padT - 8}" x2="${x}" y2="${H - padB}" stroke="${isZero ? '#1A2535' : '#DED4C2'}" stroke-width="${isZero ? '1.5' : '1'}" ${isZero ? '' : 'stroke-dasharray="3 3"'}/>` +
-        `<text x="${x}" y="${H - 10}" text-anchor="middle" fill="#675D4F" font-family="Onest, sans-serif" font-size="10.5">${t > 0 ? '+' + t + '%' : t + '%'}</text>`;
-    }).join('');
-
-    const bars = movers.map((m, i) => {
-      const y = padT + i * (rowH + gap);
-      const xVal = xOf(m.day);
-      const bx = Math.min(x0, xVal).toFixed(1);
-      const bw = Math.max(4, Math.abs(xVal - x0)).toFixed(1);
-      const fill = m.day >= 0 ? '#1F6F54' : '#9E2A2B';
+    const rowsHTML = movers.map((m) => {
+      const valPct = pctOf(m.day);
+      const left = Math.min(zeroPct, valPct).toFixed(2);
+      const width = Math.max(1.5, Math.abs(valPct - zeroPct)).toFixed(2);
+      const cls = m.day >= 0 ? 'is-beat' : 'is-neg';
       const valStr = (m.day >= 0 ? '+' : '−') + Math.abs(m.day).toFixed(1) + '%';
-      const lblX = m.day >= 0 ? (xVal + 8).toFixed(1) : (xVal - 8).toFixed(1);
-      const anchor = m.day >= 0 ? 'start' : 'end';
-      return `<text x="${padL - 12}" y="${(y + 16.5).toFixed(1)}" text-anchor="end" fill="#1A2535" font-family="Onest, sans-serif" font-size="12" font-weight="700">${escH(m.tk)} <tspan fill="#675D4F" font-weight="500" font-size="10.5">${escH(m.close)}</tspan></text>` +
-        `<rect x="${bx}" y="${y + 3}" width="${bw}" height="${rowH - 6}" rx="4" fill="${fill}" opacity="0.9"/>` +
-        `<text x="${lblX}" y="${(y + 16.5).toFixed(1)}" text-anchor="${anchor}" fill="${fill}" font-family="Onest, sans-serif" font-size="11" font-weight="700">${valStr}</text>`;
+      return `<a class="hbar-row" href="#/t/${m.tk}">
+        <div class="hbar-label"><span class="hbar-name">${escH(m.tk)}</span><span class="hbar-sub">${escH(m.close)}</span></div>
+        <div class="hbar-track" role="img" aria-label="${escH(m.tk)} ${valStr}">
+          <span class="hbar-zero" style="left:${zeroPct.toFixed(2)}%"></span>
+          <span class="hbar-bar ${cls}" style="left:${left}%;width:${width}%"></span>
+        </div>
+        <div class="hbar-vals ${cls}"><span>${valStr}</span></div>
+      </a>`;
     }).join('');
 
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Latest Session Watchlist Movers" xmlns="http://www.w3.org/2000/svg">
-      <rect x="0" y="0" width="${W}" height="${H}" fill="#FDFBF7"/>
-      ${grid}
-      ${bars}
-    </svg>`;
+    return `<div class="hbar-chart" role="region" aria-label="Latest Session Watchlist Movers">
+      <div class="hbar-legend">
+        <span class="hbar-legend-item"><span class="hbar-dot" style="background:var(--good)"></span>Session Gainers</span>
+        <span class="hbar-legend-item"><span class="hbar-dot" style="background:var(--danger)"></span>Session Decliners</span>
+        <span class="hbar-legend-item">Tap any company to open its full analysis →</span>
+      </div>
+      ${rowsHTML}
+    </div>`;
   }
 
   async function dailyReportsPage() {

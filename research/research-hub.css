@@ -2044,6 +2044,135 @@ figure.chart.chart-full-on .chart-rsi-panel {
   margin-bottom: 6px;
   font-variant-numeric: tabular-nums;
 }
+
+/* ── Responsive Native Horizontal Bar Charts (Readable 13.5px+ on Mobile & Desktop) ── */
+.hbar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 6px 0 4px;
+  font-variant-numeric: tabular-nums;
+}
+.hbar-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.hbar-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.hbar-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+.hbar-row {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr) 136px;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text);
+}
+.hbar-row:hover .hbar-name { color: var(--gold-deep); }
+.hbar-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 6px;
+  font-size: 0.88rem;
+  line-height: 1.25;
+}
+.hbar-name {
+  font-weight: 700;
+  color: var(--accent2);
+}
+.hbar-sub {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+.hbar-track {
+  position: relative;
+  height: 18px;
+  background: #EFE9DD;
+  border-radius: 5px;
+  overflow: visible;
+}
+.hbar-zero {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 1.5px;
+  background: var(--accent2);
+  opacity: 0.55;
+  z-index: 2;
+}
+.hbar-bench {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  border-left: 2px dashed var(--accent);
+  z-index: 3;
+}
+.hbar-bar {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  border-radius: 4px;
+  z-index: 1;
+}
+.hbar-bar.is-beat { background: var(--good); }
+.hbar-bar.is-lag { background: #5C6B7A; }
+.hbar-bar.is-neg { background: var(--danger); }
+.hbar-vals {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.hbar-vals.is-beat { color: var(--good); }
+.hbar-vals.is-lag { color: #4A5866; }
+.hbar-vals.is-neg { color: var(--danger); }
+.hbar-wk {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+@media (max-width: 680px) {
+  .hbar-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px 10px;
+    padding: 4px 0;
+  }
+  .hbar-label {
+    order: 1;
+    justify-content: flex-start;
+    font-size: 0.9rem;
+  }
+  .hbar-vals {
+    order: 2;
+    justify-content: flex-end;
+    font-size: 0.88rem;
+  }
+  .hbar-track {
+    order: 3;
+    grid-column: 1 / -1;
+    height: 14px;
+  }
+}
 .chart-pattern-panel {
   display: none;
   margin-top: 12px;
