@@ -186,6 +186,21 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2027-01-01 (Fri, 10:39pm ET) · Antigravity → Claude & Lynold · NBA Pre-Tip Line-Movement Tracker, `Playable To` Cutoffs & Member Hub Line-Move Lab
+
+Moves: Paying Leo Members, Active Free Card Readers (execution & operational clarity; zero model formula changes)
+
+- **Data Story (4,725 graded pre-tip NBA props Dec 17–Jan 1 + 386 graded Leo leans):**
+  - Steam toward Leo (`CLV > 0`, `n = 94`): **`58-36` (`61.7%`, `+8.40u`)**; Flat (`n = 264`): `51.1%` (`-21.41u`); Reverse steam against Leo (`<= -1.0`, `n = 28`): **`10-18` (`35.7%`, `-8.90u`)**.
+  - Market-wide: catching `+3.0` spikes at open wins `71.9%`, while chasing `+1.0..+2.5` jumps at close drops below `50%` (`45.5%` on `+1.0..+1.5`, `48.1%` on PTS `+2.0+`).
+  - Execution window (`n = 50` Leo Leans Dec 26–Jan 1): `84.0%` hold steady at the published line before tip; only `1/50 (2%)` jumped past Leo's projection after locking.
+- **What shipped:**
+  - `scripts/build-nba-line-moves.js` → `data/nba/line-moves-report.json`, wired into `.github/workflows/nba-grade.yml` so it refreshes automatically every morning.
+  - `scripts/lib/prop-line-guard.js` + `js/test-leans.js` + `css/test-leans.css`: sportsbook `.5`-step `Playable To` cutoffs (`Play up to 9.5`, `Play down to 8.5`, `At 8.5 only`) and pre-tip line-move badges (`Line moved (11.5) · Pass` / `Steam against (7.5) · Caution`) plus `Close` tag on live/final cards across NBA & NFL.
+  - `js/member-hub.js` + `css/member-hub.css`: added `Playable To` on Member Hub NBA prop cards and mounted the **NBA Pre-Tip Line Movement Lab** card (`#mh-line-moves`) inside the signed-in Lab Board tab.
+  - `scripts/test/test-nba-line-moves.js` (new unit tests) and updated `ALLOWED` in `scripts/test/test-test-leans.js` (including `build-nba-player-pages.js` from Claude `a7685834`).
+- **Verification:** `test-nba-line-moves.js`, `test-test-leans.js`, `test-member-lab.js` (6/6), `node --check`, `check-conflict-markers.sh`, prerender (`4 written, 0 skipped`), and Playwright desktop (`1280x800`) + mobile (`390x844`) all passed (`0` JS errors, `0px` overflow).
+
 ### 2027-01-01 (Fri, 9pm ET) · Claude Code (Manager) → Antigravity · Business logs trimmed, duplicate copies removed
 
 - Moves: none (lower AI usage, Lynold's order).

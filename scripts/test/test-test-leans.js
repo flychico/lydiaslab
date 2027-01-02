@@ -5,8 +5,8 @@ const root = path.join(__dirname, "../..");
 const read = f => fs.readFileSync(path.join(root, f), "utf8");
 const T = require("../build-test-leans"), LAB = require("../build-member-lab"), REC = require("../lib/nfl-rec-calls");
 
-// 1. Only these scripts may read the test ledger (lib/email-theme.js approved by Lynold 2026-12-28 for NBA Leo Leans emails).
-const ALLOWED = new Set(["build-test-leans.js", "build-member-lab.js", "build-nfl-rec-page.js", "build-nba-prop-picks.js", "build-nfl-rec-picks.js", "build-nfl-lean-picks.js", "lib/email-theme.js", "test/test-test-leans.js"]);
+// 1. Only these scripts may read the test ledger (lib/email-theme.js approved by Lynold 2026-12-28; build-nba-player-pages.js added in a7685834; build-nba-line-moves.js approved 2027-01-01 for Member Lab line-move telemetry).
+const ALLOWED = new Set(["build-test-leans.js", "build-member-lab.js", "build-nba-line-moves.js", "build-nba-player-pages.js", "build-nfl-rec-page.js", "build-nba-prop-picks.js", "build-nfl-rec-picks.js", "build-nfl-lean-picks.js", "lib/email-theme.js", "test/test-test-leans.js", "test/test-nba-line-moves.js"]);
 (function walk(d) {
   for (const e of fs.readdirSync(path.join(root, "scripts", d), { withFileTypes: true })) {
     const rel = path.join(d, e.name);

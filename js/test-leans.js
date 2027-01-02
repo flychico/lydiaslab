@@ -30,11 +30,56 @@
     var t = Date.parse(c.tip_utc);
     return t && Date.now() > t ? { cls: "up", pct: 0, text: "Started, waiting on the result" } : { cls: "up", pct: 0, text: when(c.tip_utc) };
   }
+  function fmtLine(v) { return v == null ? "" : (Number.isInteger(v) ? String(v) : Number(v).toFixed(1).replace(/\.0$/, "")); }
+  function playableTo(side, lineVal, projVal) {
+    var line = Number(lineVal), proj = Number(projVal);
+    if (lineVal == null || projVal == null || !isFinite(line) || !isFinite(proj)) return null;
+    var s = String(side || "").toLowerCase();
+    if (s === "over") {
+      var hi = Math.floor(proj - 0.5001) + 0.5;
+      if (hi < line) hi = line;
+      var lim = +hi.toFixed(1), exact = Math.abs(lim - line) < 0.01;
+      return { line: lim, exactOnly: exact, text: exact ? ("At " + fmtLine(line) + " only") : ("Play up to " + fmtLine(lim)) };
+    }
+    if (s === "under") {
+      var lo = Math.ceil(proj - 0.4999) + 0.5;
+      if (lo > line) lo = line;
+      var limU = +lo.toFixed(1), exactU = Math.abs(limU - line) < 0.01;
+      return { line: limU, exactOnly: exactU, text: exactU ? ("At " + fmtLine(line) + " only") : ("Play down to " + fmtLine(limU)) };
+    }
+    return null;
+  }
+  function lineMoveStatus(c, liveLineVal) {
+    if (!c || c.result) return null;
+    var tipMs = c.tip_utc ? Date.parse(c.tip_utc) : NaN;
+    if (isFinite(tipMs) && Date.now() >= tipMs) return null;
+    var line = Number(c.line), proj = Number(c.proj), live = Number(liveLineVal != null ? liveLineVal : c.close_line);
+    if (c.line == null || (liveLineVal == null && c.close_line == null) || !isFinite(line) || !isFinite(live)) return null;
+    var s = String(c.side || "").toLowerCase();
+    var move = s === "over" ? +(live - line).toFixed(2) : s === "under" ? +(line - live).toFixed(2) : 0;
+    if (Math.abs(move) < 0.01) return null;
+    if (c.proj != null && isFinite(proj) && ((s === "over" && live >= proj) || (s === "under" && live <= proj))) {
+      return { code: "past_proj", tone: "warn", badge: "Line moved (" + fmtLine(live) + ") · Pass", note: "Past Leo's " + fmtLine(proj) + " projection" };
+    }
+    if (move <= -1.0) {
+      return { code: "reverse_steam", tone: "danger", badge: "Steam against (" + fmtLine(live) + ") · Caution", note: "Line moved against Leo before tip" };
+    }
+    if (move >= 0.5) {
+      return { code: "steam_toward", tone: "good", badge: "Steam toward (" + fmtLine(live) + ")", note: "Moved toward Leo inside playable range" };
+    }
+    return null;
+  }
+
   function card(c, lv) {
     var s = status(c, lv), price = c.price == null ? "" : (c.price > 0 ? "+" : "") + c.price;
+    var play = !s.done ? playableTo(c.side, c.line, c.proj) : null;
+    var mv = (!s.done && !s.live) ? lineMoveStatus(c) : null;
+    var closeNote = (s.done || s.live) && c.close_line != null && Number(c.close_line) !== Number(c.line)
+      ? ' &middot; <span class="tl-close">Close ' + esc(fmtLine(Number(c.close_line))) + '</span>' : "";
     return '<article class="tl-card"><div class="tl-row"><b class="tl-name">' + esc(c.player) + '</b><span class="tl-game">' + esc(nick(c.team_name || c.team)) + (c.home ? " vs " : " at ") + esc(nick(c.opp_name || c.opp)) + '</span></div>' +
       '<div class="tl-call">' + (c.side === "over" ? "Over " : "Under ") + esc(c.line) + " " + esc(MARKET[c.market] || "") + ' <span>' + esc(price) + '</span></div>' +
-      '<div class="tl-leo">Leo projects ' + esc(c.proj) + '</div>' +
+      '<div class="tl-leo">Leo projects ' + esc(c.proj) + (play ? ' &middot; <span class="tl-play">' + esc(play.text) + '</span>' : "") + closeNote + '</div>' +
+      (mv ? '<div class="tl-move tl-move-' + mv.tone + '" title="' + esc(mv.note) + '">' + esc(mv.badge) + '</div>' : "") +
       '<div class="tl-bar"><i class="' + s.cls + '" style="width:' + s.pct + '%"></i></div>' +
       '<div class="tl-status ' + s.cls + '">' + esc(s.text) + '</div></article>';
   }
@@ -80,5 +125,5 @@
       token.watch = (sport === "nba" ? L.watchNba : L.watchNflYards)(calls, function (u) { if (state.get(el) === token) draw(el, sport, docs, u.byKey, limit); });
     });
   }
-  window.LeoTestLeans = { mount: mount, status: status };
+  window.LeoTestLeans = { mount: mount, status: status, playableTo: playableTo, lineMoveStatus: lineMoveStatus };
 })();

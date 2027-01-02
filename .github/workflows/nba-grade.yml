@@ -129,6 +129,7 @@ jobs:
           node scripts/audit-nba-prop-shadow.js || true
           node scripts/build-test-leans.js nba --grade-only || true   # test leans, not official calls (Lynold, 2026-12-26)
           node scripts/build-member-lab.js || true   # members' Lab board
+          node scripts/build-nba-line-moves.js || true   # daily pre-tip line-movement report for Member Lab (Lynold, 2027-01-01)
           node scripts/build-nba-props-feed.js || true
           node scripts/build-nba-results-page.js || true
 

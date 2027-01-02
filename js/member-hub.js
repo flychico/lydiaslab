@@ -555,14 +555,16 @@
         const moveTxt = (p.open_line != null && p.line_move != null && p.line_move !== 0)
           ? `Open ${p.open_line} -> ${p.line}`
           : "";
+        const res = gradePropFromBox(p, boxIdx);
+        const playTxt = !res ? mhPlayableTo(p.side, p.line, p.proj) : "";
         const metaLine = [
           `Leo ${Number(p.proj).toFixed(1)}`,
+          playTxt,
           p.l5_avg != null ? `L5 ${Number(p.l5_avg).toFixed(1)}` : "",
           p.l10_avg != null ? `L10 ${Number(p.l10_avg).toFixed(1)}` : "",
           p.l10_hit_pct != null ? `${p.l10_hit_pct}% L10` : "",
           moveTxt
         ].filter(Boolean).join(" · ");
-        const res = gradePropFromBox(p, boxIdx);
 
         return `
           <div class="mh-gb-prop">
@@ -652,14 +654,100 @@
     `;
   }
 
+  function mhPlayableTo(side, lineVal, projVal) {
+    const line = Number(lineVal), proj = Number(projVal);
+    if (lineVal == null || projVal == null || !Number.isFinite(line) || !Number.isFinite(proj)) return "";
+    const fmt = v => Number.isInteger(v) ? String(v) : Number(v).toFixed(1).replace(/\.0$/, "");
+    const s = String(side || "").toLowerCase();
+    if (s === "over") {
+      let hi = Math.floor(proj - 0.5001) + 0.5;
+      if (hi < line) hi = line;
+      const lim = +hi.toFixed(1);
+      return Math.abs(lim - line) < 0.01 ? `At ${fmt(line)} only` : `Play up to ${fmt(lim)}`;
+    }
+    if (s === "under") {
+      let lo = Math.ceil(proj - 0.4999) + 0.5;
+      if (lo > line) lo = line;
+      const lim = +lo.toFixed(1);
+      return Math.abs(lim - line) < 0.01 ? `At ${fmt(line)} only` : `Play down to ${fmt(lim)}`;
+    }
+    return "";
+  }
+
+  function renderLineMovesSection(lm) {
+    if (!lm || !lm.leo_rollups) return "";
+    const r = lm.leo_rollups;
+    const fmtU = u => `${u > 0 ? "+" : ""}${Number(u || 0).toFixed(2)}u`;
+    const barCard = (title, b, tone) => {
+      if (!b) return "";
+      const pct = b.win_pct != null ? b.win_pct : 0;
+      const uColor = b.units > 0 ? "#147A52" : b.units < 0 ? "#A63A2E" : "#64748B";
+      return `
+        <div class="mh-lm-bar-card">
+          <small>${esc(title)}</small>
+          <div class="mh-lm-bar-val">
+            <b>${b.win_pct != null ? esc(b.win_pct + "%") : "-"}</b>
+            <span style="color:${uColor}">${esc(fmtU(b.units))}</span>
+          </div>
+          <div class="mh-lm-track"><div class="mh-lm-fill ${tone}" style="width:${Math.min(100, Math.max(4, pct))}%"></div></div>
+          <div class="mh-lm-meta">${b.won}-${b.lost} (${b.n} leans)</div>
+        </div>
+      `;
+    };
+    const mktRows = (lm.market_open_vs_close || []).map(row => `
+      <tr>
+        <td><b>${esc(row.label)}</b></td>
+        <td class="num">${row.n}</td>
+        <td class="num">${row.over_open_pct != null ? row.over_open_pct + "%" : "-"}</td>
+        <td class="num">${row.over_close_pct != null ? row.over_close_pct + "%" : "-"}</td>
+        <td class="num">${row.under_close_pct != null ? row.under_close_pct + "%" : "-"}</td>
+      </tr>
+    `).join("");
+    const ex = lm.execution_window || {};
+    const rulesHtml = (lm.story && Array.isArray(lm.story.rules) && lm.story.rules.length)
+      ? `<ul class="mh-lm-rules">${lm.story.rules.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+    return `
+      <section class="mh-card mh-lm-card" id="mh-line-moves" aria-label="NBA Pre-Tip Line Movement Lab">
+        <div class="mh-lab-head">
+          <div>
+            <h2 style="margin:0">NBA Pre-Tip Line Movement Lab</h2>
+            <p class="mh-note" style="margin:3px 0 0">${esc(lm.totals.market_props)} market props (${esc(lm.date_range.from)} to ${esc(lm.date_range.to)}) &middot; ${esc(lm.totals.leo_graded_leans)} graded Leo leans &middot; ${ex.stayed_same_pct != null ? esc(ex.stayed_same_pct + "% hold steady in 90-min window") : ""}</p>
+          </div>
+        </div>
+        ${lm.story && lm.story.headline ? `<div class="mh-lm-headline">${esc(lm.story.headline)}</div>` : ""}
+        <div class="mh-lm-bars">
+          ${barCard("Steam toward Leo", r.toward_all, "good")}
+          ${barCard("Flat before tip", r.flat, "")}
+          ${barCard("Steam against Leo", r.against_all, "bad")}
+        </div>
+        ${rulesHtml}
+        <div class="mh-tbl-wrap">
+          <table class="mh-tbl">
+            <thead>
+              <tr>
+                <th>Open to Close Move</th>
+                <th class="num">Props</th>
+                <th class="num">Over @ Open</th>
+                <th class="num">Over @ Close</th>
+                <th class="num">Under @ Close</th>
+              </tr>
+            </thead>
+            <tbody>${mktRows}</tbody>
+          </table>
+        </div>
+      </section>
+    `;
+  }
+
   async function renderDashboard(user, preloadedLab) {
     const v = "?v=" + Date.now();
-    const [labData, nbaFeed, nflBoard, nbaTrends, trendCallsRec] = await Promise.all([
+    const [labData, nbaFeed, nflBoard, nbaTrends, trendCallsRec, lineMovesData] = await Promise.all([
       preloadedLab ? Promise.resolve(preloadedLab) : fetch("/data/member-lab.json" + v, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
       fetch("/data/nba/props-today.json" + v, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
       fetch("/data/nfl/props-workbench.json" + v, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
       fetch("/data/trends/nba-library.json" + v, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch("/data/trends/calls/record.json" + v, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)
+      fetch("/data/trends/calls/record.json" + v, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch("/data/nba/line-moves-report.json" + v, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)
     ]);
 
     const fmtTipEt = iso => {
@@ -1042,7 +1130,7 @@
       const activePanelHtml = activeTab === "sheets"
         ? sheetsPanelHtml
         : activeTab === "lab"
-          ? renderLabBoardSection(labData, labSportFilter)
+          ? (renderLabBoardSection(labData, labSportFilter) + ((labSportFilter === "all" || labSportFilter === "nba") ? renderLineMovesSection(lineMovesData) : ""))
           : activeTab === "trends"
             ? trendsPanelHtml
             : renderGameBreakdownSection(dayAnalysis, dt, selectedGameId, fmtTipEt, fmtDateNice, boxByDate[dt]);
