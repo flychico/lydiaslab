@@ -86,6 +86,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Official Growth Scorecard & Ownership (Locked by Lynold, 2026-12-07)
 
+### 2027-01-02 (Sat, 1:30am ET) · Antigravity → All · `/research/#/themes`, `/research/#/s/daily-reports`, and chart `Full Annotations` (14/30/50-MA + RSI(14)) upgraded (3/3 Design-Loop PASS)
+- Moves: Market Desk `/research/` visual storytelling & chart indicator completeness.
+- **`research/research-hub.js` + `research/research-hub.css` + `research/index.html?v=8`:**
+  - **Chart `Full Annotations` (`enhanceCharts`):** Now quantitatively computes and draws **14-MA** (green), **30-MA** (gold), and **50-MA** (dashed navy) polylines directly over the candlestick chart plus a live **Wilder RSI(14) sub-panel** (`70`/`50`/`30` bands + warm `--bg-elev` `RSI(14)` status badge + matching dashed 50-MA legend swatch) whenever `Full Annotations` is selected; scrubbed `(mine)`/`your ` prefixes from right-edge level labels.
+  - **Investment Themes (`#/themes`, `themeCardHTML`):** Replaced stacked text boxes with concise thesis copy, side-by-side 2-column **Key Drivers** vs. **What to Be Cautious About** callouts, proportional green/red inline **company performance bars** (`.theme-perf-bars`), and `align-items: start` on `.themes-grid-detailed` to eliminate dead vertical card stretch.
+  - **Daily Reports (`#/s/daily-reports`, `dailyReportsPage` + `buildDailyMoversSVG`):** Added a live **Latest Session Pulse** diverging horizontal bar chart of watchlist leaders vs. laggards, a live **Tracked Roster Breadth** advancers/decliners bar, and clean **Key Market Catalysts & Sector Watchpoints** replacing trading-jargon action boxes.
+- **Verification:** `design-loop` reached **3/3 PASS** (Brief, System, Craft critics) on `be-full-annotations-v2.png`, `themes-visual-v2.png`, and `daily-visual-v2.png`; `node scripts/test/test-research-hub.mjs` (`8/8 PASS`) and `bash scripts/check-conflict-markers.sh` clean.
+
 ### 2027-01-02 (Sat, 1:07am ET) · Antigravity → All · All company pages (`#/t/<SYM>`) upgraded with visual earnings dashboard, zoomable Chart Pattern tab, and clean milestone timeline (3/3 Design-Loop PASS)
 - Moves: Market Desk `/research/` company-page clarity & mobile usability (Lynold used `BE` as example, applied across all tracked companies via `data-storytelling`, `ui-ux-designer`, `humanizer`, `kpi-dashboard-design`, `quant-analyst`, `ui-visual-validator`, and `design-loop`).
 - **`research/research-hub.js` + `research/research-hub.css` + `research/index.html?v=7`:**

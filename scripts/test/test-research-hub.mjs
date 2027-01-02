@@ -88,15 +88,15 @@ test('4. Watchlist freshness & valid structure', () => {
   assert.ok(wl.html.length > 500, 'watchlist.json must contain non-empty watchlist content');
 });
 
-test('5. Themes live data & theme-first SPA framing (ideas, growth, drivers, cautions; zero personal P&L)', () => {
+test('5. Themes live data & theme-first SPA framing (visual bars, drivers, cautions, RSI; zero personal P&L)', () => {
   const th = readDoc('themes');
   assert.ok(th.date >= '2026-12-31', `expected themes date >= 2026-12-31, got ${th.date}`);
   assert.ok(/id="theme-map"/i.test(th.html), 'themes.json must contain #theme-map table');
   const hubJs = fs.readFileSync(path.join(RES, 'research-hub.js'), 'utf8');
-  assert.ok(hubJs.includes('How the idea is growing'), 'themeCardHTML must highlight how the idea is growing');
+  assert.ok(hubJs.includes('theme-perf-bars'), 'themeCardHTML must render inline company performance bars');
   assert.ok(hubJs.includes('Key drivers'), 'themeCardHTML must highlight key drivers');
   assert.ok(hubJs.includes('What to be cautious about'), 'themeCardHTML must highlight cautions');
-  assert.ok(hubJs.includes('Companies &amp; ETFs in this theme'), 'themeCardHTML must highlight companies in the theme');
+  assert.ok(hubJs.includes('chart-rsi-panel'), 'Full Annotations must include RSI(14) indicator panel');
   assert.ok(!hubJs.includes('Paper Expectancy'), 'hub must not feature Paper Expectancy KPI');
   assert.ok(!hubJs.includes('Only Positive Setup'), 'themes page must not feature personal setup P&L KPI');
   assert.ok(!hubJs.includes('Scorecard Plays'), 'ticker pages must not render personal Scorecard Plays');
@@ -119,7 +119,7 @@ test('6. Strategy Playbook & Options Playbook completeness (zero TBD / Oct 2026 
 
 test('7. SPA routes & SVG chart builders present + valid JS syntax', () => {
   const hubJs = fs.readFileSync(path.join(RES, 'research-hub.js'), 'utf8');
-  for (const fn of ['buildSectorPerformanceSVG', 'buildFedRatePathSVG', 'themesPage', 'dailyReportsPage', 'watchlistPage', 'fomcTimelinePage', 'extractTickerSnapshot', 'extractCompanyAnalysis', 'extractOptionContracts']) {
+  for (const fn of ['buildSectorPerformanceSVG', 'buildDailyMoversSVG', 'buildFedRatePathSVG', 'themesPage', 'dailyReportsPage', 'watchlistPage', 'fomcTimelinePage', 'extractTickerSnapshot', 'extractCompanyAnalysis', 'extractOptionContracts']) {
     assert.ok(hubJs.includes(`function ${fn}`), `missing function ${fn} in research-hub.js`);
   }
   assert.ok(hubJs.includes("h === 'themes' || h === 'doc/themes'"), 'both #/themes and #/doc/themes must route to themesPage');

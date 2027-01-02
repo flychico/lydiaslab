@@ -325,12 +325,32 @@
         </details>`
       : '';
 
-    const companyPills = th.tickers.map((t) => {
-      const mv = th.companyMoves && th.companyMoves.get(t);
-      const isUp = mv && mv.startsWith('+');
-      const mvHTML = mv ? `<span class="tk-chg ${isUp ? 'is-up' : 'is-dn'}">${escH(mv)}</span>` : '';
-      return `<a class="tk-pill tk-pill-perf" href="#/t/${t}"><span>${t}</span>${mvHTML}</a>`;
-    }).join('');
+    const movedRows = th.tickers
+      .map((t) => {
+        const raw = th.companyMoves && th.companyMoves.get(t);
+        if (!raw) return null;
+        const num = parseFloat(raw.replace('−', '-').replace('%', ''));
+        return Number.isFinite(num) ? { tk: t, raw, num } : null;
+      })
+      .filter(Boolean)
+      .sort((a, b) => b.num - a.num);
+    const maxAbs = movedRows.length ? Math.max(2, ...movedRows.map((r) => Math.abs(r.num))) : 10;
+    const perfBarsHTML = movedRows.length
+      ? `<div class="theme-perf-bars" aria-label="Company recent performance">
+          ${movedRows.map((r) => {
+            const pctW = Math.max(12, Math.min(100, (Math.abs(r.num) / maxAbs) * 100)).toFixed(0);
+            const cls = r.num >= 0 ? 'is-up' : 'is-dn';
+            return `<a class="theme-pb-row" href="#/t/${r.tk}">
+              <span class="theme-pb-tk">${r.tk}</span>
+              <span class="theme-pb-track"><span class="theme-pb-fill ${cls}" style="width:${pctW}%"></span></span>
+              <span class="theme-pb-val ${cls}">${escH(r.raw)}</span>
+            </a>`;
+          }).join('')}
+        </div>`
+      : '';
+
+    const otherTickers = th.tickers.filter((t) => !(th.companyMoves && th.companyMoves.has(t)));
+    const companyPills = (movedRows.length ? otherTickers : th.tickers).map((t) => `<a class="tk-pill" href="#/t/${t}">${t}</a>`).join('');
 
     return `<article class="theme-card theme-card-light">
       <div class="theme-card-top">
@@ -341,24 +361,15 @@
         <span style="font-size:.74rem;opacity:.75;font-variant-numeric:tabular-nums">${escH(th.latestDate)}</span>
       </div>
       <h3 class="theme-title">${escH(th.name)}</h3>
-      <div class="theme-block">
-        <strong>How the idea is growing</strong>
-        ${escH(th.growth)}
-        ${th.latestNote ? `<div style="margin-top:5px;font-size:.8rem;color:var(--text-dim)"><em>Latest (${escH(th.latestDate)}):</em> ${escH(th.latestNote)}</div>` : ''}
-      </div>
-      <div class="theme-block theme-block-drivers">
-        <strong>Key drivers</strong>
-        ${escH(th.drivers)}
-      </div>
-      <div class="theme-block theme-block-caution">
-        <strong>What to be cautious about</strong>
-        ${escH(th.cautions)}
+      <p class="theme-catalyst" style="color:var(--text);margin-bottom:8px;flex:none">${escH(th.growth)}</p>
+      <div class="earn-split-notes" style="margin-bottom:10px">
+        <div class="earn-note-box is-driver"><strong>Key drivers</strong>${escH(th.drivers)}</div>
+        <div class="earn-note-box is-risk"><strong>What to be cautious about</strong>${escH(th.cautions)}</div>
       </div>
       <div class="theme-co-section">
         <span class="theme-co-lbl">Companies &amp; ETFs in this theme (recent move)</span>
-        <div class="theme-tickers" style="margin-top:0;padding-top:0;border-top:0">
-          ${companyPills}
-        </div>
+        ${perfBarsHTML}
+        ${companyPills ? `<div class="theme-tickers" style="margin-top:6px;padding-top:0;border-top:0">${companyPills}</div>` : ''}
       </div>
       ${histHTML}
     </article>`;
@@ -747,12 +758,84 @@
     window.scrollTo(0, 0);
   }
 
-  function dailyReportsPage() {
+  function buildDailyMoversSVG(movers) {
+    const W = 820, rowH = 26, gap = 8, padL = 132, padR = 132, padT = 26, padB = 30;
+    const H = padT + movers.length * (rowH + gap) + padB;
+    const maxAbs = Math.max(3, ...movers.map((m) => Math.abs(m.day)));
+    const bound = Math.ceil(maxAbs + 0.8);
+    const xOf = (v) => padL + ((v + bound) / (2 * bound)) * (W - padL - padR);
+    const x0 = xOf(0);
+    const step = bound <= 4 ? 2 : bound <= 8 ? 3 : 5;
+    const ticks = [-step * 2, -step, 0, step, step * 2].filter((t) => Math.abs(t) <= bound);
+
+    const grid = ticks.map((t) => {
+      const x = xOf(t).toFixed(1);
+      const isZero = t === 0;
+      return `<line x1="${x}" y1="${padT - 8}" x2="${x}" y2="${H - padB}" stroke="${isZero ? '#1A2535' : '#DED4C2'}" stroke-width="${isZero ? '1.5' : '1'}" ${isZero ? '' : 'stroke-dasharray="3 3"'}/>` +
+        `<text x="${x}" y="${H - 10}" text-anchor="middle" fill="#675D4F" font-family="Onest, sans-serif" font-size="10.5">${t > 0 ? '+' + t + '%' : t + '%'}</text>`;
+    }).join('');
+
+    const bars = movers.map((m, i) => {
+      const y = padT + i * (rowH + gap);
+      const xVal = xOf(m.day);
+      const bx = Math.min(x0, xVal).toFixed(1);
+      const bw = Math.max(4, Math.abs(xVal - x0)).toFixed(1);
+      const fill = m.day >= 0 ? '#1F6F54' : '#9E2A2B';
+      const valStr = (m.day >= 0 ? '+' : '−') + Math.abs(m.day).toFixed(1) + '%';
+      const lblX = m.day >= 0 ? (xVal + 8).toFixed(1) : (xVal - 8).toFixed(1);
+      const anchor = m.day >= 0 ? 'start' : 'end';
+      return `<text x="${padL - 12}" y="${(y + 16.5).toFixed(1)}" text-anchor="end" fill="#1A2535" font-family="Onest, sans-serif" font-size="12" font-weight="700">${escH(m.tk)} <tspan fill="#675D4F" font-weight="500" font-size="10.5">${escH(m.close)}</tspan></text>` +
+        `<rect x="${bx}" y="${y + 3}" width="${bw}" height="${rowH - 6}" rx="4" fill="${fill}" opacity="0.9"/>` +
+        `<text x="${lblX}" y="${(y + 16.5).toFixed(1)}" text-anchor="${anchor}" fill="${fill}" font-family="Onest, sans-serif" font-size="11" font-weight="700">${valStr}</text>`;
+    }).join('');
+
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Latest Session Watchlist Movers" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="${W}" height="${H}" fill="#FDFBF7"/>
+      ${grid}
+      ${bars}
+    </svg>`;
+  }
+
+  async function dailyReportsPage() {
     markNav('daily-reports');
     const daily = bySection('Daily Reports');
     const weekly = bySection('Weekly Reports').filter((x) => /weekly coaching/i.test(x.title));
     let chip = 'all';
     let q = '';
+
+    // Parse live watchlist movers & breadth from the newest Daily Debrief
+    let movers = [];
+    let upCount = 0, dnCount = 0, flatCount = 0;
+    const latest = daily[0];
+    if (latest) {
+      try {
+        const ld = await getDoc(latest.id);
+        const dom = new DOMParser().parseFromString(ld.html, 'text/html');
+        for (const tbl of dom.querySelectorAll('table')) {
+          const ths = [...tbl.querySelectorAll('thead th')].map((th) => th.textContent.trim().toLowerCase());
+          const iTk = ths.findIndex((h) => h === 'ticker' || h === 'name');
+          const iClose = ths.indexOf('close');
+          const iDay = ths.indexOf('day');
+          if (iTk === -1 || iClose === -1 || iDay === -1) continue;
+          const rows = [];
+          tbl.querySelectorAll('tbody tr').forEach((tr) => {
+            const tds = [...tr.querySelectorAll('td')].map((td) => td.textContent.replace(/\s+/g, ' ').trim());
+            const tk = (tds[iTk] || '').toUpperCase();
+            const dNum = parseFloat((tds[iDay] || '').replace(/[−–]/g, '-').replace('%', ''));
+            if (!tk || !Number.isFinite(dNum)) return;
+            if (dNum > 0.05) upCount++; else if (dNum < -0.05) dnCount++; else flatCount++;
+            rows.push({ tk, close: tds[iClose] || '', day: dNum });
+          });
+          if (rows.length >= 6) {
+            rows.sort((a, b) => b.day - a.day);
+            const topUp = rows.slice(0, 4);
+            const topDn = rows.slice(-5).reverse();
+            movers = [...topUp, ...topDn.filter((r) => !topUp.some((u) => u.tk === r.tk))];
+            break;
+          }
+        }
+      } catch {}
+    }
 
     const isFedRegime = (x) => /fed|fomc|minutes|hike|cpi|jobs|export|iran|oil|200-day|chop|rates/i.test(x.title + ' ' + (x.summary || ''));
     const isStyled = (x) => (x.date || '') >= '2026-11-02';
@@ -786,14 +869,42 @@
             <div class="list">${items.map((x) => rowHTML(x, chip === 'weekly')).join('')}</div>`).join('')
         : '<p class="empty">No reports match that filter. Clear the search or switch filter chips.</p>';
 
-      const latest = daily[0];
+      const totalBreadth = upCount + dnCount + flatCount;
+      const upPct = totalBreadth ? ((upCount / totalBreadth) * 100).toFixed(1) : '0';
+      const dnPct = totalBreadth ? ((dnCount / totalBreadth) * 100).toFixed(1) : '0';
+      const moversCardHTML = movers.length ? `
+        <section class="ds-svg-card">
+          <div class="ds-svg-head">
+            <div>
+              <h2 class="ds-svg-title">Latest session pulse (${latest ? fmt(latest.date) : ''}): top leaders vs. laggards across the watchlist</h2>
+              <p class="ds-svg-sub">Daily % change across tracked companies from the latest market debrief. Click any ticker below to open its full company analysis and chart.</p>
+            </div>
+          </div>
+          <div class="ds-svg-wrap">${buildDailyMoversSVG(movers)}</div>
+          ${totalBreadth ? `<div class="daily-breadth-wrap">
+            <div class="daily-breadth-top">
+              <span style="color:var(--good)">Advancers: ${upCount} (${upPct}%)</span>
+              <span>Tracked Roster Breadth (${totalBreadth} names)</span>
+              <span style="color:var(--danger)">Decliners: ${dnCount} (${dnPct}%)</span>
+            </div>
+            <div class="earn-bar-track">
+              <span class="earn-bar-seg is-new" style="width:${upPct}%"></span>
+              <span class="earn-bar-seg is-rest" style="width:${Math.max(0, 100 - Number(upPct) - Number(dnPct)).toFixed(1)}%"></span>
+              <span class="earn-bar-seg is-risk1" style="width:${dnPct}%"></span>
+            </div>
+          </div>` : ''}
+          <div class="ds-svg-foot">
+            <span>Source: Daily Market Debrief (${latest ? fmt(latest.date) : ''}) · Tracked watchlist leaders &amp; laggards</span>
+            ${latest ? `<a href="#/doc/${latest.id}">Open full session debrief →</a>` : ''}
+          </div>
+        </section>` : '';
 
       $('#view').innerHTML = `
         <section class="ds-hero">
           <div class="ds-hero-in">
             <span class="kicker kicker-light">Daily Reports Hub · ${daily.length} Sessions Logged (Oct 21 – Dec 31, 2026)</span>
             <h1 class="hero-h1">SPX 7,265.61 below its 200-day in a Fed-hiking Chop</h1>
-            <p class="hero-summary">Every session debrief stays intact as a dated market record. Use the market snapshot and watchpoints below to track macro shifts, sector leadership, and key catalysts.</p>
+            <p class="hero-summary">Every session debrief stays intact as a dated market record. Track daily breadth, sector movers, and the key catalysts driving companies into January 2027.</p>
             <div class="ds-hero-actions">
               ${latest ? `<a class="ds-btn-primary" href="#/doc/${latest.id}">Open Latest Debrief (${fmt(latest.date)}) →</a>` : ''}
               <a class="ds-btn-ghost" href="#/themes">Investment Themes</a>
@@ -804,28 +915,30 @@
         <div class="sub-wrap">
           <div class="ds-kpi-strip">
             <div class="ds-kpi"><span class="ds-kpi-lbl">Market Regime</span><span class="ds-kpi-val is-warn">CHOP</span><span class="ds-kpi-sub">SPX 7,265.61 vs 200d 7,404.78</span></div>
-            <div class="ds-kpi"><span class="ds-kpi-lbl">VIX &amp; Rates</span><span class="ds-kpi-val">17.69 · 4.99%</span><span class="ds-kpi-sub">2Y ~4.99% · 10Y ~5.21% · Fed 4.00–4.25%</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">VIX &amp; Rates</span><span class="ds-kpi-val">17.69 · 4.99%</span><span class="ds-kpi-sub">2Y 4.99% · 10Y 5.21% · <span style="white-space:nowrap">Fed 4.00–4.25%</span></span></div>
             <div class="ds-kpi"><span class="ds-kpi-lbl">2026 Sector Leader</span><span class="ds-kpi-val is-good">XLE +44.1%</span><span class="ds-kpi-sub">Energy led · XLV +18.0% · SPX +6.1%</span></div>
             <div class="ds-kpi"><span class="ds-kpi-lbl">Next Catalysts</span><span class="ds-kpi-val">Jan 1 · 8 · 27</span><span class="ds-kpi-sub">Export Law · Jobs · FOMC (~87% hike)</span></div>
           </div>
 
-          <section class="ds-action-box" aria-label="Pre-committed If/Then action box">
+          ${moversCardHTML}
+
+          <section class="ds-action-box" aria-label="Key market watchpoints">
             <div class="ds-action-head">
-              <h2 class="ds-action-title">Pre-Committed If/Then Action Box (Entering Jan 2027)</h2>
-              <a class="sec-link" href="#/doc/strategy-playbook">Full 7-Pillar Playbook →</a>
+              <h2 class="ds-action-title">Key Market Catalysts &amp; Sector Watchpoints (Entering Jan 2027)</h2>
+              <a class="sec-link" href="#/themes">Explore all 11 themes →</a>
             </div>
             <div class="ds-action-grid">
               <div class="ds-action-item">
-                <strong>Rates / Small Caps (<a href="#/t/IWM">IWM</a>)</strong>
-                Broke Dec 22–29 floor ($264.57) on Fed minutes. In Chop, use vertical put debit spreads and enforce the 7–10 day time stop + Target 1 booking.
+                <strong>Rates &amp; Small Caps (<a href="#/t/IWM">IWM</a> · <a href="#/t/TLT">TLT</a>)</strong>
+                Higher yields after hawkish FOMC minutes pushed IWM ($259.94) below its December floor and TLT ($77.79) to its lowest close since October.
               </div>
               <div class="ds-action-item">
-                <strong>Software Breakout (<a href="#/t/PLTR">PLTR</a>)</strong>
-                Dec 31 open above $212.94 lacked volume and closed $210.54 under Fib 2.0 ($211.87). Wait for a confirmed 15-min close over $212.94 with volume.
+                <strong>Software &amp; Energy Leaders (<a href="#/t/PLTR">PLTR</a> · <a href="#/t/XOM">XOM</a>)</strong>
+                XOM ($163.73) closed at session highs as Brent topped $90; PLTR ($210.54) tested new highs before fading slightly on light holiday volume.
               </div>
               <div class="ds-action-item">
-                <strong>Focus Events (<a href="#/t/NVDA">NVDA</a> · <a href="#/t/ANT">ANT</a>)</strong>
-                NVDA sits in its 10-day box ($133.61–145.93) ahead of the Jan 1 export law; ANT ($144.70) faces its Jan 5 lock-up expiry (up to 303M shares). No overnight holds into binary events.
+                <strong>January Event Calendar (<a href="#/t/NVDA">NVDA</a> · <a href="#/t/ANT">ANT</a>)</strong>
+                NVDA ($134.85) holds its 10-day box as the Jan 1 chip export law begins; ANT ($144.70) faces a 303M-share insider lock-up expiry on Jan 5.
               </div>
             </div>
           </section>
@@ -1478,8 +1591,70 @@
         const y = Number(r.getAttribute('y') || 0);
         const h = Number(r.getAttribute('height') || 0);
         const wk = wickMap.get(Math.round(x)) || { hiY: y, loY: y + h };
-        return { x, hiY: Math.min(y, wk.hiY), loY: Math.max(y + h, wk.loY), midY: y + h / 2, isUp: r.classList.contains('c-up') };
+        const isUp = r.classList.contains('c-up');
+        return { x, hiY: Math.min(y, wk.hiY), loY: Math.max(y + h, wk.loY), midY: y + h / 2, closeY: isUp ? y : y + h, isUp };
       }).sort((a, b) => a.x - b.x);
+
+      // Compute 14/30/50-day Moving Averages & Wilder's RSI(14) directly from candle geometry for Full Annotations
+      let rsiSeries = [];
+      let latestRsi = null;
+      const hasFullIndicators = candles.length >= 16;
+      if (hasFullIndicators) {
+        const NS = 'http://www.w3.org/2000/svg';
+        const fg = document.createElementNS(NS, 'g');
+        fg.setAttribute('class', 'chart-full-indicators');
+        const addSMA = (period, stroke, width, dash) => {
+          if (candles.length < period) return;
+          const pts = [];
+          let sum = 0;
+          for (let i = 0; i < candles.length; i++) {
+            sum += candles[i].closeY;
+            if (i >= period) sum -= candles[i - period].closeY;
+            if (i >= period - 1) pts.push(`${candles[i].x.toFixed(1)},${(sum / period).toFixed(1)}`);
+          }
+          if (pts.length >= 2) {
+            const pl = document.createElementNS(NS, 'polyline');
+            pl.setAttribute('points', pts.join(' '));
+            pl.setAttribute('fill', 'none');
+            pl.setAttribute('stroke', stroke);
+            pl.setAttribute('stroke-width', width);
+            if (dash) pl.setAttribute('stroke-dasharray', dash);
+            pl.setAttribute('opacity', '0.92');
+            fg.appendChild(pl);
+          }
+        };
+        // Only draw computed MAs when source SVG lacks them, or layer cleanly in Full Annotations
+        const existingPolys = svg.querySelectorAll('polyline.chart-ma-soft').length;
+        if (existingPolys === 0) {
+          addSMA(14, '#1F6F54', '1.8', '');
+          addSMA(30, '#C9A84C', '1.9', '');
+          addSMA(50, '#1A2535', '2.0', '5 3');
+        }
+        svg.appendChild(fg);
+
+        // Compute Wilder's RSI(14) (invert Y because lower SVG Y = higher price)
+        const period = 14;
+        let avgGain = 0, avgLoss = 0;
+        for (let i = 1; i <= period && i < candles.length; i++) {
+          const diff = -(candles[i].closeY - candles[i - 1].closeY);
+          if (diff > 0) avgGain += diff; else avgLoss += -diff;
+        }
+        avgGain /= period;
+        avgLoss /= period;
+        const calcRsi = (g, l) => l === 0 ? 100 : 100 - (100 / (1 + g / l));
+        if (candles.length > period) {
+          rsiSeries.push({ x: candles[period].x, val: calcRsi(avgGain, avgLoss) });
+          for (let i = period + 1; i < candles.length; i++) {
+            const diff = -(candles[i].closeY - candles[i - 1].closeY);
+            const g = diff > 0 ? diff : 0;
+            const l = diff < 0 ? -diff : 0;
+            avgGain = (avgGain * (period - 1) + g) / period;
+            avgLoss = (avgLoss * (period - 1) + l) / period;
+            rsiSeries.push({ x: candles[i].x, val: calcRsi(avgGain, avgLoss) });
+          }
+          latestRsi = Math.round(rsiSeries[rsiSeries.length - 1].val);
+        }
+      }
 
       // Quantitative chart-pattern detector (SVG Y decreases as price increases)
       function detectChartPattern(cs, lvls) {
@@ -1619,17 +1794,17 @@
       }
 
       const origVB = (svg.getAttribute('viewBox') || '0 0 760 400').split(/\s+/).map(Number);
-      // Scrub personal "your " phrasing from right-edge level labels & store original x coords for clean zoom repositioning
+      // Scrub personal "your " / "(mine)" phrasing from right-edge level labels & store original x coords
       rTexts.forEach((tx) => {
         tx.dataset.origX = tx.getAttribute('x') || '616';
         tx.childNodes.forEach((nd) => {
-          if (nd.nodeType === 3 && /\byour\s+/i.test(nd.nodeValue)) {
-            nd.nodeValue = nd.nodeValue.replace(/\byour\s+/gi, '');
+          if (nd.nodeType === 3 && /\byour\s+|\(mine\)/i.test(nd.nodeValue)) {
+            nd.nodeValue = nd.nodeValue.replace(/\byour\s+/gi, '').replace(/\s*\(mine\)/gi, '');
           }
         });
       });
       levelPairs.forEach((lv) => {
-        lv.label = lv.label.replace(/\byour\s+/gi, '').trim();
+        lv.label = lv.label.replace(/\byour\s+/gi, '').replace(/\s*\(mine\)/gi, '').trim();
         if (lv.line) lv.line.dataset.origX2 = lv.line.getAttribute('x2') || '610';
       });
 
@@ -1693,7 +1868,7 @@
           <div class="chart-controls" role="group" aria-label="Chart view mode">
             <button type="button" class="chart-btn on" data-mode="clean">Clean View</button>
             ${pattern ? `<button type="button" class="chart-btn" data-mode="pattern">Chart Pattern</button>` : ''}
-            ${noiseCount > 0 ? `<button type="button" class="chart-btn" data-mode="full">Full Annotations</button>` : ''}
+            ${(noiseCount > 0 || hasFullIndicators) ? `<button type="button" class="chart-btn" data-mode="full">Full Annotations</button>` : ''}
           </div>
         </div>`;
       fig.insertBefore(hd, plot);
@@ -1713,9 +1888,43 @@
           const mode = btn.dataset.mode;
           fig.classList.toggle('chart-clean', mode === 'clean');
           fig.classList.toggle('chart-pattern-on', mode === 'pattern');
+          fig.classList.toggle('chart-full-on', mode === 'full');
           hd.querySelectorAll('.chart-btn').forEach((b) => b.classList.toggle('on', b === btn));
         };
       });
+
+      if (rsiSeries.length >= 4) {
+        const RW = 760, RH = 92, rPadL = 12, rPadR = 44, rPadT = 10, rPadB = 12;
+        const rxMin = rsiSeries[0].x, rxMax = Math.max(rxMin + 10, rsiSeries[rsiSeries.length - 1].x);
+        const rxOf = (x) => rPadL + ((x - rxMin) / (rxMax - rxMin)) * (RW - rPadL - rPadR);
+        const ryOf = (v) => rPadT + ((100 - v) / 100) * (RH - rPadT - rPadB);
+        const rPts = rsiSeries.map((p) => `${rxOf(p.x).toFixed(1)},${ryOf(p.val).toFixed(1)}`).join(' ');
+        const rsiCls = latestRsi >= 70 ? 'is-ob' : latestRsi <= 30 ? 'is-os' : 'is-mid';
+        const rsiState = latestRsi >= 70 ? 'Overbought' : latestRsi <= 30 ? 'Oversold' : 'Neutral';
+        const rsiEl = document.createElement('div');
+        rsiEl.className = 'chart-rsi-panel';
+        rsiEl.innerHTML = `<div class="chart-ind-legend">
+            <div class="chart-ind-items">
+              <span class="chart-ind-item"><span class="chart-ind-swatch" style="background:#1F6F54"></span>14-MA</span>
+              <span class="chart-ind-item"><span class="chart-ind-swatch" style="background:#C9A84C"></span>30-MA</span>
+              <span class="chart-ind-item"><span class="chart-ind-swatch" style="background:transparent;border-top:2.5px dashed #1A2535;height:0"></span>50-MA</span>
+            </div>
+            <span class="chart-rsi-badge ${rsiCls}">RSI(14): ${latestRsi} · ${rsiState}</span>
+          </div>
+          <svg viewBox="0 0 ${RW} ${RH}" role="img" aria-label="14-day Relative Strength Index" xmlns="http://www.w3.org/2000/svg">
+            <rect x="${rPadL}" y="${ryOf(100).toFixed(1)}" width="${RW - rPadL - rPadR}" height="${(ryOf(70) - ryOf(100)).toFixed(1)}" fill="rgba(158,42,43,0.08)"/>
+            <rect x="${rPadL}" y="${ryOf(30).toFixed(1)}" width="${RW - rPadL - rPadR}" height="${(ryOf(0) - ryOf(30)).toFixed(1)}" fill="rgba(31,111,84,0.08)"/>
+            <line x1="${rPadL}" y1="${ryOf(70).toFixed(1)}" x2="${RW - rPadR}" y2="${ryOf(70).toFixed(1)}" stroke="#9E2A2B" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="${rPadL}" y1="${ryOf(50).toFixed(1)}" x2="${RW - rPadR}" y2="${ryOf(50).toFixed(1)}" stroke="#DED4C2" stroke-width="1"/>
+            <line x1="${rPadL}" y1="${ryOf(30).toFixed(1)}" x2="${RW - rPadR}" y2="${ryOf(30).toFixed(1)}" stroke="#1F6F54" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="${RW - rPadR + 6}" y="${(ryOf(70) + 3.5).toFixed(1)}" fill="#9E2A2B" font-family="Onest, sans-serif" font-size="10" font-weight="700">70</text>
+            <text x="${RW - rPadR + 6}" y="${(ryOf(50) + 3.5).toFixed(1)}" fill="#675D4F" font-family="Onest, sans-serif" font-size="9.5">50</text>
+            <text x="${RW - rPadR + 6}" y="${(ryOf(30) + 3.5).toFixed(1)}" fill="#1F6F54" font-family="Onest, sans-serif" font-size="10" font-weight="700">30</text>
+            <polyline points="${rPts}" fill="none" stroke="#1A2535" stroke-width="2"/>
+            <circle cx="${rxOf(rsiSeries[rsiSeries.length - 1].x).toFixed(1)}" cy="${ryOf(rsiSeries[rsiSeries.length - 1].val).toFixed(1)}" r="3.8" fill="#C9A84C" stroke="#141D29" stroke-width="1.2"/>
+          </svg>`;
+        fig.appendChild(rsiEl);
+      }
 
       if (pattern) {
         const patEl = document.createElement('div');

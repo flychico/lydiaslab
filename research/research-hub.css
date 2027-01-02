@@ -1508,6 +1508,7 @@ mark { background: rgba(201, 168, 76, 0.32); color: inherit; padding: 0 2px; bor
 .themes-grid-detailed {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
+  align-items: start;
 }
 .themes-grid-detailed.is-single {
   grid-template-columns: minmax(0, 1fr);
@@ -1917,9 +1918,131 @@ mark { background: rgba(201, 168, 76, 0.32); color: inherit; padding: 0 2px; bor
 figure.chart:not(.chart-pattern-on) .chart-pattern-overlay {
   display: none;
 }
+figure.chart:not(.chart-full-on) .chart-full-indicators {
+  display: none;
+}
 figure.chart.chart-pattern-on .chart-noise,
 figure.chart.chart-pattern-on .chart-ma-soft {
   display: none;
+}
+.chart-rsi-panel {
+  display: none;
+  margin-top: 10px;
+  padding: 12px 16px 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+figure.chart.chart-full-on .chart-rsi-panel {
+  display: block;
+}
+.chart-ind-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+  font-size: 0.74rem;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+.chart-ind-items {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.chart-ind-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  color: var(--accent2);
+}
+.chart-ind-swatch {
+  width: 14px;
+  height: 2.5px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.chart-rsi-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.chart-rsi-badge.is-ob { background: rgba(158, 42, 43, 0.14); color: var(--danger); }
+.chart-rsi-badge.is-os { background: rgba(31, 111, 84, 0.14); color: var(--good); }
+.chart-rsi-badge.is-mid { background: var(--bg-elev); color: var(--accent2); }
+.chart-rsi-panel svg {
+  width: 100%;
+  height: auto;
+  min-height: 76px;
+  max-height: 104px;
+  display: block;
+}
+
+/* ── Theme Card Inline Company Performance Bars ── */
+.theme-perf-bars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 14px;
+  margin: 8px 0 10px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.theme-pb-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 46px;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.theme-pb-row:hover .theme-pb-tk { color: var(--gold-deep); text-decoration: underline; }
+.theme-pb-tk {
+  font-weight: 800;
+  color: var(--accent2);
+}
+.theme-pb-track {
+  display: block;
+  height: 7px;
+  background: #E8E0D1;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.theme-pb-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+.theme-pb-fill.is-up { background: var(--good); }
+.theme-pb-fill.is-dn { background: var(--danger); }
+.theme-pb-val {
+  text-align: right;
+  font-weight: 800;
+}
+.theme-pb-val.is-up { color: var(--good); }
+.theme-pb-val.is-dn { color: var(--danger); }
+
+.daily-breadth-wrap {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.daily-breadth-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent2);
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
 }
 .chart-pattern-panel {
   display: none;
