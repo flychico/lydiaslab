@@ -1024,8 +1024,11 @@
     const rawChartTxt = (chartNodes.map((n) => n.textContent.replace(/\s+/g, ' ').trim()).join(' ') || map.chart)
       .replace(/these\s+lines\s+are\s+mine,\s*not\s+yours:\s*/gi, 'Key levels: ')
       .replace(/these\s+are\s+my\s+lines[^:]*:\s*/gi, 'Key levels: ')
-      .replace(/\byour\s+/gi, '')
-      .replace(/\bmy\s+/gi, '');
+      .replace(/these\s+are\s+(?:your\s+)?own\s+/gi, 'Key ')
+      .replace(/\byour\s+own\s+/gi, 'the ')
+      .replace(/\bmy\s+own\s+/gi, 'the ')
+      .replace(/\byour\s+/gi, 'the ')
+      .replace(/\bmy\s+/gi, 'the ');
     const chartRead = capFirst(cleanSummary(rawChartTxt, 210));
     const changeRead = capFirst(cleanSummary(
       changeNodes.map((n) => n.textContent.replace(/\s+/g, ' ').trim()).join(' '),
@@ -2462,6 +2465,24 @@
     let latestBrief = null;
     let companyWatch = null;
 
+    const cleanBriefHtml = (html) => html
+      .replace(/\bYour\s+(rungs|ladder|1\.\d+|0\.\d+|2\.\d+|fib)/g, 'The $1')
+      .replace(/\byour\s+(rungs|ladder|1\.\d+|0\.\d+|2\.\d+|fib)/gi, 'the $1');
+
+    const startsOtherTicker = (node) => {
+      if (!node || node.tagName !== 'P') return false;
+      const raw = node.textContent.replace(/\s+/g, ' ').trim();
+      const lead = raw.match(/^([A-Z]{2,5})\s+\$[\d,.]+/);
+      if (lead && lead[1] !== sym) return true;
+      const firstStrong = node.querySelector('strong:first-child');
+      if (firstStrong) {
+        const st = firstStrong.textContent.replace(/\s+/g, ' ').trim();
+        const m = st.match(/^([A-Z]{2,5})(?:\s+\$|\s+and\s+[A-Z]{2,5}|\s*[:(—–-])/);
+        if (m && m[1] !== sym) return true;
+      }
+      return false;
+    };
+
     for (const [x, , d] of reports.slice(0, 20)) {
       if (latestBrief && companyWatch) break;
       const b = parse(d.html);
@@ -2471,11 +2492,12 @@
         if (!latestBrief && new RegExp('^' + sym + '\\s+\\$', 'i').test(txt)) {
           let n = h4.nextElementSibling, htmlBuf = '';
           while (n && !/^H[1-4]$/.test(n.tagName)) {
-            if (n.tagName !== 'FIGURE' && n.tagName !== 'SVG') htmlBuf += n.outerHTML;
+            if (startsOtherTicker(n)) break;
+            if (n.tagName !== 'FIGURE' && n.tagName !== 'SVG' && n.tagName !== 'TABLE') htmlBuf += n.outerHTML;
             n = n.nextElementSibling;
           }
           if (htmlBuf.trim()) {
-            latestBrief = { date: x.date, docId: x.id, docTitle: cleanTitle(x.title), heading: txt.replace(new RegExp('\\s*' + sym + '$'), '').trim(), html: htmlBuf };
+            latestBrief = { date: x.date, docId: x.id, docTitle: cleanTitle(x.title), heading: txt.replace(new RegExp('\\s*' + sym + '$'), '').trim(), html: cleanBriefHtml(htmlBuf) };
           }
         }
         // Company watch block: "NVDA and ANT: company watch"
@@ -2485,12 +2507,25 @@
             if (n.tagName === 'P' && n.querySelector('strong') && n.textContent.trim().length <= 12) {
               capturing = n.textContent.trim().toUpperCase() === sym;
             } else if (capturing) {
+              if (startsOtherTicker(n)) break;
               htmlBuf += n.outerHTML;
             }
             n = n.nextElementSibling;
           }
           if (htmlBuf.trim()) {
-            companyWatch = { date: x.date, docId: x.id, html: htmlBuf };
+            companyWatch = { date: x.date, docId: x.id, html: cleanBriefHtml(htmlBuf) };
+          }
+        }
+      }
+      // Fallback: standalone bold-lead ticker paragraph (e.g. "<p><strong>AMZN $270.02 (−1.5% wk).</strong> ...</p>")
+      if (!latestBrief) {
+        for (const p of b.querySelectorAll('p')) {
+          const firstStrong = p.querySelector('strong:first-child');
+          if (!firstStrong) continue;
+          const st = firstStrong.textContent.replace(/\s+/g, ' ').trim();
+          if (new RegExp('^' + sym + '\\s+\\$[\\d,.]+', 'i').test(st) && !/\band\s+[A-Z]{2,5}\s+\$/i.test(st)) {
+            latestBrief = { date: x.date, docId: x.id, docTitle: cleanTitle(x.title), heading: st, html: cleanBriefHtml(p.outerHTML) };
+            break;
           }
         }
       }
