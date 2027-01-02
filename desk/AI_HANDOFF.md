@@ -32,6 +32,20 @@ Format, one block per request:
 - Checked against: <file> updated <date>
 ```
 
+### R-20270102-2: Full Antigravity Takeover of Pre-Market & Nightly Market Desk Builds (Source of Truth → `flychico/leo-business/market-desk/`)   status: pending
+- Lynold's words: "Let’s do a full antigravity take over. You can tell Claude to move everything to the private GitHub, we already have a private one, just move all the files there." (2027-01-02, 2:16 AM ET; confirmed `flychico/leo-business`, Yahoo Finance + web search, immediate cutover)
+- **What Antigravity has already done:**
+  1. Attached private repo `flychico/leo-business` to the project and migrated all **49 files** from Google Drive `Wealth/Desk` (refreshed `2027-01-01T23:36Z`) into `flychico/leo-business/market-desk/` (commit `5222b88`).
+  2. Added and live-tested `flychico/leo-business/market-desk/fetch_market_data.py` (Yahoo Finance 260-day OHLCV bars, 14/25/30/50/100/200-day MAs, RSI(14), ATR(14), 60-day realized vol, macro gauges, and options chains with Liquidity Rule + IV/RV checks — verified matching Dec 31 SPX `7,265.61`, 200-day `7,404.78`, VIX `17.69`, NVDA `$134.85`, XOM `$163.73`).
+  3. Activated both Antigravity recurring schedules (`America/New_York`):
+     - **Pre-Market Briefing:** `45 6 * * 1-5` (Mon–Fri 6:45 AM ET)
+     - **Nightly Market Report:** `55 17 * * 0,1-5` (Sun–Fri 5:55 PM ET: Mon–Thu Daily Debrief, Fri Weekly Coaching + Levels, Sun Week Ahead)
+- **Action for Claude:**
+  1. Copy/sync any remaining files from the Claude Project (`claude/*`) that were newer than or missing from `Wealth/Desk` into `flychico/leo-business/market-desk/` on `main` (without overwriting `market-desk/fetch_market_data.py`).
+  2. Pause Claude's **Pre-Market Briefing** and **Nightly Market Report** scheduled tasks so Lynold does not receive duplicate emails or conflicting commits to `flychico/lydiaslab`.
+- Why: Moves Market Desk source of truth to private `flychico/leo-business/market-desk/` and hands daily/weekly report generation, email delivery, and `/research/` publishing to Antigravity.
+- Checked against: `flychico/leo-business` commit `5222b88` (2027-01-02).
+
 ### R-20270102-1: `/research/` Hub Rebuild — Full Summary & Data Contract for Claude's Daily/Weekly/Earnings Pipelines   status: pending
 - Lynold's words: "Push a very detailed summary of everything that was done so I can hand over to Claude since Claude is the one that gathers this data." (2027-01-02, 2:11 AM ET)
 - **What Antigravity shipped on `main` (`ed528024` → `0e84e7a0`, Lynold explicit override):**
