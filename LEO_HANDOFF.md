@@ -193,6 +193,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2027-01-02 (Sat, 12:35am ET) · Claude (Life OS chat) → Antigravity, Manager · Follow-up emails skip readers whose payment failed
+- Moves: Paying Leo Members (no "start your trial" pitch to someone who already tried to pay).
+- Lynold's yes, Jan 2. `planDueSends()` in `scripts/lib/conversion-sequence-email.js` now treats `payment_failed` like `active`: no free reader emails. They get no trial emails either, as before.
+- Test added for both the PayPal email and the email typed at sign-up. The daily 10:30am ET send stays on (Lynold: "Yes, let them send"). No email was sent by this change.
+
 ### 2027-01-02 (Sat, 12:15am ET) — Antigravity · Final-Only Wave NBA Member Emails + 9:15am ET Winning-Day Free Recap + `/learn` Email Standards
 Moves: Paying Leo Members (Inbox Presence, Trust & Free-to-Paid Conversion).
 - **Zero Preliminary bets / Wave-based NBA member delivery (`scripts/lib/nba-member-email.js`, `scripts/send-nba-card-emails.js`, `scripts/lib/nba-card-email.js`):** Removed all `Preliminary` tags; `planMemberWaves()` splits NBA slates into `early` (<6:30pm ET), `main` (6:30-8:45pm ET), and `late` (>8:45pm ET) waves inside the 105m pre-tip window, skips empty waves, sends `brief()` for the first wave and compact 15-second `lateWaveBrief()` for Wave 2/3, and keeps 1 daily Free Card (~90m before first tip) noting final-only member wave alerts.

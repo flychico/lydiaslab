@@ -66,5 +66,18 @@ assert.deepStrictEqual(byEmail, {
   "day10@example.com": "free-day-10"
 }, `unexpected queue: ${JSON.stringify(byEmail)}`);
 
+// A reader whose payment failed gets no email from either sequence, by PayPal email or by the email typed at sign-up.
+const dayAgo = d => new Date(NOW - d * 864e5).toISOString();
+const failedQueue = SEQ.planDueSends({
+  freeRows: ["failed@example.com", "typed@example.com", "plain@example.com"].map(email => ({ email, name: "", created_at: dayAgo(4) })),
+  memberRows: [{ subscription_id: "I-T", email: "typed@example.com", created_at: dayAgo(4) }],
+  membersRows: [
+    { subscription_id: "I-F", email: "failed@example.com", plan_id: "P-9V0708598B332941FNMLRRZY", status: "payment_failed", updated_at: dayAgo(4) },
+    { subscription_id: "I-T", email: "paypal@example.com", plan_id: "P-9V0708598B332941FNMLRRZY", status: "payment_failed", updated_at: dayAgo(4) }
+  ],
+  unsubRows: [], state: { sent: {} }, nowMs: NOW
+});
+assert.deepStrictEqual(failedQueue.map(q => q.email), ["plain@example.com"], "payment_failed readers must be skipped");
+
 assert(!JSON.stringify(state).includes("@"), "dedup state must never contain raw email addresses");
 console.log(`conversion sequence: ok (${all.length} templates + cohort/dedup/auto-exit verified)`);

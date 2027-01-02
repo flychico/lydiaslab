@@ -417,7 +417,7 @@ function parseStartMs(row, fields) {
 
 /**
  * Pure cohort planner for automated daily conversion sequence sends.
- * Auto-exits free readers once they appear in active members, auto-exits
+ * Auto-exits free readers once they appear in active or payment_failed members, auto-exits
  * trial users once they cancel or pass Day 7, suppresses unsubscribed emails,
  * and deduplicates via opaque hashed IDs in state.sent.
  */
@@ -434,7 +434,8 @@ function planDueSends({ freeRows = [], memberRows = [], membersRows = [], unsubR
     const typed = typedBySub.get(m.subscription_id);
     const email = normEmail(typed ? typed.email : m.email);
     if (!isEmail(email)) continue;
-    if (m.status === "active") memberSet.add(email);
+    // A failed payment is still a member we are helping, not a free reader to pitch (Lynold, 2027-01-02).
+    if (m.status === "active" || m.status === "payment_failed") memberSet.add(email);
     if (m.status !== "active" || unsubSet.has(email) || !TRIAL_PLANS.has(m.plan_id)) continue;
     const startMs = parseStartMs(m, ["welcomed_at", "updated_at"]) || parseStartMs(typed, ["created_at", "timestamp", "updated_at"]);
     if (!Number.isFinite(startMs)) continue;
