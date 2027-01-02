@@ -279,7 +279,15 @@ function pick(x) {
 }
 
 /** From a card game (g.leo, g.market). Wires open_market, DTD star list, and ensemble automatically. */
+// DEC-20270102-01 (Lynold, Jan 2 2027): no Leo Pick on a traded player's first game with his new team.
+function isTradeDebut(g) {
+  const inc = g && g.leo && g.leo.trade_shadow && g.leo.trade_shadow.incoming;
+  if (!inc) return false;
+  return [].concat(inc.home || [], inc.away || []).some(p => p && Number(p.new_team_games) === 0);
+}
+
 function pickForGame(g) {
+  if (isTradeDebut(g)) return null;
   const L = g.leo || {}, mk = g.market || {}, om = mk.open_market || g.open_market || {};
   const ph = num(L.p_home);
   const side = ph != null ? (ph > 0.5 ? "home" : "away") : null;
@@ -413,7 +421,7 @@ function priceMove(g, nowMl) {
 }
 
 const api = {
-  PICK_P, LEGACY_PICK_P, RULE_V2_FROM, RULE_V3_FROM, RULE_LOTTO_FROM, RULE_LOTTO_UNTIL, RULE_V4_FROM, RULE_V4_CAP150_FROM, ML_PAUSED_FROM,
+  isTradeDebut, PICK_P, LEGACY_PICK_P, RULE_V2_FROM, RULE_V3_FROM, RULE_LOTTO_FROM, RULE_LOTTO_UNTIL, RULE_V4_FROM, RULE_V4_CAP150_FROM, ML_PAUSED_FROM,
   V3_MIN_EDGE, V3_MIN_PRICE, V3_MAX_PRICE,
   V4_MIN_P, V4_MIN_PRICE, V4_CAP150_MIN_PRICE, V4_MAX_PRICE, V4_MIN_EDGE, V4_MAX_EDGE,
   STEAM_SPREAD_MAX, STEAM_ML_MAX, DTD_STAR_VAL,
