@@ -193,6 +193,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2027-01-02 (Sat, 12:15am ET) — Antigravity · Final-Only Wave NBA Member Emails + 9:15am ET Winning-Day Free Recap + `/learn` Email Standards
+Moves: Paying Leo Members (Inbox Presence, Trust & Free-to-Paid Conversion).
+- **Zero Preliminary bets / Wave-based NBA member delivery (`scripts/lib/nba-member-email.js`, `scripts/send-nba-card-emails.js`, `scripts/lib/nba-card-email.js`):** Removed all `Preliminary` tags; `planMemberWaves()` splits NBA slates into `early` (<6:30pm ET), `main` (6:30-8:45pm ET), and `late` (>8:45pm ET) waves inside the 105m pre-tip window, skips empty waves, sends `brief()` for the first wave and compact 15-second `lateWaveBrief()` for Wave 2/3, and keeps 1 daily Free Card (~90m before first tip) noting final-only member wave alerts.
+- **Morning Winning-Day Free Recap (`scripts/send-free-win-recap.js`, `.github/workflows/free-win-recap.yml`):** Fixed `gatherDay()` to read post-cutover NBA Leo Leans (`data/nba/test-leans/`), upgraded to First Light open-canvas + dark-navy proof card with single gold 7-day trial CTA + 3-sport parity, and scheduled daily at 9:15am ET (`15 14 * * *` UTC, positive-unit days only, manual runs default to `--dry`).
+- **`/learn` persisted:** Added `.agents/rules/leo-email-standards.md` and `.agents/skills/leo-email-ops/SKILL.md`.
+- **Verification:** `test-nba-wave-emails.js`, `test-conversion-sequence.js`, `test-signup-worker.js`, `send-free-win-recap.js --date=2026-12-31 --dry`, and `check-conflict-markers.sh` passed. Zero emails sent.
+
 ### 2027-01-01 (Fri, 11:55pm ET) · Antigravity → Claude & Lynold · Align `/nba/tools/player-props/` Spotlights & Every-Game Table with Leo Leans Guards
 
 Moves: Active Free Card Readers, Paying Leo Members (cross-page story consistency)

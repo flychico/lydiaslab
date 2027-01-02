@@ -1,0 +1,73 @@
+name: Morning winning-day recap (free list)
+
+# Approved by Lynold on 2027-01-01.
+# Runs daily at 9:15am ET (14:15 UTC). Strictly gated to positive-unit days only:
+# if yesterday had 0 graded calls or <= 0 units, exits quietly and sends nothing.
+# Manual workflow_dispatch defaults to dry_run: true.
+on:
+  schedule:
+    - cron: "15 14 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "YYYY-MM-DD graded date (blank = yesterday ET)"
+        required: false
+        type: string
+      dry_run:
+        description: "Preview without sending any email"
+        required: false
+        type: boolean
+        default: true
+      test_owner:
+        description: "Send 1 test copy to AUDIT_EMAIL only"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: free-win-recap
+  cancel-in-progress: false
+
+jobs:
+  recap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run morning winning-day free recap
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          LEO_SIGNUPS_TOKEN: ${{ secrets.LEO_SIGNUPS_TOKEN }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_REPLY_TO: ${{ secrets.EMAIL_REPLY_TO }}
+          EMAIL_POSTAL_ADDRESS: ${{ secrets.EMAIL_POSTAL_ADDRESS }}
+          AUDIT_EMAIL: ${{ secrets.AUDIT_EMAIL }}
+        run: |
+          DATE_ARG=""
+          if [ -n "${{ github.event.inputs.date }}" ]; then DATE_ARG="--date=${{ github.event.inputs.date }}"; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.test_owner }}" = "true" ]; then
+            node scripts/send-free-win-recap.js $DATE_ARG --test
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            node scripts/send-free-win-recap.js $DATE_ARG --dry
+          else
+            node scripts/send-free-win-recap.js $DATE_ARG --send --approved-by="Lynold, 2027-01-01"
+          fi
+      - name: Commit recap email log
+        run: |
+          set -euo pipefail
+          git config user.name "lydia-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/email-log/free-win-recap-*.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "No recap sent."; exit 0; fi
+          git commit -m "Morning winning-day free recap log"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash -q && git push -q; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 6))
+          done
+          echo "Push failed after 5 tries"; exit 1

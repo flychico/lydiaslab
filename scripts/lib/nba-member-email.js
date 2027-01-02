@@ -398,7 +398,51 @@ function nbaRestTable(items) {
   };
 }
 
-function brief(doc, { record } = {}) {
+const WAVE_LABELS = { early: "Early wave", main: "Main wave", late: "Late wave" };
+const FINAL_WINDOW_MIN = 105;   // 90m settlement window + 15m cron buffer
+
+function etMinutesOfTip(tipUtc) {
+  const d = new Date(tipUtc);
+  if (!Number.isFinite(d.getTime())) return 19 * 60;
+  const parts = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "numeric", hour12: false, timeZone: "America/New_York" }).formatToParts(d);
+  const h = Number((parts.find(p => p.type === "hour") || {}).value || 19) % 24;
+  const m = Number((parts.find(p => p.type === "minute") || {}).value || 0);
+  return h * 60 + m;
+}
+
+function waveOfTip(tipUtc) {
+  const mins = etMinutesOfTip(tipUtc);
+  if (mins < 18 * 60 + 30) return "early";
+  if (mins <= 20 * 60 + 45) return "main";
+  return "late";
+}
+
+function isFinalizedTip(tipUtc, nowMs = Date.now(), lockedAt = "") {
+  const t = Date.parse(tipUtc || "");
+  if (!Number.isFinite(t)) return false;
+  if (t <= nowMs) return false;
+  if (lockedAt && Number.isFinite(Date.parse(lockedAt))) return true;
+  return (t - nowMs) <= FINAL_WINDOW_MIN * 60 * 1000;
+}
+
+function buildPendingWaveNote(games, currentWave, nowMs) {
+  const order = { early: 0, main: 1, late: 2 };
+  const later = games
+    .filter(g => {
+      const t = Date.parse(g.tip_utc || "");
+      if (!Number.isFinite(t) || t <= nowMs) return false;
+      if (currentWave) return order[waveOfTip(g.tip_utc)] > order[currentWave];
+      return !isFinalizedTip(g.tip_utc, nowMs);
+    })
+    .sort((a, b) => a.tip_utc.localeCompare(b.tip_utc));
+  if (!later.length) return "";
+  const firstT = tip(later[0].tip_utc);
+  const lastT = tip(later[later.length - 1].tip_utc);
+  const range = firstT === lastT ? firstT : `${firstT} to ${lastT}`;
+  return `${later.length} later game${later.length === 1 ? "" : "s"} (${range}) settle 90 minutes before tip. Your next final wave email arrives before tip, or track live in the Member Hub.`;
+}
+
+function brief(doc, { record, wave = null, onlyFinal = false, nowMs = Date.now(), pendingWavesNote = "" } = {}) {
   const date = doc.date, nice = niceDate(date);
   const readAt = doc.generated_at ? new Date(doc.generated_at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) + " ET" : "the last read";
   const games = (doc.games || []).filter(g => g.leo && g.state !== "post");
@@ -406,13 +450,23 @@ function brief(doc, { record } = {}) {
   const isPick = g => { const t = PK.pickText(g); return !!(t && t.ok); };
   const hasProp = g => extras.propCalls.some(c => String(c.game_id) === String(g.game_id));
   games.sort((a, b) => (isPick(b) - isPick(a)) || (hasProp(b) - hasProp(a)) || a.tip_utc.localeCompare(b.tip_utc));
-  const picks = games.filter(isPick), pickList = picks.map(g => `${N(g.leo.pick.team)} ${money(g.leo.pick.price)}`);
+  const matchWaveAndFinal = (tipUtc, lockedAt) => {
+    if (wave && waveOfTip(tipUtc) !== wave) return false;
+    if (onlyFinal && !isFinalizedTip(tipUtc, nowMs, lockedAt)) return false;
+    return true;
+  };
+  const allPicks = games.filter(isPick);
+  const picks = (wave || onlyFinal) ? allPicks.filter(g => matchWaveAndFinal(g.tip_utc, "")) : allPicks;
+  const pickList = picks.map(g => `${N(g.leo.pick.team)} ${money(g.leo.pick.price)}`);
   const leansLive = require("./lean-cutover").leansPublic(date);
   const leoLeansData = !leansLive ? E.loadNbaLeoLeans(date) : null;
-  const edgeProps = sortPropsByStrength(extras.propCalls.filter(c => c.source !== "lean"));
-  const leanProps = leansLive
+  const rawEdgeProps = sortPropsByStrength(extras.propCalls.filter(c => c.source !== "lean"));
+  const rawLeanProps = leansLive
     ? sortPropsByStrength(extras.propCalls.filter(c => c.source === "lean"))
     : sortPropsByStrength((leoLeansData && leoLeansData.calls) || []);
+  const edgeProps = (wave || onlyFinal) ? rawEdgeProps.filter(c => matchWaveAndFinal(c.tip_utc, c.locked_at)) : rawEdgeProps;
+  const leanProps = (wave || onlyFinal) ? rawLeanProps.filter(c => matchWaveAndFinal(c.tip_utc, c.locked_at)) : rawLeanProps;
+  const fadeCalls = (wave || onlyFinal) ? extras.fadeCalls.filter(c => matchWaveAndFinal(c.tip_utc, c.locked_at)) : extras.fadeCalls;
   const DEF_SD = { pts: 6.2, reb: 2.4, ast: 2.2, pra: 8.2 };
   const leanScoreOf = c => {
     if (c.lean_score != null && Number.isFinite(Number(c.lean_score))) return Number(c.lean_score);
@@ -426,8 +480,6 @@ function brief(doc, { record } = {}) {
   const rankedLeans = leanProps.slice().sort((a, b) => (leanScoreOf(b) + laneBonus(b)) - (leanScoreOf(a) + laneBonus(a)));
   const strongLeans = rankedLeans.filter(c => leanScoreOf(c) >= 0.45);
   const bestLeans = leansLive ? (strongLeans.length ? strongLeans : rankedLeans).slice(0, 5) : leanProps;
-  const bestKeys = new Set(bestLeans.map(c => `${c.player}|${c.market}|${c.side}`));
-  const isBestLean = c => bestKeys.has(`${c.player}|${c.market}|${c.side}`);
   const usingLeoLeans = !leansLive && leanProps.length > 0;
   const usingBest = leansLive && !edgeProps.length && bestLeans.length > 0;
   const topLeans = edgeProps.length ? [] : bestLeans;
@@ -435,22 +487,20 @@ function brief(doc, { record } = {}) {
   const nEdge = edgeProps.length;
   const nLeans = leanProps.length;
   const totalOfficial = picks.length + nEdge;
-  const allBlocks = games.map(g => compactGameBlock(g, extras));
-  const featured = games.length <= 3 ? allBlocks : allBlocks.filter(b => b.totalGameCalls > 0 || b.hasBreakdown);
-  const rest = games.length <= 3 ? [] : allBlocks.filter(b => b.totalGameCalls === 0 && !b.hasBreakdown);
+  const blockGames = wave ? games.filter(g => waveOfTip(g.tip_utc) === wave) : games;
+  const allBlocks = blockGames.map(g => compactGameBlock(g, extras));
+  const featured = blockGames.length <= 3 ? allBlocks : allBlocks.filter(b => b.totalGameCalls > 0 || b.hasBreakdown);
+  const rest = blockGames.length <= 3 ? [] : allBlocks.filter(b => b.totalGameCalls === 0 && !b.hasBreakdown);
   const RT = nbaRestTable(rest);
   const breakdownCount = allBlocks.filter(b => b.hasBreakdown).length;
 
-  const readMs = doc.generated_at ? Date.parse(doc.generated_at) : Date.now();
-  const isLateTip = c => {
-    const t = Date.parse(c.tip_utc || "");
-    return Number.isFinite(t) && Number.isFinite(readMs) && (t - readMs) > 2 * 60 * 60 * 1000;
-  };
-  const hasLateBest = headlineProps.some(isLateTip);
+  const autoPending = (wave || onlyFinal) ? buildPendingWaveNote(games, wave, nowMs) : "";
+  const wavePendingTxt = pendingWavesNote || autoPending;
+  const waveTag = wave ? ` (${WAVE_LABELS[wave] || wave})` : "";
   const summaryBits = [
     picks.length ? `${picks.length} ML` : "",
     nEdge ? `${nEdge} official prop${nEdge === 1 ? "" : "s"}` : "",
-    usingLeoLeans ? `${nLeans} Leo Lean${nLeans === 1 ? "" : "s"}` : "",
+    usingLeoLeans ? `${nLeans} final Leo Lean${nLeans === 1 ? "" : "s"}` : "",
     breakdownCount ? `${breakdownCount} game breakdown${breakdownCount === 1 ? "" : "s"}` : "",
     usingBest ? `${bestLeans.length} Best Lean${bestLeans.length === 1 ? "" : "s"}` : "",
     leansLive && nLeans ? `${nLeans} total lean${nLeans === 1 ? "" : "s"}` : ""
@@ -459,14 +509,14 @@ function brief(doc, { record } = {}) {
     ? [
         picks.length ? `${picks.length} ML` : "",
         nEdge ? `${nEdge} prop${nEdge === 1 ? "" : "s"}` : "",
-        usingLeoLeans ? `${nLeans} Leo Lean${nLeans === 1 ? "" : "s"}` : ""
+        usingLeoLeans ? `${nLeans} final Leo Lean${nLeans === 1 ? "" : "s"}` : ""
       ].filter(Boolean).join(", ") + (breakdownCount ? ` + ${breakdownCount} game breakdowns` : "")
     : breakdownCount
       ? `${breakdownCount} game breakdowns, props to watch, and traps`
       : usingBest
-        ? `${bestLeans.length} Best Lean${bestLeans.length === 1 ? "" : "s"} (${nLeans} total across ${games.length} games)`
+        ? `${bestLeans.length} Best Lean${bestLeans.length === 1 ? "" : "s"} (${nLeans} total across ${blockGames.length} games)`
         : "full slate brief";
-  const subject = `Leo NBA Member Brief, ${nice}: ${callSummary}`;
+  const subject = `Leo NBA Member Brief${waveTag}, ${nice}: ${callSummary}`;
   const rec = recordLine(record);
   const propRecDoc = leansLive
     ? readJsonSafe("data/nba/prop-picks/record.json")
@@ -481,7 +531,7 @@ function brief(doc, { record } = {}) {
     return `<tr><td style="padding:11px 16px;border-top:1px solid rgba(255,255,255,.12)">${tbl(`<tr>
       <td style="vertical-align:top;padding-right:8px;font-family:${SANS}">
         <div style="font-size:14px;font-weight:700;color:#FFFFFF">${esc(N(pk.team))} ${esc(money(pk.price))} <span style="font-size:12px;font-weight:500;color:#9EAAB8">ML Pick</span></div>
-        <div style="font-size:12px;color:#C8D1DC;margin-top:2px">${esc(N(g.away))} at ${esc(N(g.home))}</div>
+        <div style="font-size:12px;color:#C8D1DC;margin-top:2px">${esc(N(g.away))} at ${esc(N(g.home))} &middot; <span style="white-space:nowrap">${esc(tip(g.tip_utc))}</span></div>
       </td>
       <td align="right" valign="top" style="white-space:nowrap">
         <span style="display:inline-block;padding:4px 9px;border-radius:999px;background:rgba(201,168,76,.18);border:1px solid rgba(201,168,76,.45);font-family:${SANS};font-size:11px;font-weight:700;color:${T.gold};white-space:nowrap">Leo ${esc(pct(pk.p))}</span>
@@ -492,14 +542,10 @@ function brief(doc, { record } = {}) {
     const side = String(c.side || "").toLowerCase() === "under" ? "Under" : "Over";
     const mkt = MKT_LABEL[String(c.market || "").toLowerCase()] || String(c.market || "").toUpperCase();
     const gapVal = c.gap != null ? `${Number(c.gap) > 0 ? "+" : ""}${Number(c.gap).toFixed(1)} ${mkt}` : (isFade ? "Fade" : "Edge");
-    const lateNote = !isFade && isLateTip(c)
-      ? `<div style="font-size:11px;color:${T.gold};margin-top:3px">Preliminary (${esc(tip(c.tip_utc))}) &middot; final 90m before tip</div>`
-      : "";
     return `<tr><td style="padding:11px 16px;border-top:1px solid rgba(255,255,255,.12)">${tbl(`<tr>
       <td style="vertical-align:top;padding-right:8px;font-family:${SANS}">
         <div style="font-size:14px;font-weight:700;color:#FFFFFF">${esc(c.player)} <span style="font-size:12px;font-weight:500;color:#9EAAB8">${esc(N(c.team))}</span></div>
-        <div style="font-size:12px;color:#C8D1DC;margin-top:2px">${esc(side)} ${esc(c.line)} ${esc(mkt)} (${esc(money(c.price))}) &middot; Leo ${Number(c.proj).toFixed(1)}</div>
-        ${lateNote}
+        <div style="font-size:12px;color:#C8D1DC;margin-top:2px">${esc(side)} ${esc(c.line)} ${esc(mkt)} (${esc(money(c.price))}) &middot; Leo ${Number(c.proj).toFixed(1)}${c.tip_utc ? ` &middot; <span style="white-space:nowrap">${esc(tip(c.tip_utc))}</span>` : ""}</div>
       </td>
       <td align="right" valign="top" style="white-space:nowrap">
         <span style="display:inline-block;padding:4px 9px;border-radius:999px;background:${isFade ? "rgba(255,255,255,.10)" : "rgba(201,168,76,.18)"};border:1px solid ${isFade ? "rgba(255,255,255,.22)" : "rgba(201,168,76,.45)"};font-family:${SANS};font-size:11px;font-weight:700;color:${isFade ? "#E8EEF4" : T.gold};white-space:nowrap">${esc(gapVal)}</span>
@@ -509,25 +555,25 @@ function brief(doc, { record } = {}) {
   const callRowsHtml = [
     ...picks.map(g => execMlRow(g)),
     ...sortedHeadlineProps.map(c => execPropRow(c, false)),
-    ...extras.fadeCalls.map(c => execPropRow(c, true))
+    ...fadeCalls.map(c => execPropRow(c, true))
   ].join("");
-  const totalExecCount = picks.length + sortedHeadlineProps.length + extras.fadeCalls.length;
+  const totalExecCount = picks.length + sortedHeadlineProps.length + fadeCalls.length;
   const execEyebrow = usingLeoLeans && picks.length
-    ? "Tonight&rsquo;s ML Picks &amp; Leo Leans"
+    ? "Tonight&rsquo;s final ML Picks &amp; Leo Leans"
     : usingLeoLeans
-      ? "Tonight&rsquo;s best edges"
+      ? (wave ? `Final ${WAVE_LABELS[wave] || wave} edges` : "Tonight&rsquo;s final edges")
       : totalOfficial
         ? "Tonight&rsquo;s official calls"
         : "Tonight&rsquo;s slate snapshot";
   const execSub = totalExecCount
-    ? `${usingLeoLeans ? "Leo Leans" : "Member card"} &middot; Sorted by largest gap`
-    : "No call cleared the gates tonight";
-  const lateTipNote = hasLateBest
-    ? ` Late games (more than 2 hours to tip) stay preliminary and settle 90 minutes before tip in your Member Hub.`
+    ? `Finalized for tip &middot; Sorted by largest gap`
+    : "No call cleared the gates on this slate";
+  const noteLines = [];
+  if (!nEdge && nLeans > topLeans.length) noteLines.push(`Showing top ${topLeans.length} of ${nLeans} leans. Full list grouped by game below.`);
+  if (wavePendingTxt) noteLines.push(wavePendingTxt);
+  const moreLeansNote = noteLines.length
+    ? `<div style="font-family:${SANS};font-size:12px;color:#B8C4D2;padding:10px 16px 0;text-align:center;line-height:1.45">${noteLines.map(esc).join("<br>")}</div>`
     : "";
-  const moreLeansNote = !nEdge && nLeans > topLeans.length
-    ? `<div style="font-family:${SANS};font-size:12px;color:#B8C4D2;padding:10px 16px 0;text-align:center;line-height:1.45">Showing top ${topLeans.length} of ${nLeans} leans.${lateTipNote} Full list grouped by game below.</div>`
-    : (hasLateBest ? `<div style="font-family:${SANS};font-size:12px;color:#B8C4D2;padding:10px 16px 0;text-align:center;line-height:1.45">${lateTipNote.trim()}</div>` : "");
   const trendBlock = require("./trend-call-email").loadTrendCallBlock("nba");
   const execCard = tbl(`
     <tr>
@@ -538,12 +584,12 @@ function brief(doc, { record } = {}) {
             <div style="font-size:12px;color:#C8D1DC;margin-top:2px">${execSub}</div>
           </td>
           <td align="right" valign="middle" style="white-space:nowrap">
-            <span style="display:inline-block;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.09);font-family:${SANS};font-size:11px;font-weight:600;color:#E8EEF4;white-space:nowrap">${totalExecCount} ${totalExecCount === 1 ? "call" : "calls"}</span>
+            <span style="display:inline-block;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.09);font-family:${SANS};font-size:11px;font-weight:600;color:#E8EEF4;white-space:nowrap">${totalExecCount} final ${totalExecCount === 1 ? "call" : "calls"}</span>
           </td>
         </tr>`)}
       </td>
     </tr>
-    ${callRowsHtml || `<tr><td style="padding:12px 16px;border-top:1px solid rgba(255,255,255,.12);font-family:${SANS};font-size:13px;color:#C8D1DC;line-height:1.5">${mlPaused ? "No Leo Lean cleared the gates tonight." : "No moneyline Leo Pick or Leo Lean cleared the gates tonight."} Game-by-game injury step-ups, top props to watch, and trap warnings are below and live in your Member Hub.</td></tr>`}
+    ${callRowsHtml || `<tr><td style="padding:12px 16px;border-top:1px solid rgba(255,255,255,.12);font-family:${SANS};font-size:13px;color:#C8D1DC;line-height:1.5">${mlPaused ? "No Leo Lean cleared the gates on this slate." : "No moneyline Leo Pick or Leo Lean cleared the gates on this slate."} Game-by-game injury step-ups, top props to watch, and trap warnings are below and live in your Member Hub.</td></tr>`}
     ${moreLeansNote ? `<tr><td>${moreLeansNote}</td></tr>` : ""}
     <tr>
       <td align="center" style="padding:14px 16px 16px;border-top:1px solid rgba(255,255,255,.12);font-family:${SANS};text-align:center">
@@ -728,4 +774,180 @@ function freePreviewSample(doc) {
   return { propCount, refCount, sample: { html, text } };
 }
 
-module.exports = { brief, review, recordLine, freePreviewSample };
+/**
+ * Compact 15-second mobile card for Wave 2 / Wave 3 finalized calls.
+ * Drops yesterday's recap and already-tipped early games; includes only the
+ * newly finalized calls + trap warnings for games in this wave + Member Hub CTA.
+ */
+function lateWaveBrief(doc, { wave = "main", nowMs = Date.now(), pendingWavesNote = "" } = {}) {
+  const date = doc.date, nice = niceDate(date);
+  const shortNice = new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+  const games = (doc.games || []).filter(g => g.leo && g.state !== "post");
+  const waveGames = games.filter(g => waveOfTip(g.tip_utc) === wave).sort((a, b) => a.tip_utc.localeCompare(b.tip_utc));
+  const extras = nbaSlateExtras(date, doc);
+  const isPick = g => { const t = PK.pickText(g); return !!(t && t.ok); };
+  const leansLive = require("./lean-cutover").leansPublic(date);
+  const leoLeansData = !leansLive ? E.loadNbaLeoLeans(date) : null;
+  const picks = waveGames.filter(isPick).filter(g => isFinalizedTip(g.tip_utc, nowMs));
+  const rawProps = leansLive
+    ? extras.propCalls
+    : [...extras.propCalls.filter(c => c.source !== "lean"), ...((leoLeansData && leoLeansData.calls) || [])];
+  const waveProps = sortPropsByStrength(rawProps)
+    .filter(c => waveOfTip(c.tip_utc) === wave && isFinalizedTip(c.tip_utc, nowMs, c.locked_at))
+    .sort((a, b) => Math.abs(Number(b.gap || 0)) - Math.abs(Number(a.gap || 0)));
+  const totalCalls = picks.length + waveProps.length;
+  const firstTip = waveGames[0] ? tip(waveGames[0].tip_utc) : "";
+  const waveLabel = WAVE_LABELS[wave] || "Late wave";
+  const pendingTxt = pendingWavesNote || buildPendingWaveNote(games, wave, nowMs);
+
+  const callRows = [
+    ...picks.map(g => {
+      const pk = g.leo.pick;
+      return `<tr><td style="padding:11px 16px;border-top:1px solid rgba(255,255,255,.12)">${tbl(`<tr>
+        <td style="vertical-align:top;padding-right:8px;font-family:${SANS}">
+          <div style="font-size:14px;font-weight:700;color:#FFFFFF">${esc(N(pk.team))} ${esc(money(pk.price))} <span style="font-size:12px;font-weight:500;color:#9EAAB8">ML Pick</span></div>
+          <div style="font-size:12px;color:#C8D1DC;margin-top:2px">${esc(N(g.away))} at ${esc(N(g.home))} &middot; <span style="white-space:nowrap">${esc(tip(g.tip_utc))}</span></div>
+        </td>
+        <td align="right" valign="top" style="white-space:nowrap">
+          <span style="display:inline-block;padding:4px 9px;border-radius:999px;background:rgba(201,168,76,.18);border:1px solid rgba(201,168,76,.45);font-family:${SANS};font-size:11px;font-weight:700;color:${T.gold};white-space:nowrap">Leo ${esc(pct(pk.p))}</span>
+        </td>
+      </tr>`)}</td></tr>`;
+    }),
+    ...waveProps.map(c => {
+      const side = String(c.side || "").toLowerCase() === "under" ? "Under" : "Over";
+      const mkt = MKT_LABEL[String(c.market || "").toLowerCase()] || String(c.market || "").toUpperCase();
+      const gapVal = c.gap != null ? `${Number(c.gap) > 0 ? "+" : ""}${Number(c.gap).toFixed(1)} ${mkt}` : "Edge";
+      return `<tr><td style="padding:11px 16px;border-top:1px solid rgba(255,255,255,.12)">${tbl(`<tr>
+        <td style="vertical-align:top;padding-right:8px;font-family:${SANS}">
+          <div style="font-size:14px;font-weight:700;color:#FFFFFF">${esc(c.player)} <span style="font-size:12px;font-weight:500;color:#9EAAB8">${esc(N(c.team))}</span></div>
+          <div style="font-size:12px;color:#C8D1DC;margin-top:2px">${esc(side)} ${esc(c.line)} ${esc(mkt)} (${esc(money(c.price))}) &middot; Leo ${Number(c.proj).toFixed(1)} &middot; <span style="white-space:nowrap">${esc(tip(c.tip_utc))}</span></div>
+        </td>
+        <td align="right" valign="top" style="white-space:nowrap">
+          <span style="display:inline-block;padding:4px 9px;border-radius:999px;background:rgba(201,168,76,.18);border:1px solid rgba(201,168,76,.45);font-family:${SANS};font-size:11px;font-weight:700;color:${T.gold};white-space:nowrap">${esc(gapVal)}</span>
+        </td>
+      </tr>`)}</td></tr>`;
+    })
+  ].join("");
+
+  const waveTraps = [];
+  for (const g of waveGames) {
+    const ga = extras.gameAnalysis && extras.gameAnalysis[String(g.game_id)];
+    for (const t of ((ga && Array.isArray(ga.traps)) ? ga.traps : [])) waveTraps.push(t);
+  }
+  const trapsCard = waveTraps.length
+    ? tbl(`<tr><td style="padding:14px 16px;font-family:${SANS}">
+        <div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9B1C1C;margin-bottom:8px">Traps to skip (${esc(waveLabel)})</div>
+        ${waveTraps.slice(0, 4).map((t, idx) => {
+          const sideLbl = String(t.side || "").toLowerCase() === "under" ? "Under" : "Over";
+          return `<div style="border-left:3px solid #C0392B;padding:2px 0 2px 10px;margin:${idx ? "8px" : "0"} 0 0">
+            <div style="font-size:13px;font-weight:800;color:${T.navy}">${esc(t.player)} (${esc(t.team_nick || N(t.team))}): ${esc(sideLbl)} ${esc(t.line)} ${esc(t.market_label)}</div>
+            <div style="font-size:12px;line-height:1.45;color:${T.dim};margin-top:2px">${esc(t.reason || "")}</div>
+          </div>`;
+        }).join("")}
+      </td></tr>`, `background:${T.card};border:1px solid ${T.border};border-radius:16px;margin:0 0 16px`)
+    : "";
+
+  const subject = `Final ${waveLabel} NBA card, ${nice}: ${totalCalls} finalized call${totalCalls === 1 ? "" : "s"}`;
+  const openHero = tbl(`<tr><td align="center" style="padding:4px 12px 16px;font-family:${SANS};text-align:center">
+    <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:${T.goldDeep}">NBA Member Brief &middot; ${esc(shortNice)}</div>
+    <div style="font-family:${E.SERIF};font-size:32px;line-height:1.12;font-weight:600;color:${T.text};margin:8px 0 8px">Final ${esc(waveLabel.toLowerCase())} card</div>
+    <div style="font-size:13px;line-height:1.5;color:${T.dim}">${totalCalls} finalized call${totalCalls === 1 ? "" : "s"}${firstTip ? ` &middot; <span style="white-space:nowrap">First tip ${esc(firstTip)}</span>` : ""}</div>
+  </td></tr>`, "margin:0 0 2px");
+
+  const execCard = tbl(`
+    <tr>
+      <td style="padding:14px 16px 12px;font-family:${SANS}">
+        ${tbl(`<tr>
+          <td style="vertical-align:middle">
+            <div style="font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:${T.gold}">Finalized ${esc(waveLabel)} edges</div>
+            <div style="font-size:12px;color:#C8D1DC;margin-top:2px">Settled for tip &middot; Sorted by largest gap</div>
+          </td>
+          <td align="right" valign="middle" style="white-space:nowrap">
+            <span style="display:inline-block;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.09);font-family:${SANS};font-size:11px;font-weight:600;color:#E8EEF4;white-space:nowrap">${totalCalls} final ${totalCalls === 1 ? "call" : "calls"}</span>
+          </td>
+        </tr>`)}
+      </td>
+    </tr>
+    ${callRows}
+    ${pendingTxt ? `<tr><td style="padding:10px 16px 0;font-family:${SANS};font-size:12px;color:#B8C4D2;text-align:center;line-height:1.45">${esc(pendingTxt)}</td></tr>` : ""}
+    <tr>
+      <td align="center" style="padding:14px 16px 16px;border-top:1px solid rgba(255,255,255,.12);font-family:${SANS};text-align:center">
+        <a href="${SITE}/member-hub/" style="display:inline-block;background:${T.gold};color:${T.navy};text-decoration:none;font-family:${SANS};font-size:14px;font-weight:800;padding:11px 24px;border-radius:999px">Open Member Hub</a>
+      </td>
+    </tr>
+  `, `background:${T.navy};border:1px solid ${T.navy};border-radius:18px;margin:0 0 16px`);
+
+  const body = [
+    E.header("NBA members"),
+    openHero,
+    execCard,
+    trapsCard,
+    E.footer({
+      links: [[`${SITE}/member-hub/`, "Member Hub"], [`${SITE}/nba/scoreboard/`, "Live scores"], [`${SITE}/nba/results/`, "Graded record"]],
+      note: "Finalized calls only. Every number freezes before tip and stays on the public record."
+    })
+  ].filter(Boolean).join("\n");
+
+  const text = [
+    `Final ${waveLabel} NBA Card, ${nice} (${totalCalls} finalized calls)`,
+    "",
+    ...picks.map(g => `* ML Pick: ${N(g.leo.pick.team)} ${money(g.leo.pick.price)} (${N(g.away)} at ${N(g.home)}, ${tip(g.tip_utc)}, Leo ${pct(g.leo.pick.p)})`),
+    ...waveProps.map(c => `* ${c.player} (${N(c.team)}): ${String(c.side || "").toLowerCase() === "under" ? "Under" : "Over"} ${c.line} ${MKT_LABEL[String(c.market || "").toLowerCase()] || c.market} (${money(c.price)}), Leo ${Number(c.proj).toFixed(1)} (${tip(c.tip_utc)})`),
+    ...(pendingTxt ? ["", pendingTxt] : []),
+    "",
+    `Open Member Hub: ${SITE}/member-hub/`,
+    "Analysis only, not betting advice. 21+. 1-800-MY-RESET.",
+    'Reply "unsubscribe" to stop these.'
+  ].join("\n");
+
+  return {
+    subject,
+    html: E.shell({ title: subject, preheader: `${totalCalls} finalized ${waveLabel.toLowerCase()} calls settled before tip.`, body, campaign: `nba_member_${wave}` }),
+    text,
+    totalCalls,
+    wave
+  };
+}
+
+/**
+ * Determine which NBA member wave(s) are ready to send right now.
+ * Skips empty waves; returns { dueWave, totalCalls, isFirstWave, fallbackNoCallWave }.
+ */
+function planMemberWaves(doc, { wavesSent = [], nowMs = Date.now() } = {}) {
+  const sentSet = new Set(wavesSent || []);
+  const games = (doc.games || []).filter(g => g.leo && g.state !== "post");
+  const date = doc.date;
+  const extras = nbaSlateExtras(date, doc);
+  const leansLive = require("./lean-cutover").leansPublic(date);
+  const leoLeansData = !leansLive ? E.loadNbaLeoLeans(date) : null;
+  const isPick = g => { const t = PK.pickText(g); return !!(t && t.ok); };
+  const rawProps = leansLive
+    ? extras.propCalls
+    : [...extras.propCalls.filter(c => c.source !== "lean"), ...((leoLeansData && leoLeansData.calls) || [])];
+
+  const order = ["early", "main", "late"];
+  for (const w of order) {
+    if (sentSet.has(w)) continue;
+    const wGames = games.filter(g => waveOfTip(g.tip_utc) === w);
+    if (!wGames.length) continue;
+    const finalPicks = wGames.filter(isPick).filter(g => isFinalizedTip(g.tip_utc, nowMs));
+    const finalProps = rawProps.filter(c => waveOfTip(c.tip_utc) === w && isFinalizedTip(c.tip_utc, nowMs, c.locked_at));
+    const count = finalPicks.length + finalProps.length;
+    if (count > 0) {
+      return { dueWave: w, totalCalls: count, isFirstWave: sentSet.size === 0, fallbackNoCall: false };
+    }
+  }
+
+  // No-call slate fallback: if nothing has been sent yet and the main/earliest upcoming wave is inside the 105m window with 0 total calls on the whole slate
+  if (sentSet.size === 0 && games.length > 0) {
+    const anyCallsWholeSlate = games.some(isPick) || rawProps.length > 0;
+    const upcoming = games.filter(g => Date.parse(g.tip_utc) > nowMs).sort((a, b) => a.tip_utc.localeCompare(b.tip_utc));
+    if (!anyCallsWholeSlate && upcoming.length && isFinalizedTip(upcoming[0].tip_utc, nowMs)) {
+      const w = waveOfTip(upcoming[0].tip_utc);
+      return { dueWave: w, totalCalls: 0, isFirstWave: true, fallbackNoCall: true };
+    }
+  }
+  return { dueWave: null, totalCalls: 0, isFirstWave: sentSet.size === 0, fallbackNoCall: false };
+}
+
+module.exports = { brief, lateWaveBrief, review, recordLine, freePreviewSample, waveOfTip, isFinalizedTip, planMemberWaves };

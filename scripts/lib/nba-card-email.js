@@ -284,7 +284,7 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
       <tr>
         <td align="center" style="padding:14px 16px 16px;border-top:1px solid rgba(255,255,255,.12);font-family:${SANS};text-align:center">
           <a href="${SITE}/membership/#join" style="display:inline-block;background:${T.gold};color:${T.navy};text-decoration:none;font-family:${SANS};font-size:14px;font-weight:800;padding:12px 24px;border-radius:999px">${MEMBER_CTA}</a>
-          <div style="font-size:12px;color:#B8C4D2;margin-top:8px">$0 for 7 days, then $10/wk. Cancel anytime.</div>
+          <div style="font-size:12px;color:#B8C4D2;margin-top:8px">$0 for 7 days, then $10/wk. Final-only wave alerts 90m before each tip.</div>
         </td>
       </tr>
     `, `background:${T.navy};border:1px solid ${T.navy};border-radius:18px;margin:0 0 18px`);

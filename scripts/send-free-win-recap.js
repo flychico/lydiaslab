@@ -99,29 +99,52 @@ function gatherDay(date) {
     }
   }
 
-  // NBA props
-  const nbaProp = readJ("data/nba/prop-picks/record.json");
-  const nbaPropDay = ((nbaProp && nbaProp.days) || []).find(d => d.date === date && d.graded);
-  if (nbaPropDay && ((nbaPropDay.won || 0) + (nbaPropDay.lost || 0)) > 0) {
-    sports.add("NBA");
-    w += nbaPropDay.won || 0; l += nbaPropDay.lost || 0; p += nbaPropDay.push || 0; u += Number(nbaPropDay.units || 0);
-    const dayFile = readJ(`data/nba/prop-picks/${date}.json`);
-    const MKT = { pts: "PTS", reb: "REB", ast: "AST", pra: "PRA" };
-    for (const c of ((dayFile && dayFile.calls) || []).filter(x => x.result === "W")) {
-      const mkt = MKT[String(c.market || "").toLowerCase()] || String(c.market || "").toUpperCase();
-      wins.push({
-        sport: "NBA Prop",
-        label: `${c.player} (${c.side === "under" ? "Under" : "Over"} ${c.line} ${mkt})`,
-        detail: `Leo projected ${Number(c.proj).toFixed(1)}, finished with ${c.actual} (+${Number(c.units || 0).toFixed(2)}u)`,
-        units: Number(c.units || 0)
-      });
+  // NBA props (post-cutover reads NBA Leo Leans; pre-cutover reads prop-picks)
+  const leansLive = require("./lib/lean-cutover").leansPublic(date);
+  const MKT = { pts: "PTS", reb: "REB", ast: "AST", pra: "PRA" };
+  if (leansLive) {
+    const nbaProp = readJ("data/nba/prop-picks/record.json");
+    const nbaPropDay = ((nbaProp && nbaProp.days) || []).find(d => d.date === date && d.graded);
+    if (nbaPropDay && ((nbaPropDay.won || 0) + (nbaPropDay.lost || 0)) > 0) {
+      sports.add("NBA");
+      w += nbaPropDay.won || 0; l += nbaPropDay.lost || 0; p += nbaPropDay.push || 0; u += Number(nbaPropDay.units || 0);
+      const dayFile = readJ(`data/nba/prop-picks/${date}.json`);
+      for (const c of ((dayFile && dayFile.calls) || []).filter(x => x.result === "W")) {
+        const mkt = MKT[String(c.market || "").toLowerCase()] || String(c.market || "").toUpperCase();
+        wins.push({
+          sport: "NBA Prop",
+          label: `${c.player} ${c.side === "under" ? "Under" : "Over"} ${c.line} ${mkt}`,
+          detail: `Leo ${Number(c.proj).toFixed(1)} · Finished ${c.actual}`,
+          units: Number(c.units || 0)
+        });
+      }
+    }
+  } else {
+    const dayFile = readJ(`data/nba/test-leans/${date}.json`);
+    const graded = ((dayFile && dayFile.calls) || []).filter(c => c.result === "W" || c.result === "L" || c.result === "P");
+    if (graded.length) {
+      sports.add("NBA");
+      for (const c of graded) {
+        if (c.result === "W") {
+          w++;
+          const mkt = MKT[String(c.market || "").toLowerCase()] || String(c.market || "").toUpperCase();
+          wins.push({
+            sport: "NBA Leo Lean",
+            label: `${c.player} ${c.side === "under" ? "Under" : "Over"} ${c.line} ${mkt}`,
+            detail: `Leo ${Number(c.proj).toFixed(1)} · Finished ${c.actual}`,
+            units: Number(c.units || 0)
+          });
+        } else if (c.result === "L") l++;
+        else if (c.result === "P") p++;
+        u += Number(c.units || 0);
+      }
     }
   }
 
   // NBA ML
   const nbaDays = readJ("data/nba/results-days.json");
   const nbaMlDay = ((nbaDays && nbaDays.days) || []).find(d => d.date === date && d.calls && ((d.calls.w || 0) + (d.calls.l || 0)) > 0);
-  if (nbaMlDay) {
+  if (nbaMlDay && !require("./lib/nba-picks").isMlPaused(date)) {
     sports.add("NBA");
     w += nbaMlDay.calls.w || 0; l += nbaMlDay.calls.l || 0; p += nbaMlDay.calls.p || 0; u += Number(nbaMlDay.calls.units || 0);
   }
@@ -132,34 +155,68 @@ function gatherDay(date) {
 }
 
 function build(day) {
+  const { T, SANS, SERIF, SITE, tbl } = E;
   const recStr = `${day.w}-${day.l}${day.p ? `-${day.p}` : ""}`;
+  const uShort = `${day.u >= 0 ? "+" : ""}${Number(day.u).toFixed(2)}u`;
   const uStr = fmtU(day.u);
   const nice = fmtDate(day.date);
   const sportLabel = day.sports.length ? day.sports.join(" & ") : "Leo";
-  const subject = `Graded recap (${shortDate(day.date)}): ${recStr} (${uStr}) inside the Member Brief`;
+  const subject = `Graded recap (${shortDate(day.date)}): ${recStr} (${uShort}) inside the Member Brief`;
   const preheader = `Every call frozen before start and graded in public. See what members received on ${shortDate(day.date)}.`;
-  const winRowsHtml = day.wins.map((x, i) => `
-    <tr><td align="center" style="padding:10px 4px;${i ? `border-top:1px solid ${E.T.border};` : ""}text-align:center;font-family:${E.SANS}">
-      <div style="font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:${E.T.good}">${esc(x.sport)} &middot; WON</div>
-      <div style="font-size:15px;font-weight:800;color:${E.T.navy};margin-top:3px">${esc(x.label)}</div>
-      <div style="font-size:13px;color:${E.T.dim};margin-top:2px">${esc(x.detail)}</div>
-    </td></tr>`).join("");
+
+  const openHero = tbl(`<tr><td align="center" style="padding:4px 12px 16px;font-family:${SANS};text-align:center">
+    <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:${T.goldDeep}">Morning recap &middot; ${esc(shortDate(day.date))}</div>
+    <div style="font-family:${SERIF};font-size:32px;line-height:1.12;font-weight:600;color:${T.text};margin:8px 0 8px">${esc(recStr)} (${esc(uShort)}) graded in public</div>
+    <div style="font-size:13px;line-height:1.5;color:${T.dim}">Frozen before tip or kickoff. Wins and losses kept on the public ledger.</div>
+  </td></tr>`, "margin:0 0 2px");
+
+  const winRowsHtml = day.wins.map(x => `
+    <tr><td style="padding:11px 16px;border-top:1px solid rgba(255,255,255,.12)">${tbl(`<tr>
+      <td style="vertical-align:top;padding-right:8px;font-family:${SANS}">
+        <div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:${T.gold}">${esc(x.sport)}</div>
+        <div style="font-size:14px;font-weight:700;color:#FFFFFF;margin-top:2px">${esc(x.label)}</div>
+        <div style="font-size:12px;color:#C8D1DC;margin-top:2px">${esc(x.detail)}</div>
+      </td>
+      <td align="right" valign="top" style="white-space:nowrap">
+        <span style="display:inline-block;padding:4px 9px;border-radius:999px;background:rgba(201,168,76,.18);border:1px solid rgba(201,168,76,.45);font-family:${SANS};font-size:11px;font-weight:700;color:${T.gold};white-space:nowrap">+${Number(x.units || 0).toFixed(2)}u</span>
+      </td>
+    </tr>`)}</td></tr>`).join("");
+
+  const proofCard = tbl(`
+    <tr>
+      <td style="padding:14px 16px 12px;font-family:${SANS}">
+        ${tbl(`<tr>
+          <td style="vertical-align:middle">
+            <div style="font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:${T.gold}">Inside yesterday&rsquo;s Member Brief</div>
+            <div style="font-size:12px;color:#C8D1DC;margin-top:2px">${esc(sportLabel)} &middot; Final-only wave alerts 90m before tip</div>
+          </td>
+          <td align="right" valign="middle" style="white-space:nowrap">
+            <span style="display:inline-block;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.09);font-family:${SANS};font-size:11px;font-weight:700;color:#E8EEF4;white-space:nowrap">${esc(recStr)}</span>
+          </td>
+        </tr>`)}
+      </td>
+    </tr>
+    ${winRowsHtml}
+    <tr>
+      <td align="center" style="padding:14px 16px 16px;border-top:1px solid rgba(255,255,255,.12);font-family:${SANS};text-align:center">
+        <a href="${SITE}/membership/#join" style="display:inline-block;background:${T.gold};color:${T.navy};text-decoration:none;font-family:${SANS};font-size:14px;font-weight:800;padding:12px 24px;border-radius:999px">Start 7-day free trial</a>
+        <div style="font-size:12px;color:#B8C4D2;margin-top:8px">$0 for 7 days, then $10/week or $50/month. Cancel anytime.</div>
+      </td>
+    </tr>
+  `, `background:${T.navy};border:1px solid ${T.navy};border-radius:18px;margin:0 0 16px`);
+
+  const noteCard = tbl(`<tr><td align="center" style="padding:14px 16px;font-family:${SANS};font-size:13px;line-height:1.55;color:${T.dim};text-align:center">
+    Members get NBA final-only wave briefs nightly, NFL weekly briefs with referee splits, and the live Lab board (with MLB joining on Opening Day 2027).
+  </td></tr>`, `background:${T.card};border:1px solid ${T.border};border-radius:14px;margin:0 0 16px`);
 
   const body = [
     E.header("Morning recap"),
-    E.hero({
-      eyebrow: `Leo ${esc(sportLabel)} &middot; ${esc(nice)}`,
-      title: `${esc(recStr)} (${esc(uStr)}) graded in public`,
-      subtitle: "Every call below was frozen before kickoff or tip and graded after the final whistle, wins and losses alike."
-    }),
-    day.wins.length ? E.panel("Inside the Member Brief", E.tbl(winRowsHtml)) : "",
-    E.panel("Get the next Member Brief free for 7 days",
-      `<p style="margin:0 0 12px;font-family:${E.SANS};font-size:14px;line-height:1.55;color:${E.T.text};text-align:center">Leo Members receive every official call, injury and referee inputs, the morning after review, and the Tuesday weekly note before games start.</p>` +
-      `<p style="margin:0 0 14px;font-family:${E.SANS};font-size:14px;line-height:1.55;color:${E.T.dim};text-align:center">Try it free for 7 days, then $10 a week. Cancel anytime before day 7 and pay nothing.</p>` +
-      `<p style="margin:0;text-align:center"><a href="${E.SITE}/membership/#join" style="display:inline-block;background:${E.T.navy};color:#ffffff;text-decoration:none;font-family:${E.SANS};font-weight:700;font-size:15px;padding:12px 22px;border-radius:10px">Start your 7 day free trial &rarr;</a></p>`),
+    openHero,
+    proofCard,
+    noteCard,
     E.footer({
-      links: [[`${E.SITE}/nfl/results/`, "NFL graded record"], [`${E.SITE}/nba/results/`, "NBA graded record"]],
-      note: "You get this because you signed up for Leo's free card. Every number is frozen before the game and graded after it, wins and losses alike."
+      links: [[`${SITE}/nba/results/`, "NBA record"], [`${SITE}/nfl/results/`, "NFL record"], [`${SITE}/mlb/results/`, "MLB 2026 record"], [`${SITE}/membership/#samples`, "Sample brief"]],
+      note: "You get this because you signed up for Leo's free card. Every number freezes before start and stays on the public record."
     })
   ].filter(Boolean).join("\n");
 
@@ -167,14 +224,15 @@ function build(day) {
     `Leo Morning Recap, ${nice}`,
     `Graded record: ${recStr} (${uStr})`,
     "",
-    "INSIDE THE MEMBER BRIEF",
-    ...day.wins.map(x => `- ${x.sport} WON: ${x.label} (${x.detail})`),
+    "INSIDE YESTERDAY'S MEMBER BRIEF",
+    ...day.wins.map(x => `* ${x.sport} WON: ${x.label} (${x.detail}, +${Number(x.units || 0).toFixed(2)}u)`),
     "",
-    "Leo Members receive every official call, injury and referee inputs, the morning after review, and the Tuesday weekly note before games start.",
-    `Start your 7 day free trial (then $10 a week, cancel anytime before day 7): ${E.SITE}/membership/#join`,
+    "Members get NBA final-only wave briefs nightly, NFL weekly briefs with referee splits, and the live Lab board (with MLB joining on Opening Day 2027).",
+    `Start 7-day free trial ($0 for 7 days, then $10/week or $50/month. Cancel anytime.): ${SITE}/membership/#join`,
     "",
-    `NFL record: ${E.SITE}/nfl/results/`,
-    `NBA record: ${E.SITE}/nba/results/`,
+    `NBA record: ${SITE}/nba/results/`,
+    `NFL record: ${SITE}/nfl/results/`,
+    `MLB 2026 record: ${SITE}/mlb/results/`,
     "Analysis and education only, not betting advice. 21+. 1-800-MY-RESET (1-800-697-3738).",
     ...((process.env.EMAIL_POSTAL_ADDRESS || "").trim() ? [(process.env.EMAIL_POSTAL_ADDRESS || "").trim()] : []),
     'Reply "unsubscribe" to stop these.'

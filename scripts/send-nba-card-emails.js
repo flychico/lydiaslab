@@ -63,9 +63,12 @@ async function main() {
       : `On ${new Date(`${last.date}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" })}`;
     return `${when} Leo went ${c.w}-${c.l} on its picks, every one graded in public at ndhorizon.com/nba/results/.`;
   } catch (e) { return ""; } })();
+  const WAVE_ARG = (process.argv.find(a => a.startsWith("--wave=")) || "").slice(7);
   const memberMeta = M.freePreviewSample(doc);
   const email = E.build(doc, { why: WHY, record, memberLine: true, winLine, memberMeta });
-  const brief = M.brief(doc, { record });
+  const brief = WAVE_ARG && WAVE_ARG !== "early"
+    ? M.lateWaveBrief(doc, { wave: WAVE_ARG })
+    : M.brief(doc, { record, wave: WAVE_ARG || null, onlyFinal: Boolean(WAVE_ARG) });
   const MEMBER = process.argv.includes("--member");
   if (HTML) { const e = MEMBER ? brief : email; fs.writeFileSync(HTML, e.html); console.log(`NBA ${MEMBER ? "member brief" : "card email"} preview written to ${HTML}. ${e.subject}`); return; }
   if (DRY) { const e = MEMBER ? brief : email; console.log(`SUBJECT: ${e.subject}\n\n${e.text}`); return; }
@@ -83,45 +86,73 @@ async function main() {
     }
     return;
   }
-  if (fs.existsSync(LOG)) { console.log(`NBA card for ${DATE} already sent (${path.relative(ROOT, LOG)}).`); return; }
-  const first = new Date(games.map(g => g.tip_utc).sort()[0]);
+
+  const prevLog = fs.existsSync(LOG) ? (() => { try { return JSON.parse(fs.readFileSync(LOG, "utf8")); } catch (_) { return null; } })() : null;
+  const wavesSent = Array.isArray(prevLog && prevLog.waves_sent) ? [...prevLog.waves_sent] : (prevLog && prevLog.sent_at ? ["legacy"] : []);
+  const freeAlreadySent = Boolean(prevLog && (prevLog.free_sent_at || prevLog.sent_at));
   const now = Date.now();
-  if (now >= first.getTime()) { console.log(`NBA card email: first tip (${first.toISOString()}) has passed, not sending.`); return; }
-  if (first.getTime() - now > WINDOW_H * 36e5) { console.log(`NBA card email: first tip is more than ${WINDOW_H} hours away; a later run sends it.`); return; }
+  const first = new Date(games.map(g => g.tip_utc).sort()[0]);
+  const FREE_WINDOW_MIN = 105; // ~90m before first tip + 15m cron buffer
+  const sendFreeNow = !freeAlreadySent && now < first.getTime() && (first.getTime() - now) <= FREE_WINDOW_MIN * 60 * 1000;
+  const wavePlan = wavesSent.includes("legacy")
+    ? { dueWave: null, totalCalls: 0, isFirstWave: false, fallbackNoCall: false }
+    : M.planMemberWaves(doc, { wavesSent, nowMs: now });
+  const sendMemberWaveNow = Boolean(wavePlan.dueWave);
+
+  if (!sendFreeNow && !sendMemberWaveNow) {
+    console.log(`NBA card email (${DATE}): nothing due right now (free_sent=${freeAlreadySent}, waves_sent=${JSON.stringify(wavesSent)}).`);
+    return;
+  }
   if (!RESEND_API_KEY || !EMAIL_FROM) { console.log("NBA card email: RESEND_API_KEY or EMAIL_FROM not set, skipped."); return; }
+
+  const memberEmail = sendMemberWaveNow
+    ? (wavePlan.isFirstWave
+        ? M.brief(doc, { record, wave: wavePlan.dueWave, onlyFinal: !wavePlan.fallbackNoCall, nowMs: now })
+        : M.lateWaveBrief(doc, { wave: wavePlan.dueWave, nowMs: now }))
+    : null;
+
   const { getList, personalize } = require("./lib/subscribers");
   const members = [...new Set(await getList("member-email"))];
   const free = [...new Set(await getList("free-preview"))].filter(e => !members.includes(e));
-  const to = [...members.map(a => [a, brief]), ...free.map(a => [a, email])];
+  const to = [
+    ...(sendMemberWaveNow ? members.map(a => [a, memberEmail, "member-email"]) : []),
+    ...(sendFreeNow ? free.map(a => [a, email, "free-preview"]) : [])
+  ];
   if (!to.length) { console.log("NBA card email: no recipients yet."); return; }
+
   const { sendOne } = require("./lib/nba-send");
   let sent = 0, failed = 0; const errors = [];
   for (let i = 0; i < to.length; i++) {
-    const [addr, e] = to[i], list = i < members.length ? "member-email" : "free-preview", n = list === "member-email" ? i + 1 : i - members.length + 1;
+    const [addr, e, list] = to[i];
     const r = await sendOne(personalize({ from: EMAIL_FROM, to: [addr], reply_to: EMAIL_REPLY_TO || undefined, subject: e.subject, html: e.html, text: e.text }), { key: RESEND_API_KEY });
     if (r.ok) sent++;
     else {
-      // No address in the public log: the list and the reader's place in it (after duplicates are removed).
-      failed++; errors.push({ list, n, status: r.status, name: r.name, message: r.message });
-      console.warn(`  send failed: ${list} #${n}, HTTP ${r.status} ${r.name}: ${r.message}`);
+      failed++; errors.push({ list, n: i + 1, status: r.status, name: r.name, message: r.message });
+      console.warn(`  send failed: ${list} #${i + 1}, HTTP ${r.status} ${r.name}: ${r.message}`);
     }
     await new Promise(r => setTimeout(r, 600));   // Resend rate limit
   }
-  // Owner copies (Lynold, 2026-12-08: "We will need to receive the preview that our members are getting"):
-  // the member brief and the free card, exactly as sent, to the AUDIT_EMAIL secret. Not counted in the log.
-// Owner copies stopped (Lynold, 2026-12-25): he is on the member and free lists and already gets both.
-  const owner = process.env.OWNER_COPIES === "on" ? (process.env.AUDIT_EMAIL || "").trim() : "";
-  if (owner) {
-    for (const [label, e] of [["what members got", brief], ["what the free list got", email]]) {
-      const r = await sendOne({ from: EMAIL_FROM, to: [owner], reply_to: EMAIL_REPLY_TO || undefined, subject: `Owner copy, ${label}: ${e.subject}`, html: e.html, text: e.text }, { key: RESEND_API_KEY });
-      console.log(`  owner copy (${label}): ${r.ok ? "sent" : "failed " + r.status}`);
-      await new Promise(r => setTimeout(r, 600));
-    }
-  }
+
+  const nowIso = new Date().toISOString();
+  if (sendMemberWaveNow && !wavesSent.includes(wavePlan.dueWave)) wavesSent.push(wavePlan.dueWave);
+  const nextLog = {
+    ...(prevLog || {}),
+    date: DATE,
+    sent_at: (prevLog && prevLog.sent_at) || nowIso,
+    last_wave_at: nowIso,
+    free_sent_at: (prevLog && prevLog.free_sent_at) || (sendFreeNow ? nowIso : null),
+    waves_sent: wavesSent,
+    games: games.length,
+    picks: (memberEmail && memberEmail.picks) || (prevLog && prevLog.picks) || [],
+    members: sendMemberWaveNow ? members.length : ((prevLog && prevLog.members) || 0),
+    free: sendFreeNow ? free.length : ((prevLog && prevLog.free) || 0),
+    sent: ((prevLog && prevLog.sent) || 0) + sent,
+    failed: ((prevLog && prevLog.failed) || 0) + failed,
+    ...(errors.length ? { errors } : {}),
+    reads: (prevLog && prevLog.reads) || require("./lib/nba-read-change").snapshot(games)
+  };
   fs.mkdirSync(path.dirname(LOG), { recursive: true });
-  fs.writeFileSync(LOG, JSON.stringify({ date: DATE, sent_at: new Date().toISOString(), games: games.length, picks: brief.picks,
-    members: members.length, free: free.length, sent, failed, ...(errors.length ? { errors } : {}),
-    reads: require("./lib/nba-read-change").snapshot(games) }, null, 2) + "\n");
-  console.log(`NBA card ${DATE}: sent ${sent} (${members.length} members, ${free.length} free), failed ${failed}.`);
+  fs.writeFileSync(LOG, JSON.stringify(nextLog, null, 2) + "\n");
+  console.log(`NBA card ${DATE}: sent ${sent} (member_wave=${wavePlan.dueWave || "none"}, free=${sendFreeNow ? free.length : 0}), failed ${failed}.`);
 }
 main().catch(e => { console.error("NBA card email error:", e.message); process.exit(0); });
