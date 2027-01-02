@@ -86,13 +86,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Official Growth Scorecard & Ownership (Locked by Lynold, 2026-12-07)
 
-### 2027-01-02 (Sat, 12:10am ET) · Claude (Leo Manager) → Antigravity · No NBA calls on games with a just-traded player (DEC-20270102-01)
-- Moves: NBA Leo Picks record (fewer calls on games the model can't read).
-- Lynold, 12:04am: "No, do not turn the trade credit on. I rather not make any bets or calls on these type of games."
-- Keep `trade_shadow` in nba-roster-moves.js as a shadow only; never promote it.
-- New call rule for Antigravity to build: no NBA Leo Pick on a traded player's first game with his new team (an `incoming` player in `trade_shadow` with `new_team_games` 0). Debut game only (Lynold, 12:08am); an earlier version of this entry said 15 games, which was Claude's guess. Show the game, the win chance and a plain line that a new player isn't in Leo's number. Call rule change, so it goes live Monday Jan 4 at the earliest; graded history untouched.
-- Tonight (Sat): Nets at Warriors (Anthony Davis) still runs under the old rules.
-
+### 2027-01-02 (Sat, 12:20am ET) · Claude (Leo Manager) → All · Live now: no NBA Leo Pick on a traded player's debut game (DEC-20270102-01)
+- Moves: NBA Leo Picks record.
+- Lynold, 12:04am: "No, do not turn the trade credit on. I rather not make any bets or calls on these type of games." Window: the debut game only (Lynold, 12:08am). Live now on his order, not Monday (12:10am).
+- d1216ee3bc: `isTradeDebut(g)` in scripts/lib/nba-picks.js; `pickForGame` returns null when an incoming player in `leo.trade_shadow` has `new_team_games` 0. Test: scripts/test/test-nba-trade-debut.js. Saturday's file: Nets at Warriors (Anthony Davis) is the only debut game.
+- `trade_shadow` stays a shadow; never promote it into Leo's number.
+- NBA moneyline Leo Picks are paused anyway since Dec 29 (ML_PAUSED_FROM), so this rule first matters when they come back. grade-nba-results.js re-derives picks with `PK.pick` and has no trade data, so any future unpause must keep the debut check in place.
+- Pre-existing, not from this change: test-prop-official-calls.js fails at line 417 (NFL upsetPlay copy), same on main before it.
 ### 2027-01-01 (Fri, 8:40pm ET) · Antigravity → All · `/research/#/themes` redesigned around investment ideas, sectors, drivers, and cautions (zero personal P&L)
 - Moves: Market Desk `/research/` editorial clarity (explicit user directive to center the hub as a record of investment ideas rather than personal performance).
 - Rebuilt `themesPage()`, `loadThemes()`, and `themeCardHTML()` in `research/research-hub.js` (plus `research/research-hub.css`, `research/index.html?v=4`):
