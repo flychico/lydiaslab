@@ -68,7 +68,137 @@
     return cache.get(id);
   }
 
-  // Parse themes.json into structured actionable theme cards + active desk stance
+  // Curated editorial context for each theme (resilient to nightly 3-column themes.json syncs)
+  const THEME_PROFILES = {
+    'ai infrastructure capex': {
+      sector: 'Semiconductors & Cloud',
+      signal: 'Under Pressure',
+      sigClass: 'sig-bear',
+      growth: 'Hyperscaler spend remains massive, but the theme is shifting from pure chip demand to financing discipline, backlog quality, and export-policy friction.',
+      drivers: 'Multi-year data center buildouts, custom ASIC orders (Broadcom guided $26B AI revenue), and memory demand (Micron Q1 revenue $63.6B).',
+      cautions: 'Export Controls Modernization Act taking effect Jan 1, slowing quarterly growth rates, heavy debt-funded capex at cloud builders like Oracle, and potential Chinese retaliation.'
+    },
+    'ai vs software': {
+      sector: 'Enterprise Software',
+      signal: 'Developing',
+      sigClass: 'sig-watch',
+      growth: 'Capital is rotating selectively inside software: defense and security platforms are breaking out while traditional seat-based SaaS faces pricing skepticism.',
+      drivers: 'Enterprise AI deployment, defense contract wins (Palantir near record highs), and rising cybersecurity budgets as AI-assisted threats increase.',
+      cautions: 'Legacy software valuations remain under pressure (ServiceNow near multi-year sales multiples) and breakout moves without volume can quickly fade in a choppy market.'
+    },
+    'ai listings and ai backers': {
+      sector: 'AI Platforms & Hyperscalers',
+      signal: 'Developing',
+      sigClass: 'sig-watch',
+      growth: 'Public-market access to frontier AI labs (Anthropic entering the Nasdaq-100) is widening investor participation alongside cloud backers Amazon and Alphabet.',
+      drivers: 'Index inclusion flows, long-term power agreements (Amazon 1,900 MW nuclear deal), and rapid enterprise adoption of frontier models.',
+      cautions: 'Major insider lock-up expirations (up to 303M ANT shares Jan 5, 353M Jan 19), data-privacy and security audits, and ad-market scrutiny on legacy search.'
+    },
+    'oil shock / iran': {
+      sector: 'Energy & Commodities',
+      signal: 'Growing / Tailwind',
+      sigClass: 'sig-bull',
+      growth: 'Energy led every S&P sector in 2026 (+44.1% for XLE) and was the only sector positive in the final week of the year as Strait of Hormuz risks kept a firm bid under crude.',
+      drivers: 'Brent above $90 and WTI above $80 (+41% in 2026), escalating Hormuz shipping attacks, new LNG approvals (Papua LNG), and strong shareholder buybacks.',
+      cautions: 'Diplomatic de-escalation or surprise inventory builds can pull crude down 5–7% in a single week; a projected 2027 supply surplus caps runaway upside if tensions cool.'
+    },
+    'rates and a hiking fed': {
+      sector: 'Macro & Fixed Income',
+      signal: 'Under Pressure',
+      sigClass: 'sig-bear',
+      growth: 'The Fed pivoted back to hiking in late 2026 (4.00–4.25%, 2027 median dot at 4.6%), pushing the 2-year near 4.99% and the 10-year to 5.21%.',
+      drivers: 'Sticky core PCE (3.4% y/y), resilient jobless claims under 200K, and hawkish Dec 8–9 FOMC minutes showing broad support for further tightening.',
+      cautions: 'Higher financing costs squeeze rate-sensitive small caps (IWM) and long-duration bonds (TLT); a sharp labor-market slowdown would force a sudden regime reversal.'
+    },
+    'banks': {
+      sector: 'Financials',
+      signal: 'Under Pressure',
+      sigClass: 'sig-bear',
+      growth: 'Large and regional banks spent December testing support after the KBW Bank Index slipped into a bear market, though quarter-end flows sparked a late bounce.',
+      drivers: 'Quarter-end institutional rebalancing, net interest income resilience at money-center banks, and potential loan-growth stabilization if the economy avoids recession.',
+      cautions: 'A flat yield curve (2s10s near 13bp), rising 2027 expense guidance at JPMorgan ($116–117B), softer investment-banking fees, and credit-quality concerns in regional lending.'
+    },
+    'travel and aerospace': {
+      sector: 'Industrials & Travel',
+      signal: 'Developing',
+      sigClass: 'sig-watch',
+      growth: 'Leisure and cruise demand stays resilient (Carnival posted record results), while airlines and aircraft makers face a tug-of-war between demand and fuel or supply hurdles.',
+      drivers: 'Steady consumer travel spending, major freighter orders (UPS ordering 20 Boeing 777s), and potential international aircraft orders.',
+      cautions: 'Crude oil above $90 directly compresses airline margins (DAL), and ongoing Boeing 777X engine seal testing delays continue to weigh on aerospace execution.'
+    },
+    'defensive rotation': {
+      sector: 'Health Care & Staples',
+      signal: 'Growing / Tailwind',
+      sigClass: 'sig-bull',
+      growth: 'Health care (+18.0% in 2026) and consumer staples (+16.5%) quietly outperformed the S&P 500 (+6.1%) as institutions rotated toward steady cash flows.',
+      drivers: 'Steady fund inflows into health care and money markets, predictable earnings during a Fed hiking cycle, and equal-weight market breadth holding up better than mega-cap tech.',
+      cautions: 'Rising Treasury yields above 5% compete directly with dividend-paying staples and utilities, and sudden risk-on tech rallies tend to leave defensives behind.'
+    },
+    'mega-cap consumer and cloud': {
+      sector: 'Consumer Tech & Platforms',
+      signal: 'Developing',
+      sigClass: 'sig-watch',
+      growth: 'Mega-cap leaders are diverging: cloud and retail ecosystems are holding key trends better than hardware-heavy consumer brands exposed to China.',
+      drivers: 'Recurring cloud infrastructure growth, AI-assisted commerce, and massive balance-sheet buyback capacity across the largest US platforms.',
+      cautions: 'China consumer softness (highlighted by Nike and hardware supply chains), sluggish relative strength in AAPL, and high valuation sensitivity to 5%+ yields.'
+    },
+    'musk complex': {
+      sector: 'Autonomy & Space',
+      signal: 'Developing',
+      sigClass: 'sig-watch',
+      growth: 'Autonomy and commercial space milestones are accelerating, with Tesla delivering its first Cybercab in Austin and SpaceX advancing Starship flights.',
+      drivers: 'Driverless-testing permit filings in California, rising analyst targets on SpaceX (SPCX), and high retail and institutional momentum around autonomy.',
+      cautions: 'Event-driven volatility is extreme (Tesla dropped 10.4% in one session when SpaceX merger talks ended), and analyst valuation targets remain widely split.'
+    },
+    'retail trading & commerce': {
+      sector: 'Fintech & E-Commerce',
+      signal: 'Developing',
+      sigClass: 'sig-watch',
+      growth: 'E-commerce platforms integrating AI shopping agents (Shopify with Meta in the EU) are showing steadier momentum than crypto-linked retail brokerages.',
+      drivers: 'AI-driven checkout adoption, cross-border merchant growth at Shopify, and bursts of retail trading activity whenever crypto rebounds.',
+      cautions: 'Brokerage stocks like Robinhood remain tightly tethered to bitcoin swings (bitcoin fell under $50K in December with heavy spot ETF outflows).'
+    }
+  };
+
+  function splitEvidenceTimeline(rawEv) {
+    if (!rawEv) return [];
+    const markerRe = /(?:^|\s)((?:Week of (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2}(?:[–-]\d{1,2})?|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2}(?:\s*\([^)]+\))?):)/g;
+    const matches = [...rawEv.matchAll(markerRe)];
+    if (!matches.length) return [];
+    const entries = [];
+    for (let i = 0; i < matches.length; i++) {
+      const m = matches[i];
+      const date = m[1].replace(/:$/, '').trim();
+      const start = m.index + m[0].length;
+      const end = i + 1 < matches.length ? matches[i + 1].index : rawEv.length;
+      const text = rawEv.slice(start, end).trim().replace(/[.;\s]+$/, '');
+      if (text) entries.push({ date, text });
+    }
+    return entries;
+  }
+
+  function extractCompanyMoves(tickers, text) {
+    const moves = new Map();
+    if (!text) return moves;
+    for (const tk of tickers) {
+      const re = new RegExp(`\\b${tk}\\b\\s*(?:≈\\s*)?([+\\-−]\\d+(?:\\.\\d+)?%)`, 'i');
+      const m = text.match(re);
+      if (m) {
+        const val = m[1].replace('-', '−');
+        moves.set(tk, val);
+      }
+    }
+    return moves;
+  }
+
+  function scrubDeskJargon(txt) {
+    return (txt || '')
+      .replace(/\s*\([^)]*(?:call idea|put idea|the desk['’]s|his\s+\d|Fib|RSI|box|trigger|out line|entered|cancelled)[^)]*\)/gi, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  // Parse themes.json into structured theme records (works with both 3-column live sync and 6-column tables)
   async function loadThemes() {
     if (themesParsed) return themesParsed;
     try {
@@ -77,10 +207,9 @@
       const themes = [];
       const h3 = dom.querySelector('#theme-map');
       const tbl = h3 ? h3.nextElementSibling?.querySelector('table') : dom.querySelector('table');
-      const stopWords = ['AI', 'ETF', 'US', 'UK', 'EU', 'FED', 'YTD', 'QOQ', 'YOY', 'PUT', 'SIDE', 'HURT', 'RSI', 'EMA', 'SMA', 'FIB', 'CPI', 'PPI', 'GDP', 'FOMC', 'API', 'EPS', 'PE', 'IV', 'OI', 'DTE', 'MD', 'FT', 'AP', 'WSJ', 'NYT', 'SOX', 'WTI', 'CEO', 'IPO', 'SEC', 'USD', 'DEC', 'NOV', 'OCT', 'JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP'];
+      const stopWords = ['AI', 'ETF', 'US', 'UK', 'EU', 'FED', 'YTD', 'QOQ', 'YOY', 'PUT', 'SIDE', 'HURT', 'RSI', 'EMA', 'SMA', 'FIB', 'CPI', 'PPI', 'GDP', 'FOMC', 'API', 'EPS', 'PE', 'IV', 'OI', 'DTE', 'MD', 'FT', 'AP', 'WSJ', 'NYT', 'SOX', 'WTI', 'CEO', 'IPO', 'SEC', 'USD', 'DEC', 'NOV', 'OCT', 'JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'DEBT', 'BEN', 'BENEFIT'];
       const extractTickers = (txt) => [...new Set((txt.match(/\b[A-Z]{2,5}\b/g) || []).filter((t) => !stopWords.includes(t)))].map((t) => (t === 'SPY' ? 'SPX' : t));
 
-      // Map collapsible chronological logs by theme name
       const logMap = new Map();
       dom.querySelectorAll('details.theme-log-details').forEach((det) => {
         const sumText = det.querySelector('summary')?.textContent || '';
@@ -98,73 +227,128 @@
           const tds = tr.querySelectorAll('td');
           if (tds.length >= 6) {
             const name = tds[0].textContent.trim();
+            const prof = THEME_PROFILES[name.toLowerCase()] || {};
             const stanceRaw = tds[1].textContent.trim();
-            const regimeFit = tds[2].textContent.trim();
             const catalyst = tds[3].textContent.trim();
             const invalidation = tds[4].textContent.trim();
             const rawNames = tds[5].textContent.trim();
             const tickers = extractTickers(rawNames);
-            const dateMatch = catalyst.match(/^((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2})/);
+            const dateMatch = catalyst.match(/^((?:Week of )?(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2}(?:[–-]\d{1,2})?)/);
             const latestDate = dateMatch ? dateMatch[1] : fmt(d.date);
             const sl = stanceRaw.toLowerCase();
-            const sigClass = sl.includes('tailwind') ? 'sig-bull' : sl.includes('pressure') ? 'sig-bear' : 'sig-watch';
+            const sigClass = prof.sigClass || (sl.includes('tailwind') ? 'sig-bull' : sl.includes('pressure') ? 'sig-bear' : 'sig-watch');
             const history = logMap.get(name.toLowerCase()) || [];
-            themes.push({ name, rawNames, tickers, latestDate, catalyst, regimeFit, invalidation, history, signal: stanceRaw, sigClass });
+            const recentText = catalyst + ' ' + history.slice(0, 3).map((e) => e.text).join(' ');
+            themes.push({
+              name,
+              sector: prof.sector || 'Market Theme',
+              rawNames,
+              tickers,
+              companyMoves: extractCompanyMoves(tickers, recentText),
+              latestDate,
+              latestNote: cleanSummary(scrubDeskJargon(catalyst), 190),
+              growth: prof.growth || cleanSummary(scrubDeskJargon(catalyst), 180),
+              drivers: prof.drivers || cleanSummary(scrubDeskJargon(catalyst), 160),
+              cautions: prof.cautions || invalidation,
+              history,
+              signal: prof.signal || stanceRaw,
+              sigClass
+            });
           } else if (tds.length >= 3) {
             const name = tds[0].textContent.trim();
+            const prof = THEME_PROFILES[name.toLowerCase()] || {};
             const rawNames = tds[1].textContent.trim();
             const rawEv = tds[2].textContent.trim();
             const tickers = extractTickers(rawNames);
-            themes.push({ name, rawNames, tickers, latestDate: fmt(d.date), catalyst: cleanSummary(rawEv, 140), regimeFit: '', invalidation: '', history: [], signal: 'Watch', sigClass: 'sig-watch' });
+            const history = splitEvidenceTimeline(rawEv);
+            const latestEntry = history[0] || { date: fmt(d.date), text: rawEv };
+            const recentText = history.slice(0, 3).map((e) => e.text).join(' ') || rawEv;
+            themes.push({
+              name,
+              sector: prof.sector || 'Market Theme',
+              rawNames,
+              tickers,
+              companyMoves: extractCompanyMoves(tickers, recentText),
+              latestDate: latestEntry.date,
+              latestNote: cleanSummary(scrubDeskJargon(latestEntry.text), 195),
+              growth: prof.growth || cleanSummary(scrubDeskJargon(latestEntry.text), 180),
+              drivers: prof.drivers || cleanSummary(scrubDeskJargon(latestEntry.text), 160),
+              cautions: prof.cautions || 'Watch for trend breaks, macro rate shifts, or earnings disappointments across sector leaders.',
+              history,
+              signal: prof.signal || 'Developing',
+              sigClass: prof.sigClass || 'sig-watch'
+            });
           }
         });
       }
 
-      const stance = { bull: null, bear: null, watch: null };
-      const ideasH = [...dom.querySelectorAll('h3')].find((el) => /current (ideas|desk positioning)/i.test(el.textContent));
-      const ideasUl = ideasH ? ideasH.nextElementSibling : null;
-      if (ideasUl && ideasUl.tagName === 'UL') {
-        ideasUl.querySelectorAll('li').forEach((li) => {
-          const raw = li.textContent.replace(/\s+/g, ' ').trim();
-          const tks = extractTickers(raw);
-          if (/^Long/i.test(raw)) {
-            stance.bull = { title: 'Long Focus', text: cleanSummary(raw.replace(/^Long[^:]*:\s*/i, ''), 140), tickers: tks };
-          } else if (/^Downside/i.test(raw)) {
-            stance.bear = { title: 'Downside & Hedge Watch', text: cleanSummary(raw.replace(/^Downside[^:]*:\s*/i, ''), 140), tickers: tks };
-          } else if (/^(Follow closely|Core focus)/i.test(raw)) {
-            stance.watch = { title: 'Core Focus Names', text: cleanSummary(raw.replace(/^[^:]+:\s*/i, ''), 140), tickers: tks };
-          }
-        });
-      }
-
-      themesParsed = { themes, stance, updated: d.date, rawDoc: d };
+      themesParsed = { themes, updated: d.date, rawDoc: d };
       return themesParsed;
     } catch {
-      return { themes: [], stance: {}, updated: '', rawDoc: null };
+      return { themes: [], updated: '', rawDoc: null };
     }
   }
 
   function themeCardHTML(th, light = false, detailed = false) {
-    const shown = th.tickers.slice(0, 5);
-    const extra = th.tickers.length - shown.length;
-    const histSummary = th.history.length > 12
-      ? `Chronological catalyst log (latest 12 of ${th.history.length} dated entries) ▾`
-      : `Chronological catalyst log (${th.history.length} dated entries) ▾`;
-    const histHTML = detailed && th.history && th.history.length
-      ? `<details class="theme-hist"><summary>${histSummary}</summary><ul>${th.history.slice(0, 12).map((e) => `<li><strong>${escH(e.date)}:</strong> ${escH(e.text)}</li>`).join('')}</ul></details>`
+    if (!detailed) {
+      const shown = th.tickers.slice(0, 5);
+      const extra = th.tickers.length - shown.length;
+      return `<article class="theme-card${light ? ' theme-card-light' : ''}">
+        <div class="theme-card-top">
+          <span class="theme-signal ${th.sigClass}">${escH(th.signal)}</span>
+          <span style="font-size:.74rem;opacity:.75;font-variant-numeric:tabular-nums">Updated: ${escH(th.latestDate)}</span>
+        </div>
+        <h3 class="theme-title">${escH(th.name)}</h3>
+        <p class="theme-catalyst">${escH(th.growth)}</p>
+        <div class="theme-tickers">
+          ${shown.map((t) => `<a class="tk-pill" href="#/t/${t}">${t}</a>`).join('')}
+          ${extra > 0 ? `<span class="tk-pill">+${extra}</span>` : ''}
+        </div>
+      </article>`;
+    }
+
+    const histCount = th.history ? th.history.length : 0;
+    const histSummary = histCount > 10
+      ? `How this idea evolved (latest 10 of ${histCount} dated updates) ▾`
+      : `How this idea evolved (${histCount} dated updates) ▾`;
+    const histHTML = histCount
+      ? `<details class="theme-hist"><summary>${histSummary}</summary><ul>${th.history.slice(0, 10).map((e) => `<li><strong>${escH(e.date)}:</strong> ${escH(e.text)}</li>`).join('')}</ul></details>`
       : '';
-    return `<article class="theme-card${light ? ' theme-card-light' : ''}">
+
+    const companyPills = th.tickers.map((t) => {
+      const mv = th.companyMoves && th.companyMoves.get(t);
+      const isUp = mv && mv.startsWith('+');
+      const mvHTML = mv ? `<span class="tk-chg ${isUp ? 'is-up' : 'is-dn'}">${escH(mv)}</span>` : '';
+      return `<a class="tk-pill tk-pill-perf" href="#/t/${t}"><span>${t}</span>${mvHTML}</a>`;
+    }).join('');
+
+    return `<article class="theme-card theme-card-light">
       <div class="theme-card-top">
-        <span class="theme-signal ${th.sigClass}">${escH(th.signal)}</span>
-        <span style="font-size:.74rem;opacity:.75;font-variant-numeric:tabular-nums">Latest: ${escH(th.latestDate)}</span>
+        <div class="theme-card-badges">
+          <span class="theme-signal ${th.sigClass}">${escH(th.signal)}</span>
+          <span class="theme-sector-tag">${escH(th.sector)}</span>
+        </div>
+        <span style="font-size:.74rem;opacity:.75;font-variant-numeric:tabular-nums">${escH(th.latestDate)}</span>
       </div>
       <h3 class="theme-title">${escH(th.name)}</h3>
-      ${th.regimeFit ? `<p class="theme-meta-line"><strong>Regime fit:</strong> ${escH(th.regimeFit)}</p>` : ''}
-      <p class="theme-catalyst">${escH(th.catalyst)}</p>
-      ${detailed && th.invalidation ? `<p class="theme-inv"><strong>What breaks it:</strong> ${escH(th.invalidation)}</p>` : ''}
-      <div class="theme-tickers">
-        ${shown.map((t) => `<a class="tk-pill" href="#/t/${t}">${t}</a>`).join('')}
-        ${extra > 0 ? `<span class="tk-pill">+${extra}</span>` : ''}
+      <div class="theme-block">
+        <strong>How the idea is growing</strong>
+        ${escH(th.growth)}
+        ${th.latestNote ? `<div style="margin-top:5px;font-size:.8rem;color:var(--text-dim)"><em>Latest (${escH(th.latestDate)}):</em> ${escH(th.latestNote)}</div>` : ''}
+      </div>
+      <div class="theme-block theme-block-drivers">
+        <strong>Key drivers</strong>
+        ${escH(th.drivers)}
+      </div>
+      <div class="theme-block theme-block-caution">
+        <strong>What to be cautious about</strong>
+        ${escH(th.cautions)}
+      </div>
+      <div class="theme-co-section">
+        <span class="theme-co-lbl">Companies &amp; ETFs in this theme (recent move)</span>
+        <div class="theme-tickers" style="margin-top:0;padding-top:0;border-top:0">
+          ${companyPills}
+        </div>
       </div>
       ${histHTML}
     </article>`;
@@ -255,7 +439,7 @@
             <a class="pillar" href="#/doc/watchlist">
               <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
               <div class="pillar-title">Watchlist &amp; Levels</div>
-              <div class="pillar-desc">Active ticker roster, key Fibonacci levels, liquidity screens, and the desk Play Scorecard.</div>
+              <div class="pillar-desc">Active ticker roster, sector groupings, key price levels, and liquidity screens.</div>
               <div class="pillar-go">Open watchlist →</div>
             </a>
             <a class="pillar" href="#/s/fed-and-macro">
@@ -324,9 +508,9 @@
           <div class="sec-head">
             <div>
               <span class="kicker">Ticker Radar</span>
-              <h2 class="sec-h2">Jump Straight to a Setup</h2>
+              <h2 class="sec-h2">Explore Tracked Companies</h2>
             </div>
-            <a class="sec-link" href="#/doc/scorecard-play-scorecard">Play Scorecard →</a>
+            <a class="sec-link" href="#/doc/watchlist">Full Watchlist →</a>
           </div>
           <div class="ticker-strip">
             ${tickers.slice(0, 18).map((t) => `<a class="chip" href="#/t/${t}">${t}</a>`).join('')}
@@ -340,40 +524,43 @@
     window.scrollTo(0, 0);
   }
 
-  function buildSetupExpectancySVG(rows) {
-    const W = 760, H = 228, padL = 196, padR = 110, padT = 26, padB = 26;
-    const minV = -400, maxV = 100;
+  function buildSectorPerformanceSVG(sectors, spxYtd = 6.14) {
+    const W = 820, rowH = 26, gap = 8, padL = 178, padR = 138, padT = 30, padB = 34;
+    const H = padT + sectors.length * (rowH + gap) + padB;
+    const minV = -8, maxV = 48;
     const xOf = (v) => padL + ((v - minV) / (maxV - minV)) * (W - padL - padR);
     const x0 = xOf(0);
-    const barH = 26, gap = 16;
-    const ticks = [-350, -250, -150, -50, 0, 50];
+    const xSpx = xOf(spxYtd);
+    const ticks = [-5, 0, 10, 20, 30, 40];
 
     const grid = ticks.map((t) => {
       const x = xOf(t).toFixed(1);
       const isZero = t === 0;
-      return `<line x1="${x}" y1="${padT - 8}" x2="${x}" y2="${H - padB}" stroke="${isZero ? '#1A2535' : '#DED4C2'}" stroke-width="${isZero ? '1.6' : '1'}" ${isZero ? '' : 'stroke-dasharray="3 3"'}/>` +
-        `<text x="${x}" y="${H - 8}" text-anchor="middle" fill="#675D4F" font-family="Onest, sans-serif" font-size="10.5">${t >= 0 ? '+$' + t : '−$' + Math.abs(t)}</text>`;
+      return `<line x1="${x}" y1="${padT - 8}" x2="${x}" y2="${H - padB}" stroke="${isZero ? '#1A2535' : '#DED4C2'}" stroke-width="${isZero ? '1.5' : '1'}" ${isZero ? '' : 'stroke-dasharray="3 3"'}/>` +
+        `<text x="${x}" y="${H - 12}" text-anchor="middle" fill="#675D4F" font-family="Onest, sans-serif" font-size="10.5">${t > 0 ? '+' + t + '%' : t + '%'}</text>`;
     }).join('');
 
-    const bars = rows.map((r, i) => {
-      const y = padT + i * (barH + gap);
-      const xVal = xOf(r.exp);
+    const spxLine = `<line x1="${xSpx.toFixed(1)}" y1="${padT - 10}" x2="${xSpx.toFixed(1)}" y2="${H - padB}" stroke="#C9A84C" stroke-width="2" stroke-dasharray="4 3"/>` +
+      `<text x="${(xSpx + 5).toFixed(1)}" y="${padT - 14}" text-anchor="start" fill="#7A5D14" font-family="Onest, sans-serif" font-size="10" font-weight="700">SPX +${spxYtd.toFixed(1)}%</text>`;
+
+    const bars = sectors.map((s, i) => {
+      const y = padT + i * (rowH + gap);
+      const xVal = xOf(s.ytd);
       const bx = Math.min(x0, xVal).toFixed(1);
       const bw = Math.max(4, Math.abs(xVal - x0)).toFixed(1);
-      const fill = r.exp >= 0 ? '#1F6F54' : '#9E2A2B';
-      const fitsLeft = r.exp < 0 && (xVal - padL) >= 100;
-      const lblX = r.exp >= 0 ? (xVal + 8).toFixed(1) : (fitsLeft ? (xVal - 8).toFixed(1) : (x0 + 8).toFixed(1));
-      const anchor = (r.exp >= 0 || !fitsLeft) ? 'start' : 'end';
-      const expStr = (r.exp >= 0 ? '+$' : '−$') + Math.abs(r.exp).toFixed(2);
-      return `<text x="${padL - 12}" y="${(y + 13).toFixed(1)}" text-anchor="end" fill="#1A2535" font-family="Onest, sans-serif" font-size="12" font-weight="600">${escH(r.label)}</text>` +
-        `<text x="${padL - 12}" y="${(y + 26).toFixed(1)}" text-anchor="end" fill="#675D4F" font-family="Onest, sans-serif" font-size="10">${escH(r.meta)}</text>` +
-        `<rect x="${bx}" y="${y}" width="${bw}" height="${barH}" rx="4" fill="${fill}" opacity="0.9"/>` +
-        `<text x="${lblX}" y="${(y + 17).toFixed(1)}" text-anchor="${anchor}" fill="${fill}" font-family="Onest, sans-serif" font-size="11.5" font-weight="700">${expStr}/play</text>`;
+      const fill = s.ytd < 0 ? '#9E2A2B' : s.ytd >= spxYtd ? '#1F6F54' : '#5C6B7A';
+      const ytdStr = (s.ytd >= 0 ? '+' : '−') + Math.abs(s.ytd).toFixed(1) + '%';
+      const wkStr = typeof s.wk === 'number' ? ` · wk ${s.wk >= 0 ? '+' : '−'}${Math.abs(s.wk).toFixed(1)}%` : '';
+      const lblX = (Math.max(x0, xVal) + 8).toFixed(1);
+      return `<text x="${padL - 12}" y="${(y + 16.5).toFixed(1)}" text-anchor="end" fill="#1A2535" font-family="Onest, sans-serif" font-size="11.5" font-weight="600">${escH(s.name)} <tspan fill="#675D4F" font-weight="500">(${escH(s.etf)})</tspan></text>` +
+        `<rect x="${bx}" y="${y + 3}" width="${bw}" height="${rowH - 6}" rx="4" fill="${fill}" opacity="0.9"/>` +
+        `<text x="${lblX}" y="${(y + 16.5).toFixed(1)}" text-anchor="start" fill="${fill}" font-family="Onest, sans-serif" font-size="11" font-weight="700">${ytdStr}<tspan fill="#675D4F" font-weight="500">${escH(wkStr)}</tspan></text>`;
     }).join('');
 
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Setup Expectancy per Play from 2026 Paper Scorecard" xmlns="http://www.w3.org/2000/svg">
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="2026 S&amp;P Sector Performance vs SPX" xmlns="http://www.w3.org/2000/svg">
       <rect x="0" y="0" width="${W}" height="${H}" fill="#FDFBF7"/>
       ${grid}
+      ${spxLine}
       ${bars}
     </svg>`;
   }
@@ -464,28 +651,20 @@
     const thData = await loadThemes();
     let activeFilter = 'all';
 
-    // Read verified setup expectancy directly from scorecard-play-scorecard.json when available
-    let setupRows = [
-      { label: 'Level failure put', meta: '8 official · 38% WR', exp: 36.31 },
-      { label: 'Fib break + 14/30', meta: '2 official · 50% WR', exp: -80.00 },
-      { label: 'Legacy types', meta: '8 official · retired', exp: -101.19 },
-      { label: 'Trend continuation', meta: '4 official · 0% WR (paused)', exp: -274.50 },
+    // Default verified 2026 full-year + latest-week SPDR sector returns (from Jan 1, 2027 Weekly Coaching)
+    const sectorRows = [
+      { name: 'Energy', etf: 'XLE', ytd: 44.1, wk: 1.1 },
+      { name: 'Health care', etf: 'XLV', ytd: 18.0, wk: -1.0 },
+      { name: 'Staples', etf: 'XLP', ytd: 16.5, wk: -1.3 },
+      { name: 'Tech', etf: 'XLK', ytd: 13.8, wk: -2.7 },
+      { name: 'Real estate', etf: 'XLRE', ytd: 12.0, wk: -3.3 },
+      { name: 'Materials', etf: 'XLB', ytd: 10.2, wk: -1.6 },
+      { name: 'Industrials', etf: 'XLI', ytd: 7.8, wk: -2.5 },
+      { name: 'Utilities', etf: 'XLU', ytd: 2.8, wk: -2.4 },
+      { name: 'Financials', etf: 'XLF', ytd: 1.9, wk: -2.1 },
+      { name: 'Discretionary', etf: 'XLY', ytd: -1.3, wk: -1.8 },
+      { name: 'Communication', etf: 'XLC', ytd: -2.0, wk: -3.5 },
     ];
-    try {
-      const sc = await getDoc('scorecard-play-scorecard');
-      if (sc && sc.html) {
-        const parseExp = (re, fallback) => {
-          const m = sc.html.match(re);
-          if (!m) return fallback;
-          const v = parseFloat(m[1].replace(/[−–]/g, '-').replace(/\$/g, ''));
-          return Number.isFinite(v) ? v : fallback;
-        };
-        setupRows[0].exp = parseExp(/level failure put\s+([+\-−–]\$?[\d.]+)/i, 36.31);
-        setupRows[1].exp = parseExp(/Fib break \+ 14\/30 cross\s+([+\-−–]\$?[\d.]+)/i, -80.00);
-        setupRows[2].exp = parseExp(/Legacy types\s+([+\-−–]\$?[\d.]+)/i, -101.19);
-        setupRows[3].exp = parseExp(/trend continuation\s+([+\-−–]\$?[\d.]+)/i, -274.50);
-      }
-    } catch {}
 
     const counts = {
       all: thData.themes.length,
@@ -494,83 +673,58 @@
       'sig-watch': thData.themes.filter((t) => t.sigClass === 'sig-watch').length,
     };
 
-    const stanceItems = [
-      thData.stance?.bull && { cls: 'st-bull', ...thData.stance.bull },
-      thData.stance?.bear && { cls: 'st-bear', ...thData.stance.bear },
-      thData.stance?.watch && { cls: 'st-watch', ...thData.stance.watch },
-    ].filter(Boolean);
-
-    const stanceHTML = stanceItems.length ? `
-      <div class="sec-head" style="margin-bottom:16px">
-        <div>
-          <span class="kicker">Current Desk Positioning</span>
-          <h2 class="sec-h2">Actionable Focus Lanes</h2>
-        </div>
-        <a class="sec-link" href="#/doc/strategy-playbook">Open Strategy Playbook →</a>
-      </div>
-      <div class="stance-grid">
-        ${stanceItems.map((st) => `
-          <div class="stance-card ${st.cls}">
-            <div class="stance-head"><span class="stance-dot"></span>${escH(st.title)}</div>
-            <p class="stance-text">${escH(st.text)}</p>
-            <div class="stance-pills">
-              ${st.tickers.map((t) => `<a class="tk-pill" style="background:var(--bg-elev);color:var(--accent2)" href="#/t/${t}">${t}</a>`).join('')}
-            </div>
-          </div>`).join('')}
-      </div>` : '';
+    const totalUpdates = thData.themes.reduce((acc, t) => acc + (t.history ? t.history.length : 0), 0);
 
     function render() {
       const list = activeFilter === 'all' ? thData.themes : thData.themes.filter((t) => t.sigClass === activeFilter);
       $('#view').innerHTML = `
         <section class="ds-hero">
           <div class="ds-hero-in">
-            <span class="kicker kicker-light">Themes &amp; Strategy · Updated ${fmt(thData.updated)}</span>
-            <h1 class="hero-h1">${counts.all} themes in a Fed-hiking Chop: ${counts['sig-bull']} tailwind, ${counts['sig-bear']} under pressure</h1>
-            <p class="hero-summary">SPX closed December 31 at 7,265.61 below its 200-day moving average (7,404.78) with the 2-year yield near 4.99%. Oil and Iran tensions are the lone clean tailwind; rates and AI export/lock-up risks remain headwinds. Six slower themes show their exact Dec 17–24 dates.</p>
+            <span class="kicker kicker-light">Investment Themes &amp; Sector Record · Updated ${fmt(thData.updated)}</span>
+            <h1 class="hero-h1">${counts.all} active market themes: how ideas are growing, what drives them, and where to be cautious</h1>
+            <p class="hero-summary">A living record of the market themes shaping 2027. Energy (+44.1%) and defensive sectors led 2026 while higher rates and chip export rules tested AI hardware. Each theme below tracks how the thesis is evolving, how companies in the sector are performing, the core drivers, and the key risks.</p>
             <div class="ds-hero-actions">
-              <a class="ds-btn-primary" href="#/doc/strategy-playbook">Open Strategy Playbook →</a>
-              <a class="ds-btn-ghost" href="#/doc/watchlist">View 3-Tier Watchlist</a>
-              <a class="ds-btn-ghost" href="#/doc/scorecard-play-scorecard">2026 Play Scorecard</a>
+              <a class="ds-btn-primary" href="#/doc/watchlist">Explore Company Watchlist →</a>
+              <a class="ds-btn-ghost" href="#/doc/sectors-sector-tracker">Sector Tracker</a>
+              <a class="ds-btn-ghost" href="#/doc/fomc-minutes-timeline">FOMC &amp; Macro Timeline</a>
             </div>
           </div>
         </section>
         <div class="sub-wrap">
           <div class="ds-kpi-strip">
-            <div class="ds-kpi"><span class="ds-kpi-lbl">Active Themes</span><span class="ds-kpi-val">${counts.all}</span><span class="ds-kpi-sub">${counts['sig-bull']} Tailwind · ${counts['sig-bear']} Pressure · ${counts['sig-watch']} Watch</span></div>
-            <div class="ds-kpi"><span class="ds-kpi-lbl">Current Regime</span><span class="ds-kpi-val is-warn">CHOP</span><span class="ds-kpi-sub">SPX 7,265.61 vs 200d 7,404.78 · VIX 17.69</span></div>
-            <div class="ds-kpi"><span class="ds-kpi-lbl">Only Positive Setup</span><span class="ds-kpi-val is-good">+$36.31</span><span class="ds-kpi-sub">Level failure put (8 official plays)</span></div>
-            <div class="ds-kpi"><span class="ds-kpi-lbl">Correlation Guardrails</span><span class="ds-kpi-val">Cap 2 / 2</span><span class="ds-kpi-sub">Driver Cap 2 per theme · Net Beta Cap 2</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">Themes Tracked</span><span class="ds-kpi-val">${counts.all}</span><span class="ds-kpi-sub">${counts['sig-bull']} Growing · ${counts['sig-watch']} Developing · ${counts['sig-bear']} Under Pressure</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">2026 Sector Leader</span><span class="ds-kpi-val is-good">XLE +44.1%</span><span class="ds-kpi-sub">Only sector up last week (+1.1%) · Brent $90.33</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">Defensive Strength</span><span class="ds-kpi-val is-good">XLV +18.0%</span><span class="ds-kpi-sub">Health care &amp; Staples (+16.5%) beat SPX (+6.1%)</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">Macro Backdrop</span><span class="ds-kpi-val is-warn">4.00–4.25%</span><span class="ds-kpi-sub">SPX 7,265.61 · 10Y 5.21% · ${totalUpdates} dated notes</span></div>
           </div>
 
           <section class="ds-svg-card">
             <div class="ds-svg-head">
               <div>
-                <h2 class="ds-svg-title">Why Chop punishes trend-chasing: 2026 paper expectancy by setup</h2>
-                <p class="ds-svg-sub">22 official closed 1-contract paper plays through Dec 31, 2026 (overall −$80.77/play, 32% win rate). Trend continuation (0–4) is paused in Chop until Edge Study v2 finishes.</p>
+                <h2 class="ds-svg-title">Where capital flowed in 2026: Energy and defensives beat SPX while discretionary and comms lagged</h2>
+                <p class="ds-svg-sub">Full-year 2026 S&amp;P sector ETF performance alongside final-week moves (Dec 28–31). Green bars beat SPX (+6.14%); red bars finished 2026 negative.</p>
               </div>
             </div>
-            <div class="ds-svg-wrap">${buildSetupExpectancySVG(setupRows)}</div>
+            <div class="ds-svg-wrap">${buildSectorPerformanceSVG(sectorRows, 6.14)}</div>
             <div class="ds-svg-foot">
-              <span>Source: <a href="#/doc/scorecard-play-scorecard">Play Scorecard (Dec 31, 2026)</a> · Early sample (&lt;20 plays per bucket)</span>
-              <a href="#/doc/strategy-playbook">Read the 7 strategy upgrades →</a>
+              <span>Source: <a href="#/doc/2027-01-01-weekly-coaching">Weekly Sector Breakdown (Jan 1, 2027)</a> · Benchmark: SPX +6.14%</span>
+              <a href="#/doc/sectors-sector-tracker">Open Sector Tracker →</a>
             </div>
           </section>
 
-          ${stanceHTML}
-
           <div class="sec-head" style="margin-bottom:8px">
             <div>
-              <span class="kicker">Theme Map</span>
-              <h2 class="sec-h2">All ${thData.themes.length} Active Themes</h2>
+              <span class="kicker">Idea Record</span>
+              <h2 class="sec-h2">All ${thData.themes.length} Investment Themes</h2>
             </div>
           </div>
           <div class="filter-bar">
             <button class="filter-btn${activeFilter === 'all' ? ' on' : ''}" data-f="all">All Themes (${counts.all})</button>
-            <button class="filter-btn${activeFilter === 'sig-bull' ? ' on' : ''}" data-f="sig-bull">Tailwind (${counts['sig-bull']})</button>
-            <button class="filter-btn${activeFilter === 'sig-bear' ? ' on' : ''}" data-f="sig-bear">Pressure / Hedge (${counts['sig-bear']})</button>
-            <button class="filter-btn${activeFilter === 'sig-watch' ? ' on' : ''}" data-f="sig-watch">Watch (${counts['sig-watch']})</button>
+            <button class="filter-btn${activeFilter === 'sig-bull' ? ' on' : ''}" data-f="sig-bull">Growing / Tailwind (${counts['sig-bull']})</button>
+            <button class="filter-btn${activeFilter === 'sig-watch' ? ' on' : ''}" data-f="sig-watch">Developing (${counts['sig-watch']})</button>
+            <button class="filter-btn${activeFilter === 'sig-bear' ? ' on' : ''}" data-f="sig-bear">Under Pressure (${counts['sig-bear']})</button>
           </div>
-          <div class="themes-grid">
+          <div class="themes-grid themes-grid-detailed">
             ${list.map((th) => themeCardHTML(th, true, true)).join('')}
           </div>
         </div>`;
@@ -579,7 +733,7 @@
       });
     }
     render();
-    document.title = 'Themes & Strategy · Market Desk';
+    document.title = 'Investment Themes · Market Desk';
     window.scrollTo(0, 0);
   }
 
@@ -629,20 +783,20 @@
           <div class="ds-hero-in">
             <span class="kicker kicker-light">Daily Reports Hub · ${daily.length} Sessions Logged (Oct 21 – Dec 31, 2026)</span>
             <h1 class="hero-h1">SPX 7,265.61 below its 200-day in a Fed-hiking Chop</h1>
-            <p class="hero-summary">Every session debrief stays intact as a dated market record. Use the Command Strip and If/Then Action Box below to separate active triggers and strategy rules from daily noise.</p>
+            <p class="hero-summary">Every session debrief stays intact as a dated market record. Use the market snapshot and watchpoints below to track macro shifts, sector leadership, and key catalysts.</p>
             <div class="ds-hero-actions">
               ${latest ? `<a class="ds-btn-primary" href="#/doc/${latest.id}">Open Latest Debrief (${fmt(latest.date)}) →</a>` : ''}
-              <a class="ds-btn-ghost" href="#/doc/strategy-playbook">Strategy Playbook</a>
+              <a class="ds-btn-ghost" href="#/themes">Investment Themes</a>
               <a class="ds-btn-ghost" href="#/doc/fomc-minutes-timeline">FOMC Timeline</a>
             </div>
           </div>
         </section>
         <div class="sub-wrap">
           <div class="ds-kpi-strip">
-            <div class="ds-kpi"><span class="ds-kpi-lbl">Current Regime</span><span class="ds-kpi-val is-warn">CHOP</span><span class="ds-kpi-sub">SPX 7,265.61 vs 200d 7,404.78</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">Market Regime</span><span class="ds-kpi-val is-warn">CHOP</span><span class="ds-kpi-sub">SPX 7,265.61 vs 200d 7,404.78</span></div>
             <div class="ds-kpi"><span class="ds-kpi-lbl">VIX &amp; Rates</span><span class="ds-kpi-val">17.69 · 4.99%</span><span class="ds-kpi-sub">2Y ~4.99% · 10Y ~5.21% · Fed 4.00–4.25%</span></div>
-            <div class="ds-kpi"><span class="ds-kpi-lbl">Paper Expectancy</span><span class="ds-kpi-val is-bad">−$80.77/play</span><span class="ds-kpi-sub">32% WR (7–15) · 55% cancel rate</span></div>
-            <div class="ds-kpi"><span class="ds-kpi-lbl">Next Catalysts</span><span class="ds-kpi-val">Jan 1 · 8 · 27</span><span class="ds-kpi-sub">Export Law · Jobs · FOMC (~85% hike)</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">2026 Sector Leader</span><span class="ds-kpi-val is-good">XLE +44.1%</span><span class="ds-kpi-sub">Energy led · XLV +18.0% · SPX +6.1%</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">Next Catalysts</span><span class="ds-kpi-val">Jan 1 · 8 · 27</span><span class="ds-kpi-sub">Export Law · Jobs · FOMC (~87% hike)</span></div>
           </div>
 
           <section class="ds-action-box" aria-label="Pre-committed If/Then action box">

@@ -1505,9 +1505,82 @@ mark { background: rgba(201, 168, 76, 0.32); color: inherit; padding: 0 2px; bor
   margin: 8px 0 10px;
 }
 
+.themes-grid-detailed {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.theme-card-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.theme-sector-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.theme-block {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  border-left: 3px solid var(--border);
+  padding: 8px 11px;
+  border-radius: 4px;
+  margin: 0 0 9px;
+}
+.theme-block strong {
+  display: block;
+  font-size: 0.71rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+  color: var(--accent2);
+}
+.theme-block-drivers {
+  border-left-color: var(--good);
+  background: rgba(31, 111, 84, 0.055);
+}
+.theme-block-drivers strong { color: var(--good); }
+.theme-block-caution {
+  border-left-color: var(--danger);
+  background: rgba(158, 42, 43, 0.055);
+}
+.theme-block-caution strong { color: var(--danger); }
+.theme-co-section {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.theme-co-lbl {
+  display: block;
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 7px;
+}
+.tk-pill-perf {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.tk-chg {
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.tk-chg.is-up { color: var(--good); }
+.tk-chg.is-dn { color: var(--danger); }
+
 @media (max-width: 960px) {
   .ds-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ds-action-grid, .ds-focus-strip, .ds-two-col { grid-template-columns: minmax(0, 1fr); }
+  .ds-action-grid, .ds-focus-strip, .ds-two-col, .themes-grid-detailed { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
   .ds-kpi-strip { grid-template-columns: minmax(0, 1fr); }

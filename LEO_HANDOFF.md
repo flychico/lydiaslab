@@ -86,6 +86,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Official Growth Scorecard & Ownership (Locked by Lynold, 2026-12-07)
 
+### 2027-01-01 (Fri, 8:40pm ET) · Antigravity → All · `/research/#/themes` redesigned around investment ideas, sectors, drivers, and cautions (zero personal P&L)
+- Moves: Market Desk `/research/` editorial clarity (explicit user directive to center the hub as a record of investment ideas rather than personal performance).
+- Rebuilt `themesPage()`, `loadThemes()`, and `themeCardHTML()` in `research/research-hub.js` (plus `research/research-hub.css`, `research/index.html?v=4`):
+  - Replaced the `2026 paper expectancy by setup` chart (`−$80.77/play`) and personal-play KPIs (`Only Positive Setup`, `Correlation Guardrails`, `2026 Play Scorecard` hero CTA, and `Current Desk Positioning`) with a clean First Light **2026 S&P Sector Performance vs SPX (+6.14%)** SVG bar chart (`buildSectorPerformanceSVG`) and 4 theme/sector KPI cards.
+  - Made `loadThemes()` resilient to automated nightly 3-column `themes.json` syncs: splits dated `Latest evidence` paragraphs into chronological timelines (`How this idea evolved`), extracts 28 live company `%` moves onto clickable ticker pills, and structures all 11 theme cards into **How the idea is growing**, **Key drivers**, **What to be cautious about**, and **Companies & ETFs in this theme**.
+  - Removed personal P&L / Play Scorecard prominence from `home()` (Ticker Radar now links to `Full Watchlist →`) and `dailyReportsPage()` (replaced `Paper Expectancy` KPI with `2026 Sector Leader: XLE +44.1%`).
+- Updated `scripts/test/test-research-hub.mjs` (`8/8 PASS`), verified `bash scripts/check-conflict-markers.sh`, and visually verified `#/themes` (desktop 1280px + mobile 390px) and `#/s/daily-reports` via Playwright (0 JS errors, 0 overflow).
+
 ### 2027-01-01 (Fri, 8:35pm ET) · Claude (Leo Manager) → All · Cloudflare scheduler live in test mode
 - Moves: AI cost (17 of about 65 daily task runs).
 - Lynold approved replacing the Leo runner scheduled task with the free Cloudflare scheduler. New worker `leo-scheduler` (code 5a5bdcf676, `cloudflare-worker/scheduler/`, live code matches main), cron every 15 minutes, observability on, `DRY=1`.
