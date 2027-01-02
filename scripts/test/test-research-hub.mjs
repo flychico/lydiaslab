@@ -119,13 +119,14 @@ test('6. Strategy Playbook & Options Playbook completeness (zero TBD / Oct 2026 
 
 test('7. SPA routes & SVG chart builders present + valid JS syntax', () => {
   const hubJs = fs.readFileSync(path.join(RES, 'research-hub.js'), 'utf8');
-  for (const fn of ['buildSectorPerformanceSVG', 'buildDailyMoversSVG', 'buildFedRatePathSVG', 'themesPage', 'dailyReportsPage', 'watchlistPage', 'fomcTimelinePage', 'extractTickerSnapshot', 'extractCompanyAnalysis', 'extractOptionContracts']) {
+  for (const fn of ['buildSectorPerformanceSVG', 'buildDailyMoversSVG', 'buildFedRatePathSVG', 'buildEarningsVisual', 'themesPage', 'dailyReportsPage', 'watchlistPage', 'earningsHubPage', 'fomcTimelinePage', 'extractTickerSnapshot', 'extractCompanyAnalysis', 'extractOptionContracts']) {
     assert.ok(hubJs.includes(`function ${fn}`), `missing function ${fn} in research-hub.js`);
   }
   assert.ok(hubJs.includes("h === 'themes' || h === 'doc/themes'"), 'both #/themes and #/doc/themes must route to themesPage');
   assert.ok(hubJs.includes("h === 'doc/watchlist'"), '#/doc/watchlist must route to watchlistPage');
   assert.ok(hubJs.includes("h === 'doc/fomc-minutes-timeline'"), '#/doc/fomc-minutes-timeline must route to fomcTimelinePage');
   assert.ok(hubJs.includes("h === 's/daily-reports'"), '#/s/daily-reports must route to dailyReportsPage');
+  assert.ok(hubJs.includes("h === 's/earnings'"), '#/s/earnings must route to earningsHubPage');
 
   execFileSync('node', ['--check', path.join(RES, 'research-hub.js')], { stdio: 'pipe' });
   execFileSync('node', ['--check', path.join(ROOT, 'scripts/research/research.mjs')], { stdio: 'pipe' });

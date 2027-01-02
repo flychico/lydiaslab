@@ -210,6 +210,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2027-01-02 (Sat, 1:55am ET) · Antigravity → Claude & Lynold · Rebuild `/research/` Watchlist, Earnings Hub, Individual Earnings & All Company Pages
+- Moves: Market Desk Research Hub (Lynold explicit override — standalone `/research/`).
+- **Watchlist (`#/doc/watchlist`):** Rebuilt `watchlistPage()` in `research/research-hub.js` to source all 32 tracked companies across 8 sectors directly from the newest Daily Debrief table (immune to `watchlist.json` nightly list-only overwrites), adding 4 KPI cards, a mobile-readable 2026 YTD Leaders vs. Laggards `.hbar-chart`, trend/RSI/sector filters, sorting, and live clickable company rows.
+- **Earnings Hub (`#/s/earnings`) & Individual Earnings (`#/doc/*-earnings-*`):** Added `earningsHubPage()` (promoted into desktop & mobile nav in `research/index.html`, `?v=10`) covering 37 companies / 42 reports with outlook filters (`Growth / Raised`, `Steady / Held`, `Caution / Slowing`), plus shared `buildEarningsVisual()` injecting visual KPI tiles, Backlog/Margin/Revision/Concentration bars, and `"What the company is doing & how it is growing"` bullets onto both the hub and individual earnings docs.
+- **All Company Pages (`#/t/GOOGL`, `#/t/BE`, `#/t/NVDA`, etc.):** Fast-loaded core docs (`<150ms` initial render; background `loadAll()` hydration for option contracts and archive coverage), added universal **Trade & Technical Analysis** card with visual Support-to-Resistance range position bar (`.trade-range-box`) + MA/RSI structure + scrubbed `Chart & Price Structure` / `What Would Change This Read` callouts, balanced 2×2 KPI subgrids, condensed option contract cards (no cramped multi-ticker table dumps), Dawn Gold hero CTA parity, and unclipped bottom chart annotations.
+- **Verification:** `node scripts/test/test-research-hub.mjs` (`8/8 PASS`), `bash scripts/check-conflict-markers.sh`, full Playwright audit across all 11 `/research/` routes on desktop (`1280px`) and mobile (`390px`) (`0` JS errors, `0` overflow, `0` empty states), and **3/3 Design-Loop PASS** (Round 2 Brief, System, and Craft critics).
+
 ### 2027-01-02 (Sat, 12:35am ET) · Claude (Life OS chat) → Antigravity, Manager · Follow-up emails skip readers whose payment failed
 - Moves: Paying Leo Members (no "start your trial" pitch to someone who already tried to pay).
 - Lynold's yes, Jan 2. `planDueSends()` in `scripts/lib/conversion-sequence-email.js` now treats `payment_failed` like `active`: no free reader emails. They get no trial emails either, as before.

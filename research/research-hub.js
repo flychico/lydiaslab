@@ -966,136 +966,414 @@
     window.scrollTo(0, 0);
   }
 
-  async function watchlistPage() {
-    markNav('watchlist-and-levels');
-    $('#view').innerHTML = '<div class="sub-wrap"><p class="busy">Loading 3-tier watchlist…</p></div>';
-    const d = await getDoc('watchlist');
-    const dom = new DOMParser().parseFromString(d.html, 'text/html');
-    const rows = [];
-    const tbl = dom.querySelector('table');
-    if (tbl) {
-      tbl.querySelectorAll('tbody tr').forEach((tr) => {
-        const tds = tr.querySelectorAll('td');
-        if (tds.length < 6) return;
-        const ticker = tds[0].textContent.trim();
-        const tier = tds[1].textContent.trim();
-        const theme = tds[2].textContent.trim();
-        const role = tds[3].textContent.trim();
-        const liquidity = tds[4].textContent.trim();
-        const watch = tds[5].textContent.trim();
-        const tierKey = /tier 1/i.test(tier) ? 't1' : /tier 2/i.test(tier) ? 't2' : 't3';
-        rows.push({ ticker, tier, tierKey, theme, role, liquidity, watch });
+  function buildEarningsVisual(docHtml, compact = false) {
+    const eb = new DOMParser().parseFromString(docHtml || '', 'text/html').body;
+    eb.querySelectorAll('style, svg, figure').forEach((el) => el.remove());
+
+    const getSectionAfter = (re) => {
+      const h = [...eb.querySelectorAll('h2, h3, h4')].find((el) => re.test(el.textContent));
+      if (!h) return [];
+      const nodes = [];
+      let n = h.nextElementSibling;
+      while (n && !/^H[1-3]$/.test(n.tagName)) {
+        nodes.push(n);
+        n = n.nextElementSibling;
+      }
+      return nodes;
+    };
+
+    const leadP = [...eb.querySelectorAll('p')].find((p) => p.textContent.trim().length > 40 && !/research,\s*not investment advice/i.test(p.textContent));
+    const leadText = leadP ? leadP.textContent.trim() : '';
+
+    const shortNodes = getSectionAfter(/short version|summary|takeaway|key numbers/i);
+    const shortUl = shortNodes.find((n) => n.tagName === 'UL') || eb.querySelector('ul');
+    const map = { demand: '', guidance: '', worry: '', chart: '' };
+    if (shortUl) {
+      shortUl.querySelectorAll('li').forEach((li) => {
+        const raw = li.textContent.replace(/\s+/g, ' ').trim();
+        if (/^demand:/i.test(raw)) map.demand = raw.replace(/^demand:\s*/i, '').trim();
+        else if (/^guidance:/i.test(raw)) map.guidance = raw.replace(/^guidance:\s*/i, '').trim();
+        else if (/^(biggest worry|worry|risk|caution):/i.test(raw)) map.worry = raw.replace(/^[^:]+:\s*/i, '').trim();
+        else if (/^chart:/i.test(raw)) map.chart = raw.replace(/^chart:\s*/i, '').trim();
       });
     }
-    const rulesUl = dom.querySelector('#hygiene-and-liquidity-rules')?.nextElementSibling?.outerHTML || '';
-    const archiveDet = dom.querySelector('details.archive-log')?.outerHTML || '';
-    const themesList = [...new Set(rows.map((r) => r.theme))].sort();
 
-    let tierFilter = 'all';
-    let themeFilter = 'all';
+    const numNodes = getSectionAfter(/^the numbers/i);
+    const numText = numNodes.map((n) => n.textContent.replace(/\s+/g, ' ').trim()).join(' ');
+    const roadNodes = getSectionAfter(/road ahead|what management said/i);
+    const chartNodes = getSectionAfter(/does the chart agree/i);
+    const changeNodes = getSectionAfter(/what would change this read/i);
+
+    const businessBullets = [];
+    roadNodes.forEach((n) => {
+      if (n.tagName === 'UL') {
+        n.querySelectorAll('li').forEach((li) => {
+          const t = li.textContent.replace(/\s+/g, ' ').trim();
+          if (t.length > 20 && businessBullets.length < 3) businessBullets.push(cleanSummary(t, 135));
+        });
+      } else if (n.tagName === 'P') {
+        const t = n.textContent.replace(/\s+/g, ' ').trim();
+        if (t.length > 25 && businessBullets.length < 3) businessBullets.push(cleanSummary(t, 135));
+      }
+    });
+
+    const capFirst = (s) => {
+      const t = (s || '').trim();
+      return t ? t.charAt(0).toUpperCase() + t.slice(1) : '';
+    };
+    const rawChartTxt = (chartNodes.map((n) => n.textContent.replace(/\s+/g, ' ').trim()).join(' ') || map.chart)
+      .replace(/these\s+lines\s+are\s+mine,\s*not\s+yours:\s*/gi, 'Key levels: ')
+      .replace(/these\s+are\s+my\s+lines[^:]*:\s*/gi, 'Key levels: ')
+      .replace(/\byour\s+/gi, '')
+      .replace(/\bmy\s+/gi, '');
+    const chartRead = capFirst(cleanSummary(rawChartTxt, 210));
+    const changeRead = capFirst(cleanSummary(
+      changeNodes.map((n) => n.textContent.replace(/\s+/g, ' ').trim()).join(' '),
+      190
+    ));
+
+    const combined = `${map.demand} ${map.guidance} ${map.worry} ${numText}`;
+    if (!combined.trim() && !leadText) return null;
+
+    // 1) Outlook classification
+    const gLower = map.guidance.toLowerCase();
+    const dLower = map.demand.toLowerCase();
+    let outlookLbl = 'Outlook Steady · Watch';
+    let outlookCls = 'is-warn';
+    let outlookKey = 'steady';
+    if (/raised|higher|up\s+to|beat/i.test(gLower)) {
+      outlookLbl = /slow|cut|weak/i.test(dLower) ? 'Guidance Raised · Mixed Demand' : 'Expected Growth · Guidance Raised';
+      outlookCls = 'is-up';
+      outlookKey = 'raised';
+    } else if (/cut|lower|miss|decline|down/i.test(gLower) || /slowing|fell|declined|weaker/i.test(dLower)) {
+      outlookLbl = 'Caution · Slowing / Lowered';
+      outlookCls = 'is-dn';
+      outlookKey = 'caution';
+    } else if (/stronger|\+\d{2,3}%|up\s+\d{2,3}%/i.test(dLower) && !/cut|lower/i.test(gLower)) {
+      outlookLbl = 'Strong Demand · Growth Momentum';
+      outlookCls = 'is-up';
+      outlookKey = 'raised';
+    } else if (/held|reaffirmed|inline|in line|none on revenue/i.test(gLower)) {
+      outlookLbl = 'Outlook Steady · Guidance Held';
+      outlookCls = 'is-warn';
+      outlookKey = 'steady';
+    }
+
+    // 2) Extract KPI Tiles from BOTH short version AND "The numbers"
+    const tiles = [];
+    const seenLbl = new Set();
+    const pushTile = (lbl, val, cls, sub) => {
+      if (!val || seenLbl.has(lbl) || tiles.length >= 4) return;
+      seenLbl.add(lbl);
+      tiles.push({ lbl, val, cls, sub });
+    };
+
+    const numRev = numText.match(/revenue\s+(\$[\d.]+[BMK])\s*\(([+−-]?\d+(?:\.\d+)?%)\)/i);
+    if (numRev) {
+      const g = numRev[2].replace(/^-/, '−');
+      pushTile('Quarter Revenue', numRev[1], g.startsWith('−') ? 'is-bad' : 'is-good', `${g} YoY reported`);
+    }
+    const revGrowth = map.demand.match(/(?:cloud\s+revenue|revenue|oci|sales|commercial)[^.;]*?([+−-]?\d+(?:\.\d+)?%|\bup\s+\d+(?:\.\d+)?%|\bdown\s+\d+(?:\.\d+)?%)/i);
+    if (revGrowth) {
+      let v = revGrowth[1].replace(/^up\s+/i, '+').replace(/^down\s+/i, '−').replace(/^-/, '−');
+      if (!/^[+−]/.test(v)) v = '+' + v;
+      const lbl = /cloud/i.test(revGrowth[0]) ? 'Cloud Growth' : 'Demand Growth';
+      pushTile(lbl, v, v.startsWith('−') ? 'is-bad' : 'is-good', 'Latest reported pace');
+    }
+    const opInc = numText.match(/operating income[^.;]*?(?:to\s+)?(\$[\d.]+[BMK])/i);
+    if (opInc) {
+      const opPct = numText.match(/operating income[^.;]*?(\d+(?:\.\d+)?%)/i);
+      pushTile('Operating Income', opInc[1], 'is-good', opPct ? `Up ${opPct[1]} YoY` : 'Core profitability');
+    }
+    const revVal = map.demand.match(/revenue\s+(\$[\d.]+[BMK])/i);
+    if (revVal) pushTile('Quarter Revenue', revVal[1], '', 'Reported top line');
+    const revGuide = map.guidance.match(/(?:202\d|q[1-4]|fy\d+)?\s*revenue\s+(\$[\d.]+[BMK]?(?:[–-]\$?[\d.]+[BMK]?)?)/i);
+    if (revGuide) pushTile('Revenue Guide', revGuide[1], outlookCls === 'is-up' ? 'is-good' : '', /raised/i.test(map.guidance) ? 'Raised outlook' : 'Management guide');
+    const epsGuide = map.guidance.match(/(?:non-gaap\s+)?eps\s+(\$[\d.]+(?:[–-]\$?[\d.]+)?)/i);
+    if (epsGuide) pushTile('EPS Outlook', epsGuide[1], outlookCls === 'is-up' ? 'is-good' : '', 'Guided range');
+    const backlogVal = combined.match(/backlog\s+(\$[\d.]+[BMKT])/i);
+    if (backlogVal) pushTile('Cloud Backlog', backlogVal[1], 'is-good', 'Committed demand');
+    const gmMatch = combined.match(/(?:cloud\s+operating|gross)\s+margin[^.;]*?(\d+(?:\.\d+)?(?:[–-]\d+(?:\.\d+)?)?%)/i);
+    if (gmMatch) pushTile(/cloud/i.test(gmMatch[0]) ? 'Cloud Margin' : 'Gross Margin', gmMatch[1], '', 'Operating efficiency');
+    const fcfMatch = combined.match(/free cash flow[^.;]*?(?:was\s+)?(?:negative\s+)?([+−-]?\$[\d.]+(?:[–-]\$?[\d.]+)?[BMK])/i);
+    if (fcfMatch) {
+      let fv = fcfMatch[1].replace(/^-/, '−');
+      if (/negative/i.test(fcfMatch[0]) && !fv.startsWith('−')) fv = '−' + fv;
+      pushTile('Free Cash Flow', fv, fv.startsWith('−') ? 'is-bad' : 'is-good', 'Quarterly cash flow');
+    }
+    const capexMatch = combined.match(/capital spending[^.;]*?(\$[\d.]+[–-]\$?[\d.]+[BMK]?)/i);
+    if (capexMatch) pushTile('2026 Capex', capexMatch[1], '', 'Infrastructure spend');
+
+    // 3) Visual Comparison Bars (Guidance Revision, Backlog Growth, Margin Expansion, Customer Concentration)
+    const visBars = [];
+    const parseRangeMid = (str) => {
+      const nums = (str.match(/[\d.]+/g) || []).map(Number).filter(Number.isFinite);
+      return nums.length >= 2 ? (nums[0] + nums[1]) / 2 : (nums[0] || 0);
+    };
+    const addRevisionBar = (title, newStr, oldStr) => {
+      const newMid = parseRangeMid(newStr), oldMid = parseRangeMid(oldStr);
+      if (!(newMid > 0 && oldMid > 0)) return;
+      const pctChg = ((newMid - oldMid) / oldMid) * 100;
+      const priorPct = Math.min(92, Math.max(20, (oldMid / Math.max(newMid, oldMid)) * 100));
+      const liftPct = Math.max(4, 100 - priorPct);
+      visBars.push(`<div class="earn-bar-box">
+        <div class="earn-bar-top"><strong>${escH(title)}</strong><span class="earn-bar-delta ${pctChg >= 0 ? 'is-good' : 'is-bad'}">${pctChg >= 0 ? '▲ +' : '▼ −'}${Math.abs(pctChg).toFixed(1)}%</span></div>
+        <div class="earn-bar-track"><span class="earn-bar-seg is-prior" style="width:${priorPct.toFixed(1)}%"></span><span class="earn-bar-seg ${pctChg >= 0 ? 'is-new' : 'is-risk1'}" style="width:${liftPct.toFixed(1)}%"></span></div>
+        <div class="earn-bar-legend"><span>Prior: ${escH(oldStr)}</span><span>Updated: <strong>${escH(newStr)}</strong></span></div>
+      </div>`);
+    };
+
+    const revRevise = map.guidance.match(/revenue\s+(\$[\d.]+[BMK]?(?:[–-]\$?[\d.]+[BMK]?)?),?\s*\(?from\s+(\$[\d.]+[BMK]?(?:[–-]\$?[\d.]+[BMK]?)?)\)?/i);
+    if (revRevise) addRevisionBar('Revenue Guidance Revision', revRevise[1], revRevise[2]);
+    const epsRevise = map.guidance.match(/eps\s+(\$[\d.]+(?:[–-]\$?[\d.]+)?),?\s*\(?from\s+(\$[\d.]+(?:[–-]\$?[\d.]+)?)\)?/i);
+    if (epsRevise) addRevisionBar('EPS Guidance Revision', epsRevise[1], epsRevise[2]);
+    const backlogRevise = combined.match(/backlog\s+(\$[\d.]+[BMKT]),?\s*up\s+from\s+(\$[\d.]+[BMKT])/i);
+    if (backlogRevise) addRevisionBar('Backlog Expansion', backlogRevise[1], backlogRevise[2]);
+    const marginRevise = numText.match(/cloud operating margin\s+(\d+(?:\.\d+)?%)\s*\((\d+(?:\.\d+)?%)\s+a year ago\)/i);
+    if (marginRevise) addRevisionBar('Cloud Operating Margin YoY', marginRevise[1], marginRevise[2]);
+
+    const concMatch = map.worry.match(/(\d+(?:\.\d+)?)%\s+and\s+(\d+(?:\.\d+)?)%\s+of\s+revenue/i);
+    if (concMatch) {
+      const c1 = Number(concMatch[1]), c2 = Number(concMatch[2]), rest = Math.max(0, 100 - c1 - c2);
+      visBars.push(`<div class="earn-bar-box">
+        <div class="earn-bar-top"><strong>Customer Revenue Concentration</strong><span class="earn-bar-delta is-bad">${(c1 + c2).toFixed(0)}% in top 2 customers</span></div>
+        <div class="earn-bar-track"><span class="earn-bar-seg is-risk1" style="width:${c1}%"></span><span class="earn-bar-seg is-risk2" style="width:${c2}%"></span><span class="earn-bar-seg is-rest" style="width:${rest}%"></span></div>
+        <div class="earn-bar-legend"><span>Customer #1: ${c1}%</span><span>Customer #2: ${c2}%</span><span>All others: ${rest.toFixed(0)}%</span></div>
+      </div>`);
+    }
+
+    const driverText = capFirst(cleanSummary(map.demand || leadText, 145));
+    const riskText = capFirst(cleanSummary(map.worry, 145));
+    const bizHtml = !compact && businessBullets.length
+      ? `<div class="earn-biz-box"><h4>What the company is doing &amp; how it is growing</h4><ul class="earn-biz-list">${businessBullets.map((b) => `<li>${escH(b)}</li>`).join('')}</ul></div>`
+      : '';
+
+    const html = `<div class="earn-outlook-row"><span class="earn-outlook-badge ${outlookCls}">${escH(outlookLbl)}</span></div>
+      ${tiles.length ? `<div class="earn-kpi-grid">${tiles.map((t) => `<div class="earn-kpi-tile"><span class="earn-kpi-lbl">${escH(t.lbl)}</span><span class="earn-kpi-val ${t.cls}">${escH(t.val)}</span><span class="earn-kpi-sub">${escH(t.sub)}</span></div>`).join('')}</div>` : ''}
+      ${!compact && visBars.length ? `<div class="earn-vis-list">${visBars.join('')}</div>` : ''}
+      ${bizHtml}
+      ${(driverText || riskText) ? `<div class="earn-split-notes">
+        ${driverText ? `<div class="earn-note-box is-driver"><strong>Growth Driver</strong>${escH(driverText)}</div>` : ''}
+        ${riskText ? `<div class="earn-note-box is-risk"><strong>Key Risk</strong>${escH(riskText)}</div>` : ''}
+      </div>` : (leadText ? `<p>${escH(cleanSummary(leadText, 200))}</p>` : '')}`;
+
+    return { html, outlookLbl, outlookCls, outlookKey, tiles, chartRead, changeRead, driverText, riskText };
+  }
+
+  async function watchlistPage() {
+    markNav('watchlist-and-levels');
+    $('#view').innerHTML = '<div class="sub-wrap"><p class="busy">Loading live company watchlist…</p></div>';
+
+    // Pull live prices, Day/Wk/Mo/YTD %, Trend, RSI, Support/Resistance directly from newest Daily Debrief
+    const daily = bySection('Daily Reports');
+    const latestDaily = daily[0];
+    const thData = await loadThemes();
+    const themeByTk = new Map();
+    (thData.themes || []).forEach((th) => {
+      th.tickers.forEach((t) => {
+        if (!themeByTk.has(t)) themeByTk.set(t, th.name);
+      });
+    });
+
+    const rows = [];
+    let asOf = latestDaily?.date || '';
+    if (latestDaily) {
+      try {
+        const ld = await getDoc(latestDaily.id);
+        const dom = new DOMParser().parseFromString(ld.html, 'text/html');
+        for (const tbl of dom.querySelectorAll('table')) {
+          const ths = [...tbl.querySelectorAll('thead th')].map((th) => th.textContent.trim().toLowerCase());
+          const iTk = ths.findIndex((h) => h === 'ticker' || h === 'name');
+          const iClose = ths.indexOf('close');
+          const iDay = ths.indexOf('day');
+          const iWk = ths.indexOf('wk');
+          const iMo = ths.indexOf('mo');
+          const iYtd = ths.indexOf('ytd');
+          const iTr = ths.indexOf('trend');
+          const iRsi = ths.indexOf('rsi');
+          const iSup = ths.indexOf('supp');
+          const iRes = ths.indexOf('res');
+          if (iTk === -1 || iClose === -1 || iYtd === -1) continue;
+          let curGroup = 'Core Watchlist';
+          tbl.querySelectorAll('tbody tr').forEach((tr) => {
+            const tds = [...tr.querySelectorAll('td')].map((td) => td.textContent.replace(/\s+/g, ' ').trim());
+            const nonEmpty = tds.filter(Boolean);
+            if (nonEmpty.length === 1 && tds.length > 2) { curGroup = nonEmpty[0]; return; }
+            if (tds.length < 6) return;
+            const rawTk = (tds[iTk] || '').toUpperCase();
+            if (!/^[A-Z]{1,5}$/.test(rawTk)) return;
+            const tk = rawTk === 'SPY' ? 'SPX' : rawTk;
+            const pNum = (s) => { const v = parseFloat((s || '').replace(/[−–]/g, '-').replace(/[%$,]/g, '')); return Number.isFinite(v) ? v : null; };
+            const normPct = (s) => (s || '—').replace(/^-/, '−');
+            rows.push({
+              ticker: tk,
+              group: curGroup,
+              theme: themeByTk.get(tk) || curGroup,
+              close: tds[iClose] || '—',
+              day: normPct(tds[iDay]),
+              dayNum: pNum(tds[iDay]),
+              wk: normPct(tds[iWk]),
+              wkNum: pNum(tds[iWk]),
+              mo: normPct(tds[iMo]),
+              moNum: pNum(tds[iMo]),
+              ytd: normPct(tds[iYtd]),
+              ytdNum: pNum(tds[iYtd]),
+              trend: (iTr > -1 ? tds[iTr] : '') || '—',
+              rsi: iRsi > -1 ? tds[iRsi] : '—',
+              rsiNum: iRsi > -1 ? pNum(tds[iRsi]) : null,
+              supp: iSup > -1 ? tds[iSup] : '—',
+              res: iRes > -1 ? tds[iRes] : '—',
+            });
+          });
+          if (rows.length >= 10) break;
+        }
+      } catch {}
+    }
+
+    const groupsList = [...new Set(rows.map((r) => r.group))];
+    let trendFilter = 'all';
+    let groupFilter = 'all';
+    let sortBy = 'ytd';
     let q = '';
 
-    const counts = {
-      all: rows.length,
-      t1: rows.filter((r) => r.tierKey === 't1').length,
-      t2: rows.filter((r) => r.tierKey === 't2').length,
-      t3: rows.filter((r) => r.tierKey === 't3').length,
+    const upCount = rows.filter((r) => /^up/i.test(r.trend)).length;
+    const dnCount = rows.filter((r) => /^down/i.test(r.trend)).length;
+    const oversold = rows.filter((r) => r.rsiNum !== null && r.rsiNum < 40);
+    const overbought = rows.filter((r) => r.rsiNum !== null && r.rsiNum > 65);
+    const ytdSorted = [...rows].filter((r) => r.ytdNum !== null).sort((a, b) => b.ytdNum - a.ytdNum);
+    const topYtd = ytdSorted[0];
+    const ytdMovers = [...ytdSorted.slice(0, 5), ...ytdSorted.slice(-4).reverse()].filter((r, i, arr) => arr.findIndex((x) => x.ticker === r.ticker) === i);
+
+    const buildYtdBars = (list) => {
+      if (!list.length) return '';
+      const maxP = Math.max(25, ...list.map((r) => r.ytdNum));
+      const minP = Math.min(-15, ...list.map((r) => r.ytdNum));
+      const pctOf = (v) => ((v - minP) / (maxP - minP)) * 100;
+      const zeroPct = pctOf(0);
+      return `<div class="hbar-chart" role="region" aria-label="2026 YTD Watchlist Leaders and Laggards">
+        <div class="hbar-legend">
+          <span class="hbar-legend-item"><span class="hbar-dot" style="background:var(--good)"></span>2026 YTD Leaders</span>
+          <span class="hbar-legend-item"><span class="hbar-dot" style="background:var(--danger)"></span>2026 YTD Laggards</span>
+          <span class="hbar-legend-item">Tap any company for full analysis →</span>
+        </div>
+        ${list.map((r) => {
+          const valPct = pctOf(r.ytdNum);
+          const left = Math.min(zeroPct, valPct).toFixed(2);
+          const width = Math.max(1.5, Math.abs(valPct - zeroPct)).toFixed(2);
+          const cls = r.ytdNum >= 0 ? 'is-beat' : 'is-neg';
+          return `<a class="hbar-row" href="#/t/${r.ticker}">
+            <div class="hbar-label"><span class="hbar-name">${escH(r.ticker)}</span><span class="hbar-sub">${escH(r.close)}</span></div>
+            <div class="hbar-track"><span class="hbar-zero" style="left:${zeroPct.toFixed(2)}%"></span><span class="hbar-bar ${cls}" style="left:${left}%;width:${width}%"></span></div>
+            <div class="hbar-vals ${cls}"><span>${escH(r.ytd)}</span><span class="hbar-wk">${escH(r.group)}</span></div>
+          </a>`;
+        }).join('')}
+      </div>`;
     };
 
     function render() {
       const term = q.trim().toLowerCase();
-      const filtered = rows.filter((r) => {
-        if (tierFilter !== 'all' && r.tierKey !== tierFilter) return false;
-        if (themeFilter !== 'all' && r.theme !== themeFilter) return false;
-        if (term && !(r.ticker + ' ' + r.theme + ' ' + r.role + ' ' + r.watch).toLowerCase().includes(term)) return false;
+      let filtered = rows.filter((r) => {
+        if (trendFilter === 'up' && !/^up/i.test(r.trend)) return false;
+        if (trendFilter === 'down' && !/^down/i.test(r.trend)) return false;
+        if (trendFilter === 'os' && !(r.rsiNum !== null && r.rsiNum < 40)) return false;
+        if (trendFilter === 'ob' && !(r.rsiNum !== null && r.rsiNum > 65)) return false;
+        if (groupFilter !== 'all' && r.group !== groupFilter) return false;
+        if (term && !(r.ticker + ' ' + r.group + ' ' + r.theme).toLowerCase().includes(term)) return false;
         return true;
       });
+      filtered.sort((a, b) => {
+        if (sortBy === 'ticker') return a.ticker.localeCompare(b.ticker);
+        const key = sortBy + 'Num';
+        return (b[key] ?? -9999) - (a[key] ?? -9999);
+      });
 
-      const badgeCls = (k) => (k === 't1' ? 'ds-badge-t1' : k === 't2' ? 'ds-badge-t2' : 'ds-badge-t3');
+      const pctCls = (n) => (n === null ? '' : n > 0 ? 'val-pos n' : n < 0 ? 'val-neg n' : 'n');
 
       $('#view').innerHTML = `
         <section class="ds-hero">
           <div class="ds-hero-in">
-            <span class="kicker kicker-light">Watchlist Explorer · Updated ${fmt(d.date)}</span>
-            <h1 class="hero-h1">${counts.all} tracked tickers across 3 tiers: every name above $40</h1>
-            <p class="hero-summary">Separated into Armed setups, Developing focus names, and Macro/Signal gauges so tactical capital only touches liquid contracts at defined levels. SPX is the primary gauge; SPY appears only for its tradable options vehicle.</p>
+            <span class="kicker kicker-light">Company Watchlist · Updated ${fmt(asOf)}</span>
+            <h1 class="hero-h1">${rows.length} tracked companies across ${groupsList.length} sectors: live prices, trends, and levels</h1>
+            <p class="hero-summary">Every company on the Market Desk roster with latest closing price, Daily/Weekly/Monthly/YTD % performance, trend direction, RSI(14), and key support/resistance. Click any ticker to open its full analysis, visual earnings, and interactive chart.</p>
             <div class="ds-hero-actions">
-              <a class="ds-btn-primary" href="#/doc/strategy-playbook">Strategy &amp; Risk Rules →</a>
-              <a class="ds-btn-ghost" href="#/doc/themes">Theme Map</a>
+              <a class="ds-btn-primary" href="#/themes">Explore Investment Themes →</a>
             </div>
           </div>
         </section>
         <div class="sub-wrap">
           <div class="ds-kpi-strip">
-            <div class="ds-kpi"><span class="ds-kpi-lbl">Total Roster</span><span class="ds-kpi-val">${counts.all}</span><span class="ds-kpi-sub">$40 price floor · 4-week pruning</span></div>
-            <div class="ds-kpi"><span class="ds-kpi-lbl">Tier 1 · Armed</span><span class="ds-kpi-val is-good">${counts.t1}</span><span class="ds-kpi-sub">Liquid options near active triggers</span></div>
-            <div class="ds-kpi"><span class="ds-kpi-lbl">Tier 2 · Developing</span><span class="ds-kpi-val is-warn">${counts.t2}</span><span class="ds-kpi-sub">Includes Focus Names NVDA &amp; ANT</span></div>
-            <div class="ds-kpi"><span class="ds-kpi-lbl">Tier 3 · Macro &amp; Signal</span><span class="ds-kpi-val">${counts.t3}</span><span class="ds-kpi-sub">SPX, QQQ, XLE, SMH + group leaders</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">Tracked Companies</span><span class="ds-kpi-val">${rows.length}</span><span class="ds-kpi-sub">${groupsList.length} sector &amp; theme groups</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">2026 YTD Leader</span><span class="ds-kpi-val is-good">${topYtd ? escH(topYtd.ticker + ' ' + topYtd.ytd) : '—'}</span><span class="ds-kpi-sub">${topYtd ? `Close ${escH(topYtd.close)} · ${escH(topYtd.group)}` : ''}</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">Trend Breadth</span><span class="ds-kpi-val">${upCount} Up · ${dnCount} Down</span><span class="ds-kpi-sub">Based on 14/30/50/200-day structure</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">Oversold (RSI &lt; 40)</span><span class="ds-kpi-val is-warn">${oversold.length}</span><span class="ds-kpi-sub">${oversold.slice(0, 4).map((r) => r.ticker).join(', ') || 'None under 40'}</span></div>
           </div>
 
-          <div class="ds-focus-strip">
-            <div class="ds-focus-card">
-              <h3>Focus Name: <a href="#/t/NVDA">NVDA Dossier →</a></h3>
-              <p>Closed $134.85 (−1.3% Dec 31), 10th session inside its $133.61–145.93 range box. Tracked daily for chart levels plus January 1 chip export law impacts and product releases.</p>
+          ${ytdMovers.length ? `<section class="ds-svg-card">
+            <div class="ds-svg-head">
+              <div>
+                <h2 class="ds-svg-title">2026 Watchlist Leaders vs. Laggards (YTD %)</h2>
+                <p class="ds-svg-sub">Top performers and deepest pullbacks across the tracked roster as of ${fmt(asOf)}.</p>
+              </div>
             </div>
-            <div class="ds-focus-card">
-              <h3>Focus Name: <a href="#/t/ANT">ANT Dossier →</a></h3>
-              <p>Closed $144.70 (−5.7% Dec 31) after Anthropic shifted researchers to security for January. Second lock-up expires January 5 (up to 303M shares).</p>
-            </div>
-          </div>
+            <div class="ds-svg-wrap">${buildYtdBars(ytdMovers)}</div>
+          </section>` : ''}
 
           <div class="ds-controls">
             <div class="ds-chips">
-              <button class="filter-btn${tierFilter === 'all' ? ' on' : ''}" data-t="all">All (${counts.all})</button>
-              <button class="filter-btn${tierFilter === 't1' ? ' on' : ''}" data-t="t1">Tier 1: Armed (${counts.t1})</button>
-              <button class="filter-btn${tierFilter === 't2' ? ' on' : ''}" data-t="t2">Tier 2: Developing (${counts.t2})</button>
-              <button class="filter-btn${tierFilter === 't3' ? ' on' : ''}" data-t="t3">Tier 3: Macro &amp; Signal (${counts.t3})</button>
+              <button class="filter-btn${trendFilter === 'all' ? ' on' : ''}" data-t="all">All (${rows.length})</button>
+              <button class="filter-btn${trendFilter === 'up' ? ' on' : ''}" data-t="up">Uptrend (${upCount})</button>
+              <button class="filter-btn${trendFilter === 'down' ? ' on' : ''}" data-t="down">Downtrend (${dnCount})</button>
+              <button class="filter-btn${trendFilter === 'os' ? ' on' : ''}" data-t="os">Oversold RSI &lt; 40 (${oversold.length})</button>
+              <button class="filter-btn${trendFilter === 'ob' ? ' on' : ''}" data-t="ob">Overbought RSI &gt; 65 (${overbought.length})</button>
             </div>
             <div class="ds-inputs">
-              <select class="ds-select" id="wl-theme" aria-label="Filter by theme">
-                <option value="all">All themes / drivers</option>
-                ${themesList.map((th) => `<option value="${escH(th)}"${themeFilter === th ? ' selected' : ''}>${escH(th)}</option>`).join('')}
+              <select class="ds-select" id="wl-group" aria-label="Filter by sector group">
+                <option value="all">All sector groups</option>
+                ${groupsList.map((g) => `<option value="${escH(g)}"${groupFilter === g ? ' selected' : ''}>${escH(g)}</option>`).join('')}
               </select>
-              <input type="search" class="ds-input" id="wl-search" placeholder="Search ticker or catalyst…" value="${escH(q)}" aria-label="Search watchlist">
+              <select class="ds-select" id="wl-sort" aria-label="Sort watchlist">
+                <option value="ytd"${sortBy === 'ytd' ? ' selected' : ''}>Sort: YTD %</option>
+                <option value="mo"${sortBy === 'mo' ? ' selected' : ''}>Sort: Monthly %</option>
+                <option value="wk"${sortBy === 'wk' ? ' selected' : ''}>Sort: Weekly %</option>
+                <option value="day"${sortBy === 'day' ? ' selected' : ''}>Sort: Daily %</option>
+                <option value="rsi"${sortBy === 'rsi' ? ' selected' : ''}>Sort: RSI(14)</option>
+                <option value="ticker"${sortBy === 'ticker' ? ' selected' : ''}>Sort: Ticker A–Z</option>
+              </select>
+              <input type="search" class="ds-input" id="wl-search" placeholder="Search ticker or theme…" value="${escH(q)}" aria-label="Search watchlist">
             </div>
           </div>
 
           <article class="doc doc-wide" style="margin-top:8px">
             <div class="tw">
               <table>
-                <thead><tr><th>Ticker</th><th>Tier</th><th>Theme / Driver</th><th>Role</th><th>Liquidity &amp; Vehicle</th><th>Key Watch / Invalidation</th></tr></thead>
+                <thead><tr><th>Ticker</th><th>Group / Theme</th><th class="n">Close</th><th class="n">Day</th><th class="n">Wk</th><th class="n">Mo</th><th class="n">YTD</th><th>Trend</th><th class="n">RSI</th><th class="n">Support</th><th class="n">Resistance</th></tr></thead>
                 <tbody>
                   ${filtered.length ? filtered.map((r) => `<tr>
                     <td><a class="tbl-tk" href="#/t/${escH(r.ticker)}">${escH(r.ticker)}</a></td>
-                    <td><span class="ds-badge ${badgeCls(r.tierKey)}">${escH(r.tier)}</span></td>
-                    <td>${escH(r.theme)}</td>
-                    <td>${escH(r.role)}</td>
-                    <td>${escH(r.liquidity)}</td>
-                    <td>${escH(r.watch)}</td>
-                  </tr>`).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--text-dim)">No tickers match those filters.</td></tr>'}
+                    <td>${escH(r.group)}</td>
+                    <td class="n"><strong>${escH(r.close)}</strong></td>
+                    <td class="${pctCls(r.dayNum)}">${escH(r.day)}</td>
+                    <td class="${pctCls(r.wkNum)}">${escH(r.wk)}</td>
+                    <td class="${pctCls(r.moNum)}">${escH(r.mo)}</td>
+                    <td class="${pctCls(r.ytdNum)}">${escH(r.ytd)}</td>
+                    <td><span class="ds-badge ${/^up/i.test(r.trend) ? 'ds-badge-t1' : /^down/i.test(r.trend) ? 'ds-badge-hike' : 'ds-badge-t3'}">${escH(r.trend)}</span></td>
+                    <td class="n">${escH(r.rsi)}</td>
+                    <td class="n">${escH(r.supp)}</td>
+                    <td class="n">${escH(r.res)}</td>
+                  </tr>`).join('') : '<tr><td colspan="11" style="text-align:center;color:var(--text-dim)">No tickers match those filters.</td></tr>'}
                 </tbody>
               </table>
             </div>
           </article>
-
-          <div class="ds-two-col">
-            <div class="ds-panel">
-              <h3>Hygiene &amp; Liquidity Rules</h3>
-              ${rulesUl}
-            </div>
-            <div class="ds-panel">
-              <h3>Archived 2026 Roster Changes</h3>
-              <p style="font-size:.86rem;color:var(--text-dim);margin:0 0 10px">Historical additions and removals are kept collapsed so expired contracts never mix with active setups.</p>
-              ${archiveDet}
-            </div>
-          </div>
         </div>`;
 
       document.querySelectorAll('.filter-btn[data-t]').forEach((b) => {
-        b.onclick = () => { tierFilter = b.dataset.t; render(); };
+        b.onclick = () => { trendFilter = b.dataset.t; render(); };
       });
-      const sel = document.getElementById('wl-theme');
-      if (sel) sel.onchange = (e) => { themeFilter = e.target.value; render(); };
+      const gSel = document.getElementById('wl-group');
+      if (gSel) gSel.onchange = (e) => { groupFilter = e.target.value; render(); };
+      const sSel = document.getElementById('wl-sort');
+      if (sSel) sSel.onchange = (e) => { sortBy = e.target.value; render(); };
       const inp = document.getElementById('wl-search');
       if (inp) {
         inp.addEventListener('input', (e) => {
@@ -1109,6 +1387,120 @@
     }
     render();
     document.title = 'Watchlist · Market Desk';
+    window.scrollTo(0, 0);
+  }
+
+  async function earningsHubPage() {
+    markNav('earnings');
+    $('#view').innerHTML = '<div class="sub-wrap"><p class="busy">Building visual earnings hub…</p></div>';
+    const items = bySection('Earnings');
+    const docs = await Promise.all(items.map(async (x) => {
+      try {
+        const d = await getDoc(x.id);
+        const vis = buildEarningsVisual(d.html, true);
+        const symMatch = x.title.match(/^([A-Z]{1,5})\b/);
+        const sym = symMatch ? symMatch[1] : '';
+        return { x, sym, vis };
+      } catch {
+        return { x, sym: '', vis: null };
+      }
+    }));
+
+    // Keep latest report per company by default, with toggle to show all historical quarters
+    const seenSym = new Set();
+    const latestPerCo = docs.filter((item) => {
+      if (!item.sym) return true;
+      if (seenSym.has(item.sym)) return false;
+      seenSym.add(item.sym);
+      return true;
+    });
+
+    let filterKey = 'all';
+    let showAllQuarters = false;
+    let q = '';
+
+    const raisedCount = latestPerCo.filter((i) => i.vis?.outlookKey === 'raised').length;
+    const steadyCount = latestPerCo.filter((i) => i.vis?.outlookKey === 'steady').length;
+    const cautionCount = latestPerCo.filter((i) => i.vis?.outlookKey === 'caution').length;
+
+    function render() {
+      const base = showAllQuarters ? docs : latestPerCo;
+      const term = q.trim().toLowerCase();
+      const filtered = base.filter((i) => {
+        if (filterKey !== 'all' && i.vis?.outlookKey !== filterKey) return false;
+        if (term && !(i.x.title + ' ' + i.sym + ' ' + (i.vis?.driverText || '') + ' ' + (i.vis?.riskText || '')).toLowerCase().includes(term)) return false;
+        return true;
+      });
+
+      $('#view').innerHTML = `
+        <section class="ds-hero">
+          <div class="ds-hero-in">
+            <span class="kicker kicker-light">Earnings Research · ${latestPerCo.length} Companies · ${items.length} Quarterly Reports</span>
+            <h1 class="hero-h1">Earnings breakdowns: revenue growth, guidance revisions, and key risks</h1>
+            <p class="hero-summary">Every quarterly report distilled into headline numbers, expected growth or slowdown signals, and the single biggest risk to watch. Click any company to open its full earnings report or live stock analysis.</p>
+            <div class="ds-hero-actions">
+              <a class="ds-btn-primary" href="#/doc/watchlist">Open Live Watchlist →</a>
+            </div>
+          </div>
+        </section>
+        <div class="sub-wrap">
+          <div class="ds-kpi-strip">
+            <div class="ds-kpi"><span class="ds-kpi-lbl">Companies Covered</span><span class="ds-kpi-val">${latestPerCo.length}</span><span class="ds-kpi-sub">${items.length} total quarterly breakdowns</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">Growth / Raised</span><span class="ds-kpi-val is-good">${raisedCount}</span><span class="ds-kpi-sub">Guidance raised or accelerating demand</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">Steady / Held</span><span class="ds-kpi-val is-warn">${steadyCount}</span><span class="ds-kpi-sub">In-line or guidance held</span></div>
+            <div class="ds-kpi"><span class="ds-kpi-lbl">Caution / Slowing</span><span class="ds-kpi-val is-bad">${cautionCount}</span><span class="ds-kpi-sub">Cut guidance or slowing pace</span></div>
+          </div>
+
+          <div class="ds-controls">
+            <div class="ds-chips">
+              <button class="filter-btn${filterKey === 'all' ? ' on' : ''}" data-ef="all">All (${base.length})</button>
+              <button class="filter-btn${filterKey === 'raised' ? ' on' : ''}" data-ef="raised">Growth / Raised</button>
+              <button class="filter-btn${filterKey === 'steady' ? ' on' : ''}" data-ef="steady">Steady / Held</button>
+              <button class="filter-btn${filterKey === 'caution' ? ' on' : ''}" data-ef="caution">Caution / Slowing</button>
+              <button class="filter-btn${showAllQuarters ? ' on' : ''}" id="ef-allq">${showAllQuarters ? 'Showing All Quarters' : 'Latest Quarter Only'}</button>
+            </div>
+            <div class="ds-inputs">
+              <input type="search" class="ds-input" id="ef-search" placeholder="Filter company or metric…" value="${escH(q)}" aria-label="Search earnings">
+            </div>
+          </div>
+
+          <div class="earn-hub-grid">
+            ${filtered.length ? filtered.map((item) => `
+              <article class="earn-hub-card">
+                <div class="earn-hub-head">
+                  <div>
+                    ${item.sym ? `<a class="chart-tk-badge" href="#/t/${escH(item.sym)}" style="text-decoration:none">${escH(item.sym)}</a>` : ''}
+                    <h3 class="earn-hub-title">${escH(cleanTitle(item.x.title))}</h3>
+                  </div>
+                  <span class="tk-contract-meta">${fmt(item.x.date)}</span>
+                </div>
+                ${item.vis ? item.vis.html : `<p class="tk-analysis-body">${escH(cleanSummary(item.x.summary || '', 180))}</p>`}
+                <div class="earn-hub-actions">
+                  ${item.sym ? `<a href="#/t/${escH(item.sym)}">${escH(item.sym)} Company Page →</a>` : '<span></span>'}
+                  <a href="#/doc/${item.x.id}">Full Earnings Report →</a>
+                </div>
+              </article>`).join('') : '<p class="empty">No earnings reports match that filter.</p>'}
+          </div>
+        </div>`;
+
+      document.querySelectorAll('.filter-btn[data-ef]').forEach((b) => {
+        b.onclick = () => { filterKey = b.dataset.ef; render(); };
+      });
+      const allqBtn = document.getElementById('ef-allq');
+      if (allqBtn) allqBtn.onclick = () => { showAllQuarters = !showAllQuarters; render(); };
+      const inp = document.getElementById('ef-search');
+      if (inp) {
+        inp.addEventListener('input', (e) => {
+          q = e.target.value;
+          const pos = e.target.selectionStart;
+          render();
+          const next = document.getElementById('ef-search');
+          if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+        });
+      }
+    }
+    render();
+    document.title = 'Earnings Breakdowns · Market Desk';
     window.scrollTo(0, 0);
   }
 
@@ -1319,13 +1711,30 @@
     const i = sib.findIndex((x) => x.id === id);
     const newer = sib[i - 1], older = sib[i + 1];
 
+    const isEarningsDoc = meta.section === 'Earnings';
+    const earnVis = isEarningsDoc && !d.styled ? buildEarningsVisual(d.html, false) : null;
+    const earnSymMatch = isEarningsDoc ? d.title.match(/^([A-Z]{1,5})\b/) : null;
+    const earnSym = earnSymMatch ? earnSymMatch[1] : '';
+    const earnVisCardHTML = earnVis ? `
+      <section class="tk-analysis-card is-earnings" style="margin:18px 0 24px" aria-label="Visual Earnings Summary">
+        <div class="tk-analysis-hd">
+          <h2 class="tk-analysis-title" style="font-size:1.08rem">${earnSym ? `${escH(earnSym)} Visual Earnings Snapshot` : 'Visual Earnings Snapshot'}</h2>
+          ${earnSym ? `<a class="sec-link" href="#/t/${escH(earnSym)}">Open ${escH(earnSym)} Company Page →</a>` : ''}
+        </div>
+        <div class="tk-analysis-body">${earnVis.html}</div>
+        ${(earnVis.chartRead || earnVis.changeRead) ? `<div class="tk-analysis-body" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+          ${earnVis.chartRead ? `<p style="margin:0 0 6px"><strong>Chart &amp; Price Structure:</strong> ${escH(earnVis.chartRead)}</p>` : ''}
+          ${earnVis.changeRead ? `<p style="margin:0"><strong>What Would Change This Read:</strong> ${escH(earnVis.changeRead)}</p>` : ''}
+        </div>` : ''}
+      </section>` : '';
+
     // Extract tracked tickers mentioned in title or summary for instant 1-click jump from the Executive Strip
     const knownSet = new Set([...TICKERS, 'SPX', 'VRT', 'CRDO', 'INTC', 'HOOD', 'SHOP', 'ANT', 'JPM', 'BAC', 'XLF', 'USO', 'AVGO', 'META', 'MSFT', 'WMT', 'TSM', 'UAL', 'CVX', 'CRWV']);
     const titleTks = [...new Set(((d.title + ' ' + (meta.summary || '')).match(/\b[A-Z]{2,5}\b/g) || []).filter((t) => knownSet.has(t)).map((t) => (t === 'SPY' ? 'SPX' : t)))].slice(0, 6);
     const plainBodyStart = (d.html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 260).toLowerCase();
     const execSummary = meta.summary ? cleanSummary(meta.summary, 200) : '';
     const isDup = execSummary && plainBodyStart.includes(execSummary.slice(0, 40).toLowerCase());
-    const execStripHTML = !d.styled && ((!isDup && execSummary) || titleTks.length) ? `
+    const execStripHTML = !d.styled && !earnVisCardHTML && ((!isDup && execSummary) || titleTks.length) ? `
       <aside class="doc-exec" aria-label="Tickers and quick actions">
         <span class="doc-exec-lbl">${titleTks.length ? 'Tickers in Focus' : 'Key Takeaway'} · ${escH(meta.section)}</span>
         ${titleTks.length ? `<div class="doc-exec-tickers">${titleTks.map((t) => `<a class="tk-pill" style="background:var(--bg-elev);color:var(--accent2)" href="#/t/${t}">${t} Dossier →</a>`).join('')}</div>` : ''}
@@ -1342,7 +1751,7 @@
       </div>
       ${d.styled
         ? `<div class="styled-wrap"><iframe class="styled" title="${escH(cleanTitle(d.title))}" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" scrolling="no"></iframe></div><details class="plain"><summary>Plain text &amp; sharp chart version</summary><article class="doc">${d.html}</article></details>`
-        : `${staleNote(meta)}${execStripHTML}<article class="doc">${d.html}</article>`}
+        : `${staleNote(meta)}${earnVisCardHTML}${execStripHTML}<article class="doc">${d.html}</article>`}
       ${(older || newer) ? `<nav class="pager" aria-label="More in ${escH(meta.section)}">${older ? `<a href="#/doc/${older.id}"><span>${meta.date ? 'Earlier' : 'Next'}</span>${escH(cleanTitle(older.title))}</a>` : ''}${newer ? `<a class="next" href="#/doc/${newer.id}"><span>${meta.date ? 'Later' : 'Previous'}</span>${escH(cleanTitle(newer.title))}</a>` : ''}</nav>` : ''}
     </div>`;
     if (d.styled) showStyled(d.styled);
@@ -1809,8 +2218,11 @@
         const lastX = slice[slice.length - 1].x;
         let xMin = Math.max(0, slice[0].x - 24);
         const visible = candles.filter((c) => c.x >= xMin - 2 && c.x <= lastX + 4);
+        const visLabelYs = (kept.length ? kept : levelPairs).map((k) => k.y);
         const yMin = Math.max(0, Math.min(...visible.map((c) => c.hiY)) - 26);
-        const yMax = Math.min(368, Math.max(...visible.map((c) => c.loY)) + 20);
+        const maxCandleLo = Math.max(...visible.map((c) => c.loY));
+        const maxLabelY = visLabelYs.length ? Math.max(...visLabelYs.filter((y) => y <= maxCandleLo + 45)) : maxCandleLo;
+        const yMax = Math.min(origVB[3], Math.max(maxCandleLo + 24, maxLabelY + 18));
         const vbH = Math.max(130, yMax - yMin);
         const labelPad = 118;
         let labelX = lastX + 14;
@@ -2084,148 +2496,19 @@
       }
     }
 
-    function buildEarningsVisualHTML(eb, leadText) {
-      const shortH = [...eb.querySelectorAll('h2, h3')].find((h) => /short version|summary|takeaway|key numbers/i.test(h.textContent));
-      let shortUl = null;
-      if (shortH) {
-        let n = shortH.nextElementSibling;
-        while (n && !/^H[1-3]$/.test(n.tagName)) {
-          if (n.tagName === 'UL') { shortUl = n; break; }
-          n = n.nextElementSibling;
-        }
-      }
-      if (!shortUl) shortUl = eb.querySelector('ul');
-      const map = { demand: '', guidance: '', worry: '' };
-      if (shortUl) {
-        shortUl.querySelectorAll('li').forEach((li) => {
-          const raw = li.textContent.replace(/\s+/g, ' ').trim();
-          if (/^demand:/i.test(raw)) map.demand = raw.replace(/^demand:\s*/i, '').trim();
-          else if (/^guidance:/i.test(raw)) map.guidance = raw.replace(/^guidance:\s*/i, '').trim();
-          else if (/^(biggest worry|worry|risk|caution):/i.test(raw)) map.worry = raw.replace(/^[^:]+:\s*/i, '').trim();
-        });
-      }
-      const combined = `${map.demand} ${map.guidance} ${map.worry}`;
-      if (!combined.trim() && !leadText) return '';
-
-      // 1) Expected Growth / Trajectory Outlook Badge
-      const gLower = map.guidance.toLowerCase();
-      const dLower = map.demand.toLowerCase();
-      let outlookLbl = 'Outlook: Mixed / Watch';
-      let outlookCls = 'is-warn';
-      if (/raised|higher|up\s+to/i.test(gLower)) {
-        outlookLbl = /slow|cut|weak/i.test(dLower) ? 'Guidance Raised · Mixed Demand' : 'Expected Growth · Guidance Raised';
-        outlookCls = 'is-up';
-      } else if (/cut|lower|miss|decline|down/i.test(gLower) || /slowing|fell|declined/i.test(dLower)) {
-        outlookLbl = 'Caution · Slowing / Lowered';
-        outlookCls = 'is-dn';
-      } else if (/held|reaffirmed|inline|in line/i.test(gLower)) {
-        outlookLbl = 'Outlook Steady · Guidance Held';
-        outlookCls = 'is-warn';
-      }
-
-      // 2) Extract Visual KPI Tiles (up to 4)
-      const tiles = [];
-      const revGrowth = map.demand.match(/(?:revenue|oci|sales|commercial)[^.;]*?([+−-]?\d+(?:\.\d+)?%|\bup\s+\d+(?:\.\d+)?%|\bdown\s+\d+(?:\.\d+)?%)/i);
-      if (revGrowth) {
-        let v = revGrowth[1].replace(/^up\s+/i, '+').replace(/^down\s+/i, '−').replace(/^-/, '−');
-        if (!/^[+−]/.test(v)) v = '+' + v;
-        tiles.push({ lbl: 'Demand Growth', val: v, cls: v.startsWith('−') ? 'is-bad' : 'is-good', sub: 'Latest reported pace' });
-      }
-      const revVal = map.demand.match(/revenue\s+(\$[\d.]+[BMK])/i);
-      if (revVal && tiles.length < 4) {
-        tiles.push({ lbl: 'Quarter Revenue', val: revVal[1], cls: '', sub: 'Reported top line' });
-      }
-      const revGuide = map.guidance.match(/(?:202\d|q[1-4]|fy\d+)?\s*revenue\s+(\$[\d.]+[BMK]?(?:[–-]\$?[\d.]+[BMK]?)?)/i);
-      if (revGuide && tiles.length < 4) {
-        tiles.push({ lbl: 'Revenue Guide', val: revGuide[1], cls: outlookCls === 'is-up' ? 'is-good' : '', sub: /raised/i.test(map.guidance) ? 'Raised outlook' : 'Management guide' });
-      }
-      const epsGuide = map.guidance.match(/(?:non-gaap\s+)?eps\s+(\$[\d.]+(?:[–-]\$?[\d.]+)?)/i);
-      if (epsGuide && tiles.length < 4) {
-        tiles.push({ lbl: 'EPS Outlook', val: epsGuide[1], cls: outlookCls === 'is-up' ? 'is-good' : '', sub: 'Guided range' });
-      }
-      const gmMatch = combined.match(/gross margin[^.;]*?(\d+(?:\.\d+)?(?:[–-]\d+(?:\.\d+)?)?%)/i);
-      if (gmMatch && tiles.length < 4) {
-        tiles.push({ lbl: 'Gross Margin', val: gmMatch[1], cls: '', sub: 'Profitability floor' });
-      }
-      const fcfMatch = combined.match(/free cash flow[^.;]*?([+−-]?\$[\d.]+(?:[–-]\$?[\d.]+)?[BMK])/i);
-      if (fcfMatch && tiles.length < 4) {
-        const fv = fcfMatch[1].replace(/^-/, '−');
-        tiles.push({ lbl: 'Free Cash Flow', val: fv, cls: fv.startsWith('−') ? 'is-bad' : 'is-good', sub: 'Cash generation' });
-      }
-
-      // 3) Visual Comparison Bars: Prior -> New Guidance revisions & Customer Concentration
-      const visBars = [];
-      const parseRangeMid = (str) => {
-        const nums = (str.match(/[\d.]+/g) || []).map(Number).filter(Number.isFinite);
-        return nums.length >= 2 ? (nums[0] + nums[1]) / 2 : (nums[0] || 0);
-      };
-      const revRevise = map.guidance.match(/revenue\s+(\$[\d.]+[BMK]?(?:[–-]\$?[\d.]+[BMK]?)?),?\s*\(?from\s+(\$[\d.]+[BMK]?(?:[–-]\$?[\d.]+[BMK]?)?)\)?/i);
-      if (revRevise) {
-        const newMid = parseRangeMid(revRevise[1]);
-        const oldMid = parseRangeMid(revRevise[2]);
-        if (newMid > 0 && oldMid > 0) {
-          const pctChg = ((newMid - oldMid) / oldMid) * 100;
-          const priorPct = Math.min(92, Math.max(20, (oldMid / Math.max(newMid, oldMid)) * 100));
-          const liftPct = Math.max(4, 100 - priorPct);
-          visBars.push(`<div class="earn-bar-box">
-            <div class="earn-bar-top"><strong>Revenue Guidance Revision</strong><span class="earn-bar-delta ${pctChg >= 0 ? 'is-good' : 'is-bad'}">${pctChg >= 0 ? '▲ +' : '▼ −'}${Math.abs(pctChg).toFixed(1)}% midpoint</span></div>
-            <div class="earn-bar-track"><span class="earn-bar-seg is-prior" style="width:${priorPct.toFixed(1)}%"></span><span class="earn-bar-seg ${pctChg >= 0 ? 'is-new' : 'is-risk1'}" style="width:${liftPct.toFixed(1)}%"></span></div>
-            <div class="earn-bar-legend"><span>Prior: ${escH(revRevise[2])}</span><span>Updated: <strong>${escH(revRevise[1])}</strong></span></div>
-          </div>`);
-        }
-      }
-      const epsRevise = map.guidance.match(/eps\s+(\$[\d.]+(?:[–-]\$?[\d.]+)?),?\s*\(?from\s+(\$[\d.]+(?:[–-]\$?[\d.]+)?)\)?/i);
-      if (epsRevise) {
-        const newMid = parseRangeMid(epsRevise[1]);
-        const oldMid = parseRangeMid(epsRevise[2]);
-        if (newMid > 0 && oldMid > 0) {
-          const pctChg = ((newMid - oldMid) / oldMid) * 100;
-          const priorPct = Math.min(92, Math.max(20, (oldMid / Math.max(newMid, oldMid)) * 100));
-          const liftPct = Math.max(4, 100 - priorPct);
-          visBars.push(`<div class="earn-bar-box">
-            <div class="earn-bar-top"><strong>EPS Guidance Revision</strong><span class="earn-bar-delta ${pctChg >= 0 ? 'is-good' : 'is-bad'}">${pctChg >= 0 ? '▲ +' : '▼ −'}${Math.abs(pctChg).toFixed(1)}% midpoint</span></div>
-            <div class="earn-bar-track"><span class="earn-bar-seg is-prior" style="width:${priorPct.toFixed(1)}%"></span><span class="earn-bar-seg ${pctChg >= 0 ? 'is-new' : 'is-risk1'}" style="width:${liftPct.toFixed(1)}%"></span></div>
-            <div class="earn-bar-legend"><span>Prior: ${escH(epsRevise[2])}</span><span>Updated: <strong>${escH(epsRevise[1])}</strong></span></div>
-          </div>`);
-        }
-      }
-      const concMatch = map.worry.match(/(\d+(?:\.\d+)?)%\s+and\s+(\d+(?:\.\d+)?)%\s+of\s+revenue/i);
-      if (concMatch) {
-        const c1 = Number(concMatch[1]), c2 = Number(concMatch[2]), rest = Math.max(0, 100 - c1 - c2);
-        visBars.push(`<div class="earn-bar-box">
-          <div class="earn-bar-top"><strong>Customer Revenue Concentration</strong><span class="earn-bar-delta is-bad">${(c1 + c2).toFixed(0)}% in top 2 customers</span></div>
-          <div class="earn-bar-track"><span class="earn-bar-seg is-risk1" style="width:${c1}%"></span><span class="earn-bar-seg is-risk2" style="width:${c2}%"></span><span class="earn-bar-seg is-rest" style="width:${rest}%"></span></div>
-          <div class="earn-bar-legend"><span>Customer #1: ${c1}%</span><span>Customer #2: ${c2}%</span><span>All others: ${rest.toFixed(0)}%</span></div>
-        </div>`);
-      }
-
-      // 4) Non-repetitive Driver vs. Risk callouts (strip redundant opener when Driver + Risk already cover it)
-      const driverText = cleanSummary(map.demand || leadText, 145);
-      const riskText = cleanSummary(map.worry, 145);
-      const fallbackLead = (!driverText && !riskText && leadText) ? `<p>${escH(cleanSummary(leadText, 210))}</p>` : '';
-
-      return `<div class="earn-outlook-row"><span class="earn-outlook-badge ${outlookCls}">${escH(outlookLbl)}</span></div>
-        ${tiles.length ? `<div class="earn-kpi-grid">${tiles.map((t) => `<div class="earn-kpi-tile"><span class="earn-kpi-lbl">${escH(t.lbl)}</span><span class="earn-kpi-val ${t.cls}">${escH(t.val)}</span><span class="earn-kpi-sub">${escH(t.sub)}</span></div>`).join('')}</div>` : ''}
-        ${visBars.length ? `<div class="earn-vis-list">${visBars.join('')}</div>` : ''}
-        ${(driverText || riskText) ? `<div class="earn-split-notes">
-          ${driverText ? `<div class="earn-note-box is-driver"><strong>Growth Driver</strong>${escH(driverText)}</div>` : ''}
-          ${riskText ? `<div class="earn-note-box is-risk"><strong>Key Risk</strong>${escH(riskText)}</div>` : ''}
-        </div>` : fallbackLead}`;
-    }
-
     let latestEarnings = null;
     if (earn && earn.length) {
       const [ex, , ed] = earn[0];
-      const eb = parse(ed.html);
-      eb.querySelectorAll('style, svg, figure').forEach((el) => el.remove());
-      const leadP = [...eb.querySelectorAll('p')].find((p) => p.textContent.trim().length > 40 && !/research,\s*not investment advice/i.test(p.textContent));
-      const visHtml = buildEarningsVisualHTML(eb, leadP ? leadP.textContent.trim() : '');
-      if (visHtml) {
+      const vis = buildEarningsVisual(ed.html, false);
+      if (vis) {
         latestEarnings = {
           date: ex.date,
           docId: ex.id,
           title: cleanTitle(ex.title),
-          html: visHtml
+          html: vis.html,
+          chartRead: vis.chartRead,
+          changeRead: vis.changeRead,
+          outlookLbl: vis.outlookLbl,
         };
       }
     }
@@ -2252,11 +2535,18 @@
         const key = contractName.toLowerCase();
         if (seen.has(key)) continue;
         seen.add(key);
-        let n = h4.nextElementSibling, htmlBuf = '';
+        let n = h4.nextElementSibling, parts = [];
         while (n && !/^H[1-4]$/.test(n.tagName)) {
-          if (n.tagName !== 'FIGURE' && n.tagName !== 'SVG') htmlBuf += n.outerHTML;
+          if (n.tagName === 'P') {
+            const t = n.textContent.replace(/\s+/g, ' ').trim();
+            if (t.length > 15 && parts.length < 2) parts.push(`<p>${escH(cleanSummary(t, 210))}</p>`);
+          } else if (n.tagName === 'UL' && parts.length < 2) {
+            const items = [...n.querySelectorAll('li')].slice(0, 3).map((li) => `<li>${escH(cleanSummary(li.textContent.replace(/\s+/g, ' ').trim(), 130))}</li>`).join('');
+            if (items) parts.push(`<ul>${items}</ul>`);
+          }
           n = n.nextElementSibling;
         }
+        const htmlBuf = parts.join('');
         const statusClean = txt.replace(/^\d+\.\s*/, '').replace(new RegExp('^' + sym + '\\s+' + sym + '\\s+', 'i'), sym + ' ');
         contracts.push({
           contract: `${sym} ${contractName}`,
@@ -2274,19 +2564,36 @@
 
   async function ticker(sym) {
     sym = sym.toUpperCase().replace(/[^A-Z.]/g, '');
+    const myHash = location.hash;
     markNav('');
-    $('#view').innerHTML = `<div class="sub-wrap"><p class="crumb"><a href="#/">Overview</a> / Companies</p><h1 class="page-h1">${escH(sym)}</h1><p class="busy">Gathering price data, analysis, and option contracts for ${escH(sym)}…</p></div>`;
-    const all = await loadAll();
+    $('#view').innerHTML = `<div class="sub-wrap"><p class="crumb"><a href="#/">Overview</a> / Companies</p><h1 class="page-h1">${escH(sym)}</h1><p class="busy">Loading price data, visual earnings, and trade analysis for ${escH(sym)}…</p></div>`;
+
     const re = new RegExp('(^|[^A-Za-z0-9$])' + sym.replace('.', '\\.') + '(?![A-Za-z0-9])');
     const parse = (html) => new DOMParser().parseFromString(html, 'text/html').body;
 
-    const snap = extractTickerSnapshot(sym, all);
-    const earn = all.filter(([x]) => x.section === 'Earnings' && new RegExp('^' + sym + '\\b').test(x.title)).sort((a, b) => (b[0].date || '').localeCompare(a[0].date || ''));
-    const analysis = extractCompanyAnalysis(sym, all, earn);
-    const contracts = extractOptionContracts(sym, all);
+    // Fast-load core documents first (<150ms) instead of blocking on all 238 JSONs
+    const fastMeta = [
+      ...bySection('Daily Reports').slice(0, 4),
+      ...bySection('Weekly Reports').slice(0, 2),
+      ...bySection('Watchlist & Levels').filter((x) => /levels/i.test(x.id)).slice(0, 2),
+      ...bySection('Earnings').filter((x) => new RegExp('^' + sym + '\\b').test(x.title)),
+      ...bySection('Fib Library'),
+    ];
+    const seenMeta = new Set();
+    const uniqueFast = fastMeta.filter((x) => { if (seenMeta.has(x.id)) return false; seenMeta.add(x.id); return true; });
+    const [fastLoaded, thData] = await Promise.all([
+      Promise.all(uniqueFast.map((x) => getDoc(x.id).then((d) => [x, d.html.replace(/<[^>]+>/g, ' '), d]).catch(() => null))),
+      loadThemes(),
+    ]);
+    if (location.hash !== myHash) return;
+    const fastAll = fastLoaded.filter(Boolean);
+
+    const snap = extractTickerSnapshot(sym, fastAll);
+    const earn = fastAll.filter(([x]) => x.section === 'Earnings' && new RegExp('^' + sym + '\\b').test(x.title)).sort((a, b) => (b[0].date || '').localeCompare(a[0].date || ''));
+    const analysis = extractCompanyAnalysis(sym, fastAll, earn);
 
     let levels = '', chart = '';
-    for (const [x, , d] of all.filter(([x]) => x.section === 'Fib Library')) {
+    for (const [x, , d] of fastAll.filter(([x]) => x.section === 'Fib Library')) {
       const b = parse(d.html);
       for (const hd of b.querySelectorAll('h3,h4')) {
         if (!new RegExp('^' + sym + '\\b').test(hd.textContent.trim())) continue;
@@ -2296,30 +2603,31 @@
       }
     }
 
-    const earnHtml = earn.length ? `<h2 class="sec-h2" style="margin-top:34px">All Earnings Breakdowns</h2><div class="list" style="margin-top:12px">${earn.map(([x]) => rowHTML(x, false)).join('')}</div>` : '';
-    const dated = all.filter(([x]) => x.date).sort((a, b) => b[0].date.localeCompare(a[0].date));
-    for (const [x, , d] of dated) {
-      const m = d.html.match(new RegExp('<figure class="chart"><svg[^>]*data-ticker="' + sym + '"[\\s\\S]*?</svg></figure>'));
-      if (m) { chart = `${m[0]}<p class="lead" style="font-size:.86rem">Chart from <a href="#/doc/${x.id}">${escH(cleanTitle(x.title))}</a></p>`; break; }
-    }
-    const hits = all.filter(([x, text]) => x.section !== 'Scorecard' && (re.test(x.title) || re.test(text))).sort((a, b) => (b[0].date || '').localeCompare(a[0].date || ''));
-    const cleanProseSnip = (x, d) => {
-      if (x.summary && !/\$[\d.]+\s*close/i.test(x.summary)) return escH(cleanSummary(x.summary, 165));
-      const b = parse(d.html);
-      b.querySelectorAll('table, svg, figure, pre').forEach((el) => el.remove());
-      const ps = [...b.querySelectorAll('p, li')].map((el) => el.textContent.replace(/\s+/g, ' ').trim()).filter((t) => t.length > 30 && re.test(t));
-      return ps.length ? escH(cleanSummary(ps[0], 165)) : '';
+    const findChartIn = (docsArr) => {
+      const dated = docsArr.filter(([x]) => x.date).sort((a, b) => b[0].date.localeCompare(a[0].date));
+      const chartRe = new RegExp('<figure class="chart"><svg[^>]*data-ticker="' + sym + '"[\\s\\S]*?</svg></figure>');
+      for (const [x, , d] of dated) {
+        const m = d.html.match(chartRe);
+        if (m) return `${m[0]}<p class="lead" style="font-size:.86rem">Chart from <a href="#/doc/${x.id}">${escH(cleanTitle(x.title))}</a></p>`;
+      }
+      return '';
     };
-    const thData = await loadThemes();
+    chart = findChartIn(fastAll);
+
+    const earnHtml = earn.length ? `<h2 class="sec-h2" style="margin-top:34px">All Earnings Breakdowns</h2><div class="list" style="margin-top:12px">${earn.map(([x]) => rowHTML(x, false)).join('')}</div>` : '';
     const matchedThemes = (thData.themes || []).filter((th) => th.tickers.includes(sym));
-    const latestDateStr = snap.asOf ? fmt(snap.asOf) : (hits[0]?.[0]?.date ? fmt(hits[0][0].date) : '');
+    const latestDateStr = snap.asOf ? fmt(snap.asOf) : (earn[0]?.[0]?.date ? fmt(earn[0][0].date) : '');
 
     const pctClass = (v) => !v ? '' : v.startsWith('+') ? 'is-good' : (v.startsWith('−') || v.startsWith('-')) ? 'is-bad' : '';
     const pillClass = (v) => !v ? 'is-flat' : v.startsWith('+') ? 'is-up' : (v.startsWith('−') || v.startsWith('-')) ? 'is-dn' : 'is-flat';
-    const priceNum = parseFloat((snap.price || '').replace(/[^0-9.]/g, ''));
+    const parseVal = (s) => { const v = parseFloat((s || '').replace(/[^0-9.]/g, '')); return Number.isFinite(v) ? v : null; };
+    const priceNum = parseVal(snap.price);
+    const suppNum = parseVal(snap.supp);
+    const resNum = parseVal(snap.res);
+    const rsiNum = parseVal(snap.rsi);
     const maCls = (maStr) => {
-      const m = parseFloat((maStr || '').replace(/[^0-9.]/g, ''));
-      if (!Number.isFinite(priceNum) || !Number.isFinite(m)) return '';
+      const m = parseVal(maStr);
+      if (priceNum === null || m === null) return '';
       return priceNum >= m ? 'is-up' : 'is-dn';
     };
 
@@ -2344,23 +2652,59 @@
     ].filter(Boolean);
     const maStripHtml = maItems.length ? `<div class="tk-ma-strip" aria-label="Technical levels and moving averages">${maItems.join('')}</div>` : '';
 
+    // Build visual Support-to-Resistance Range Bar + Trade & Technical Analysis Card for EVERY company
+    let rangeBarHtml = '';
+    if (priceNum !== null && suppNum !== null && resNum !== null && resNum > suppNum) {
+      const posPct = Math.max(2, Math.min(98, ((priceNum - suppNum) / (resNum - suppNum)) * 100));
+      const toSupp = (((priceNum - suppNum) / priceNum) * 100).toFixed(1);
+      const toRes = (((resNum - priceNum) / priceNum) * 100).toFixed(1);
+      rangeBarHtml = `<div class="trade-range-box">
+        <div class="trade-range-top">
+          <span>Support <strong>${escH(snap.supp)}</strong> (−${toSupp}%)</span>
+          <span>Price <strong>${escH(snap.price)}</strong></span>
+          <span>Resistance <strong>${escH(snap.res)}</strong> (+${toRes}%)</span>
+        </div>
+        <div class="trade-range-track">
+          <span class="trade-range-fill" style="width:${posPct.toFixed(1)}%"></span>
+          <span class="trade-range-dot" style="left:${posPct.toFixed(1)}%" title="${escH(snap.price)}"></span>
+        </div>
+      </div>`;
+    }
+
+    const maNums = [
+      ['14-day', parseVal(snap.ma14)],
+      ['30-day', parseVal(snap.ma30)],
+      ['50-day', parseVal(snap.ma50)],
+      ['200-day', parseVal(snap.ma200)],
+    ].filter(([, v]) => v !== null);
+    const aboveCount = priceNum !== null ? maNums.filter(([, v]) => priceNum >= v).length : 0;
+    const rsiRead = rsiNum === null ? '' : rsiNum < 35 ? `RSI ${rsiNum.toFixed(0)} (oversold)` : rsiNum > 68 ? `RSI ${rsiNum.toFixed(0)} (stretched)` : `RSI ${rsiNum.toFixed(0)} (neutral momentum)`;
+    const structSummary = maNums.length && priceNum !== null
+      ? `Trading above <strong>${aboveCount} of ${maNums.length}</strong> key moving averages${snap.trend ? ` (${escH(snap.trend)} trend)` : ''}${rsiRead ? ` · ${rsiRead}` : ''}${snap.atr ? ` · Daily ATR ${escH(snap.atr)}` : ''}.`
+      : '';
+
     const analysisCards = [];
-    if (analysis.latestBrief || analysis.companyWatch) {
-      const briefDate = analysis.latestBrief?.date || analysis.companyWatch?.date;
-      const briefDocId = analysis.latestBrief?.docId || analysis.companyWatch?.docId;
+    const hasTradeData = !!(analysis.latestBrief || analysis.companyWatch || rangeBarHtml || structSummary || analysis.latestEarnings?.chartRead || analysis.latestEarnings?.changeRead);
+    if (hasTradeData) {
+      const briefDate = analysis.latestBrief?.date || analysis.companyWatch?.date || snap.asOf || analysis.latestEarnings?.date;
+      const briefDocId = analysis.latestBrief?.docId || analysis.companyWatch?.docId || snap.sourceId || analysis.latestEarnings?.docId;
       analysisCards.push(`<article class="tk-analysis-card">
         <div class="tk-analysis-hd">
-          <h3 class="tk-analysis-title">Latest Market &amp; Technical Analysis</h3>
-          <span class="tk-contract-meta">${fmt(briefDate)}</span>
+          <h3 class="tk-analysis-title">Trade &amp; Technical Analysis</h3>
+          ${briefDate ? `<span class="tk-contract-meta">${fmt(briefDate)}</span>` : ''}
         </div>
         <div class="tk-analysis-body">
+          ${rangeBarHtml}
+          ${structSummary ? `<p style="margin:0 0 10px">${structSummary}</p>` : ''}
           ${analysis.latestBrief ? analysis.latestBrief.html : ''}
           ${analysis.companyWatch ? `<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)"><strong>Company Watch (${fmt(analysis.companyWatch.date)}):</strong>${analysis.companyWatch.html}</div>` : ''}
+          ${analysis.latestEarnings?.chartRead ? `<div class="earn-note-box is-driver" style="margin-top:10px"><strong>Chart &amp; Price Structure</strong>${escH(analysis.latestEarnings.chartRead)}</div>` : ''}
+          ${analysis.latestEarnings?.changeRead ? `<div class="earn-note-box is-risk" style="margin-top:8px"><strong>What Would Change This Read</strong>${escH(analysis.latestEarnings.changeRead)}</div>` : ''}
         </div>
-        <div class="tk-analysis-foot">
-          <span>Source: Daily Market Debrief</span>
-          <a href="#/doc/${briefDocId}">Read full session report →</a>
-        </div>
+        ${briefDocId ? `<div class="tk-analysis-foot">
+          <span>Source: Market Desk Levels &amp; Reports</span>
+          <a href="#/doc/${briefDocId}">Read source report →</a>
+        </div>` : ''}
       </article>`);
     }
     if (analysis.latestEarnings) {
@@ -2387,31 +2731,6 @@
         ${analysisCards.join('')}
       </div>` : '';
 
-    const contractsSectionHtml = `
-      <div class="sec-head" style="margin-top:28px;margin-bottom:8px">
-        <div>
-          <span class="kicker">Options Research</span>
-          <h2 class="sec-h2">${escH(sym)} Option Contracts &amp; Structure</h2>
-        </div>
-        <a class="sec-link" href="#/doc/options-playbook">Options Playbook →</a>
-      </div>
-      ${contracts.length ? `<div class="tk-contract-grid${contracts.length === 1 ? ' is-single' : ''}">
-        ${contracts.map((c) => `
-          <article class="tk-contract-card">
-            <div class="tk-contract-hd">
-              <h3 class="tk-contract-name">${escH(c.contract)}</h3>
-              <span class="tk-contract-meta">${fmt(c.date)}</span>
-            </div>
-            <div class="tk-contract-body">${c.html || `<p>${escH(c.heading)}</p>`}</div>
-            <div class="tk-analysis-foot" style="margin-top:12px">
-              <span>${escH(c.docTitle)}</span>
-              <a href="#/doc/${c.docId}">Open report →</a>
-            </div>
-          </article>`).join('')}
-      </div>` : `<div class="tk-analysis-card" style="margin:12px 0 24px">
-        <div class="tk-analysis-body"><p>No active ${escH(sym)} option contract is currently on deck in the latest session reports. Check the <a href="#/doc/options-playbook">Options Playbook</a> or <a href="#/doc/options-cheap-liquid-options">Cheap &amp; Liquid Options screen</a> for liquidity and contract-selection standards.</p></div>
-      </div>`}`;
-
     const themeContextHtml = matchedThemes.length ? `
       <div class="sec-head" style="margin-top:34px;margin-bottom:14px">
         <div>
@@ -2436,14 +2755,14 @@
                 ${snap.day ? `<span class="dossier-chg-pill ${pillClass(snap.day)}">${escH(snap.day)} today</span>` : ''}
               </div>
               <div class="dossier-meta">
-                <span><strong>${hits.length}</strong> Research Notes</span>
+                <span><strong id="tk-hits-count">…</strong> Research Notes</span>
                 <span><strong>${earn.length}</strong> Earnings Breakdown${earn.length === 1 ? '' : 's'}</span>
                 ${snap.trend ? `<span>Trend <strong>${escH(snap.trend)}</strong></span>` : ''}
                 ${snap.rsi ? `<span>RSI <strong>${escH(snap.rsi)}</strong></span>` : ''}
               </div>
               ${matchedThemes.length ? `<div class="dossier-themes">${matchedThemes.map((th) => `<a class="dossier-theme-tag" href="#/themes">Theme: ${escH(th.name)}</a>`).join('')}</div>` : ''}
             </div>
-            <a class="hero-cta" href="#/doc/watchlist">View full watchlist <span aria-hidden="true">→</span></a>
+            <a class="ds-btn-primary" href="#/doc/watchlist">View full watchlist <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>
@@ -2451,18 +2770,84 @@
         ${perfKpiHtml}
         ${maStripHtml}
         ${analysisSectionHtml}
-        ${chart ? `${chart}` : ''}
-        ${contractsSectionHtml}
+        <div id="tk-chart-slot">${chart}</div>
+        <div id="tk-contracts-slot">
+          <div class="sec-head" style="margin-top:28px;margin-bottom:8px">
+            <div>
+              <span class="kicker">Options Research</span>
+              <h2 class="sec-h2">${escH(sym)} Option Contracts &amp; Structure</h2>
+            </div>
+            <a class="sec-link" href="#/doc/options-playbook">Options Playbook →</a>
+          </div>
+          <p class="busy" style="margin:10px 0">Scanning session reports for ${escH(sym)} option contracts…</p>
+        </div>
         ${themeContextHtml}
         ${earnHtml}
         ${levels ? `<h2 class="sec-h2" style="margin-top:34px">Key Levels</h2><article class="doc">${levels}</article>` : ''}
         <h2 class="sec-h2" style="margin-top:34px">Recent Coverage</h2>
-        ${hits.length ? `<div class="list" style="margin-top:12px">${hits.slice(0, 15).map(([x, , d]) => { const sn = cleanProseSnip(x, d); return `<a class="row" href="#/doc/${x.id}"><span class="d">${fmt(x.date)}</span><span class="tt"><span class="tag">${escH(x.section)}</span>${escH(cleanTitle(x.title))}</span>${sn ? `<span class="sm">${sn}</span>` : ''}</a>`; }).join('')}</div>` : '<p class="empty">No notes mention it yet.</p>'}
+        <div id="tk-coverage-slot"><p class="busy" style="margin:10px 0">Loading full archive coverage…</p></div>
       </div>`;
     document.title = (snap.price ? `${sym} ${snap.price} · ` : `${sym} · `) + 'Market Desk';
     enhanceCharts();
     enhanceTables();
     window.scrollTo(0, 0);
+
+    // Background hydration for full archive (older charts, option contracts, and recent coverage)
+    loadAll().then((all) => {
+      if (location.hash !== myHash) return;
+      if (!chart) {
+        const deepChart = findChartIn(all);
+        const chartSlot = document.getElementById('tk-chart-slot');
+        if (deepChart && chartSlot) {
+          chartSlot.innerHTML = deepChart;
+          enhanceCharts();
+        }
+      }
+      const contracts = extractOptionContracts(sym, all);
+      const contractsSlot = document.getElementById('tk-contracts-slot');
+      if (contractsSlot) {
+        contractsSlot.innerHTML = `
+          <div class="sec-head" style="margin-top:28px;margin-bottom:8px">
+            <div>
+              <span class="kicker">Options Research</span>
+              <h2 class="sec-h2">${escH(sym)} Option Contracts &amp; Structure</h2>
+            </div>
+            <a class="sec-link" href="#/doc/options-playbook">Options Playbook →</a>
+          </div>
+          ${contracts.length ? `<div class="tk-contract-grid${contracts.length === 1 ? ' is-single' : ''}">
+            ${contracts.map((c) => `
+              <article class="tk-contract-card">
+                <div class="tk-contract-hd">
+                  <h3 class="tk-contract-name">${escH(c.contract)}</h3>
+                  <span class="tk-contract-meta">${fmt(c.date)}</span>
+                </div>
+                <div class="tk-contract-body">${c.html || `<p>${escH(c.heading)}</p>`}</div>
+                <div class="tk-analysis-foot" style="margin-top:12px">
+                  <span>${escH(c.docTitle)}</span>
+                  <a href="#/doc/${c.docId}">Open report →</a>
+                </div>
+              </article>`).join('')}
+          </div>` : `<div class="tk-analysis-card" style="margin:12px 0 24px">
+            <div class="tk-analysis-body"><p>No active ${escH(sym)} option contract is currently on deck in the latest session reports. Check the <a href="#/doc/options-playbook">Options Playbook</a> or <a href="#/doc/options-cheap-liquid-options">Cheap &amp; Liquid Options screen</a> for liquidity and contract-selection standards.</p></div>
+          </div>`}`;
+      }
+      const hits = all.filter(([x, text]) => x.section !== 'Scorecard' && (re.test(x.title) || re.test(text))).sort((a, b) => (b[0].date || '').localeCompare(a[0].date || ''));
+      const hitsCountEl = document.getElementById('tk-hits-count');
+      if (hitsCountEl) hitsCountEl.textContent = String(hits.length);
+      const cleanProseSnip = (x, d) => {
+        if (x.summary && !/\$[\d.]+\s*close/i.test(x.summary)) return escH(cleanSummary(x.summary, 165));
+        const b = parse(d.html);
+        b.querySelectorAll('table, svg, figure, pre').forEach((el) => el.remove());
+        const ps = [...b.querySelectorAll('p, li')].map((el) => el.textContent.replace(/\s+/g, ' ').trim()).filter((t) => t.length > 30 && re.test(t));
+        return ps.length ? escH(cleanSummary(ps[0], 165)) : '';
+      };
+      const covSlot = document.getElementById('tk-coverage-slot');
+      if (covSlot) {
+        covSlot.innerHTML = hits.length
+          ? `<div class="list" style="margin-top:12px">${hits.slice(0, 15).map(([x, , d]) => { const sn = cleanProseSnip(x, d); return `<a class="row" href="#/doc/${x.id}"><span class="d">${fmt(x.date)}</span><span class="tt"><span class="tag">${escH(x.section)}</span>${escH(cleanTitle(x.title))}</span>${sn ? `<span class="sm">${sn}</span>` : ''}</a>`; }).join('')}</div>`
+          : '<p class="empty">No notes mention it yet.</p>';
+      }
+    }).catch(() => {});
   }
 
   async function search(q) {
@@ -2505,7 +2890,8 @@
     if (h === 'themes' || h === 'doc/themes') themesPage().catch(err);
     else if (h === 'doc/watchlist') watchlistPage().catch(err);
     else if (h === 'doc/fomc-minutes-timeline') fomcTimelinePage().catch(err);
-    else if (h === 's/daily-reports') dailyReportsPage();
+    else if (h === 's/daily-reports') dailyReportsPage().catch(err);
+    else if (h === 's/earnings') earningsHubPage().catch(err);
     else if (h === 'library') libraryPage();
     else if (h.startsWith('doc/')) {
       const id = h.slice(4);

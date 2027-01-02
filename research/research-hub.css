@@ -796,7 +796,6 @@ main#view {
   align-items: center;
   color: var(--text-dim);
   font-size: 0.88rem;
-  max-width: 800px;
   margin-bottom: 22px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--border);
@@ -1171,7 +1170,7 @@ mark { background: rgba(201, 168, 76, 0.32); color: inherit; padding: 0 2px; bor
 .ds-hero {
   background: var(--navy-deep);
   color: #F5F0E8;
-  padding: 44px 0 46px;
+  padding: 32px 0 34px;
   border-bottom: 3px solid var(--accent);
 }
 .ds-hero-in {
@@ -1382,6 +1381,7 @@ mark { background: rgba(201, 168, 76, 0.32); color: inherit; padding: 0 2px; bor
   font-size: 0.86rem;
   color: var(--text);
 }
+.ds-input { min-width: 230px; }
 .ds-input:focus, .ds-select:focus {
   outline: 2px solid var(--accent2);
   outline-offset: 1px;
@@ -1647,6 +1647,7 @@ mark { background: rgba(201, 168, 76, 0.32); color: inherit; padding: 0 2px; bor
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
+  align-items: start;
   margin: 14px 0 28px;
 }
 .tk-analysis-grid.is-single {
@@ -1703,6 +1704,7 @@ mark { background: rgba(201, 168, 76, 0.32); color: inherit; padding: 0 2px; bor
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
+  align-items: start;
   margin: 14px 0 28px;
 }
 .tk-contract-card {
@@ -1764,9 +1766,13 @@ mark { background: rgba(201, 168, 76, 0.32); color: inherit; padding: 0 2px; bor
 
 .earn-kpi-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 10px;
   margin: 6px 0 10px;
+}
+.tk-analysis-grid .earn-kpi-grid,
+.earn-hub-card .earn-kpi-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .earn-kpi-tile {
   background: var(--bg);
@@ -2078,7 +2084,7 @@ figure.chart.chart-full-on .chart-rsi-panel {
 }
 .hbar-row {
   display: grid;
-  grid-template-columns: 168px minmax(0, 1fr) 136px;
+  grid-template-columns: 168px minmax(0, 1fr) 210px;
   align-items: center;
   gap: 12px;
   text-decoration: none;
@@ -2172,6 +2178,125 @@ figure.chart.chart-full-on .chart-rsi-panel {
     grid-column: 1 / -1;
     height: 14px;
   }
+}
+
+/* ── Company Business Highlights & Trade Range Visual ── */
+.earn-biz-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 6px 0 8px;
+}
+.earn-biz-box h4 {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent2);
+  margin: 0 0 6px;
+}
+.earn-biz-list {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 0.83rem;
+  line-height: 1.48;
+  color: var(--text);
+}
+.earn-biz-list li { margin-bottom: 4px; }
+.earn-biz-list li:last-child { margin-bottom: 0; }
+
+.trade-range-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 13px;
+  margin: 4px 0 10px;
+  font-variant-numeric: tabular-nums;
+}
+.trade-range-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.76rem;
+  margin-bottom: 8px;
+}
+.trade-range-top strong { color: var(--accent2); }
+.trade-range-track {
+  position: relative;
+  height: 10px;
+  background: linear-gradient(90deg, rgba(31,111,84,0.22) 0%, #E8E0D1 50%, rgba(158,42,43,0.22) 100%);
+  border-radius: 999px;
+}
+.trade-range-dot {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent2);
+  border: 2.5px solid var(--accent);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 1px 4px rgba(20, 29, 41, 0.25);
+}
+.trade-range-ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  margin-top: 7px;
+}
+.trade-range-ends strong { color: var(--accent2); }
+
+/* ── Earnings Hub Card Grid ── */
+.earn-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+  margin-top: 16px;
+}
+.earn-hub-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.earn-hub-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.earn-hub-title {
+  font-family: var(--serif);
+  font-size: 1.24rem;
+  font-weight: 600;
+  color: var(--accent2);
+  margin: 4px 0 0;
+  line-height: 1.2;
+}
+.earn-hub-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.earn-hub-actions a { color: var(--accent2); }
+
+@media (max-width: 900px) {
+  .earn-hub-grid { grid-template-columns: minmax(0, 1fr); }
 }
 .chart-pattern-panel {
   display: none;
