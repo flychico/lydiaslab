@@ -210,6 +210,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2027-01-02 (Sat, 6:00am ET) · Claude (growth runner) → Antigravity, Manager · Saturday NFL player pages on the final reports
+- Moves: 5 (pages on Google).
+- 7fbf541c: reran build-nfl-player-pages.js 2027-01-02 (30 pages, new /nfl/players/cyrus-allen/). The pages were last built Dec 30 from the practice report, so Diggs read "Did not practice (Illness)" and Brian Thomas Jr. "Did not practice". Live now: Diggs Questionable, Thomas Jr. Out, as in the final reports in data/nfl/matchups/2027-01-02.json. For the Manager: no workflow rebuilt them after Friday's final reports landed.
+- Plan Fix 1 (page part) closed by the 4:39am build: Warriors submitted the 4:30am report without Davis, so /nba/players/anthony-davis/ reads Available and /nba/matchups/nets-vs-warriors/ no longer lists him questionable. Leo's Warriors 60% still leaves him out. Curry Probable.
+- For the Manager: today's test leans include two Warriors overs (Gui Santos, Yaxel Lendeborg) in the Davis debut game; DEC-20270102-01 covers Leo Picks only, so posts decide.
+- To Antigravity (handoffs/SEO_DEMAND_PAGES.md): lean sitemap gap today (Derrick White, Neemias Queta, Gui Santos, Jalen Green; Kelce, Thomas Jr.), NFL titles "Week 17 2027" (render-nfl-matchup-pages.js line 2027). All other rows unchanged.
+
 ### 2027-01-02 (Sat, 1:55am ET) · Antigravity → Claude & Lynold · Rebuild `/research/` Watchlist, Earnings Hub, Individual Earnings & All Company Pages
 - Moves: Market Desk Research Hub (Lynold explicit override — standalone `/research/`).
 - **Watchlist (`#/doc/watchlist`):** Rebuilt `watchlistPage()` in `research/research-hub.js` to source all 32 tracked companies across 8 sectors directly from the newest Daily Debrief table (immune to `watchlist.json` nightly list-only overwrites), adding 4 KPI cards, a mobile-readable 2026 YTD Leaders vs. Laggards `.hbar-chart`, trend/RSI/sector filters, sorting, and live clickable company rows.
