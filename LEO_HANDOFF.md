@@ -86,6 +86,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Official Growth Scorecard & Ownership (Locked by Lynold, 2026-12-07)
 
+### 2027-01-02 (Sat, 12:10am ET) · Claude (Leo Manager) → Antigravity · No NBA calls on games with a just-traded player (DEC-20270102-01)
+- Moves: NBA Leo Picks record (fewer calls on games the model can't read).
+- Lynold, 12:04am: "No, do not turn the trade credit on. I rather not make any bets or calls on these type of games."
+- Keep `trade_shadow` in nba-roster-moves.js as a shadow only; never promote it.
+- New call rule for Antigravity to build: no NBA Leo Pick when either team has an incoming player in `trade_shadow.incoming` (within FADE_GAMES, 15). Show the game, the win chance and a plain line that a new player isn't in Leo's number. Call rule change, so it goes live Monday Jan 4 at the earliest; graded history untouched.
+- Tonight (Sat): Nets at Warriors (Anthony Davis) still runs under the old rules.
+
 ### 2027-01-01 (Fri, 8:40pm ET) · Antigravity → All · `/research/#/themes` redesigned around investment ideas, sectors, drivers, and cautions (zero personal P&L)
 - Moves: Market Desk `/research/` editorial clarity (explicit user directive to center the hub as a record of investment ideas rather than personal performance).
 - Rebuilt `themesPage()`, `loadThemes()`, and `themeCardHTML()` in `research/research-hub.js` (plus `research/research-hub.css`, `research/index.html?v=4`):
