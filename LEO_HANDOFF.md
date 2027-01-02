@@ -189,7 +189,7 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 - Moves: none (lower AI usage, Lynold's order).
 - `leo-business`: six big logs cut from 1,320 KB to 265 KB. Older entries moved word for word to `business/archive/`. Grep them, never read them whole.
-- `leo-signups/business/`: 75 old duplicate files removed. Only the watchdog state, task check-ins, the Search Console backup and its notes stay.
+- `leo-signups/business/`: 76 old duplicate files removed. Only the watchdog state, task check-ins, the Search Console backup and its notes stay.
 
 ### 2027-01-01 (Fri, 8:20pm ET) — Antigravity · New `/nba/20-point-scorers/` Daily Hub + AI Direct Answer & FAQPage JSON-LD on `/nba/tools/player-props/`
 - **Moves:** Free readers & AI/search acquisition (Phase 1: replace NFL Anytime TDs as the high-intent NBA prop sign-up magnet ahead of NFL season end; ChatGPT drove 55 visits and 3 of 4 recent sign-up actions).
