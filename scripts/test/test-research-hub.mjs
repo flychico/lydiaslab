@@ -99,6 +99,7 @@ test('5. Themes live data & theme-first SPA framing (ideas, growth, drivers, cau
   assert.ok(hubJs.includes('Companies &amp; ETFs in this theme'), 'themeCardHTML must highlight companies in the theme');
   assert.ok(!hubJs.includes('Paper Expectancy'), 'hub must not feature Paper Expectancy KPI');
   assert.ok(!hubJs.includes('Only Positive Setup'), 'themes page must not feature personal setup P&L KPI');
+  assert.ok(!hubJs.includes('Scorecard Plays'), 'ticker pages must not render personal Scorecard Plays');
 });
 
 test('6. Strategy Playbook & Options Playbook completeness (zero TBD / Oct 2026 earnings)', () => {

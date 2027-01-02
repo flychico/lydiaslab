@@ -1526,43 +1526,6 @@
         levels += `<h3>${escH(hd.textContent)}</h3>${buf}`;
       }
     }
-    const playCards = [];
-    for (const [x, , d] of all.filter(([x]) => x.section === 'Scorecard')) {
-      const b = parse(d.html);
-      for (const tbl of b.querySelectorAll('table')) {
-        const headers = [...tbl.querySelectorAll('thead th')].map((th) => th.textContent.trim());
-        const rows = [...tbl.querySelectorAll('tbody tr')].filter((r) => re.test(r.textContent));
-        if (!rows.length) continue;
-        const secEl = tbl.closest('.tw')?.previousElementSibling;
-        const rawSec = secEl && /^H/.test(secEl.tagName) ? secEl.textContent.trim() : 'Scorecard';
-        const secTitle = rawSec.replace(/^\d+\.\s*/, '').replace(/\s*\([^)]*\)/g, '').trim() || 'Scorecard';
-        rows.forEach((r) => {
-          const cells = [...r.querySelectorAll('td')].map((td) => td.textContent.replace(/\s+/g, ' ').trim());
-          const shortKvs = [];
-          const longNotes = [];
-          headers.forEach((hd, idx) => {
-            const val = cells[idx] || '';
-            if (!val || val === '—' || val === '-') return;
-            if (val.length <= 42 && shortKvs.length < 4) shortKvs.push({ k: hd, v: val });
-            else longNotes.push({ k: hd, v: val });
-          });
-          const leadNote = longNotes[0] ? cleanSummary(longNotes[0].v, 130) : '';
-          const fullNote = longNotes.map((n) => `<strong>${escH(n.k)}:</strong> ${escH(n.v)}`).join(' · ');
-          playCards.push(`<article class="play-card">
-            <div class="play-card-hd">
-              <span class="kicker">${escH(secTitle)}</span>
-              <a style="font-size:.76rem;font-weight:700;white-space:nowrap;flex-shrink:0" href="#/doc/${x.id}">Full scorecard →</a>
-            </div>
-            ${shortKvs.length ? `<div class="play-card-kv">${shortKvs.map((kv) => `<div><div class="play-kv-lbl">${escH(kv.k)}</div><div class="play-kv-val">${escH(kv.v)}</div></div>`).join('')}</div>` : ''}
-            ${leadNote ? `<p class="play-card-note">${escH(leadNote)}</p>` : ''}
-            ${longNotes.length && fullNote.length > 150 ? `<details class="theme-hist"><summary>Full play notes ▾</summary><p style="margin-top:6px;line-height:1.5">${fullNote}</p></details>` : ''}
-          </article>`);
-        });
-      }
-    }
-    const balancedCount = playCards.length > 4 && playCards.length % 2 === 1 ? playCards.length - 1 : Math.min(playCards.length, 6);
-    plays = playCards.length ? `<div class="play-cards">${playCards.slice(0, balancedCount).join('')}</div>` : '';
-
     const earn = all.filter(([x]) => x.section === 'Earnings' && new RegExp('^' + sym + '\\b').test(x.title)).sort((a, b) => (b[0].date || '').localeCompare(a[0].date || ''));
     const earnHtml = earn.length ? `<h2 class="sec-h2" style="margin-top:34px">Earnings</h2><div class="list" style="margin-top:12px">${earn.map(([x]) => rowHTML(x, false)).join('')}</div>` : '';
     const dated = all.filter(([x]) => x.date).sort((a, b) => b[0].date.localeCompare(a[0].date));
@@ -1570,7 +1533,7 @@
       const m = d.html.match(new RegExp('<figure class="chart"><svg[^>]*data-ticker="' + sym + '"[\\s\\S]*?</svg></figure>'));
       if (m) { chart = `${m[0]}<p class="lead" style="font-size:.86rem">From <a href="#/doc/${x.id}">${escH(cleanTitle(x.title))}</a></p>`; break; }
     }
-    const hits = all.filter(([x, text]) => re.test(x.title) || re.test(text)).sort((a, b) => (b[0].date || '').localeCompare(a[0].date || ''));
+    const hits = all.filter(([x, text]) => x.section !== 'Scorecard' && (re.test(x.title) || re.test(text))).sort((a, b) => (b[0].date || '').localeCompare(a[0].date || ''));
     const cleanProseSnip = (x, d) => {
       if (x.summary && !/\$[\d.]+\s*close/i.test(x.summary)) return escH(cleanSummary(x.summary, 165));
       const b = parse(d.html);
@@ -1581,13 +1544,24 @@
     const thData = await loadThemes();
     const matchedThemes = (thData.themes || []).filter((th) => th.tickers.includes(sym));
     const latestDateStr = hits[0]?.[0]?.date ? fmt(hits[0][0].date) : '';
+    const themeContextHtml = matchedThemes.length ? `
+      <div class="sec-head" style="margin-top:34px;margin-bottom:14px">
+        <div>
+          <span class="kicker">Theme Context</span>
+          <h2 class="sec-h2">Where ${escH(sym)} Fits in Our Research</h2>
+        </div>
+        <a class="sec-link" href="#/themes">All Investment Themes →</a>
+      </div>
+      <div class="themes-grid themes-grid-detailed">
+        ${matchedThemes.map((th) => themeCardHTML(th, true, true)).join('')}
+      </div>` : '';
 
     $('#view').innerHTML = `
       <section class="dossier-band">
         <div class="md-container">
           <div class="dossier-grid">
             <div>
-              <span class="kicker kicker-light">Ticker Dossier · Market Desk</span>
+              <span class="kicker kicker-light">Company Research · Market Desk</span>
               <h1 class="hero-h1" style="margin:6px 0 6px">${escH(sym)}</h1>
               <div class="dossier-meta">
                 <span><strong>${hits.length}</strong> Research Notes</span>
@@ -1602,9 +1576,9 @@
       </section>
       <div class="sub-wrap" style="padding-top:24px">
         ${chart ? `${chart}` : ''}
+        ${themeContextHtml}
         ${earnHtml}
         ${levels ? `<h2 class="sec-h2" style="margin-top:34px">Key Levels</h2><article class="doc">${levels}</article>` : ''}
-        ${plays ? `<h2 class="sec-h2" style="margin-top:34px">Scorecard Plays</h2>${plays}` : ''}
         <h2 class="sec-h2" style="margin-top:34px">Recent Coverage</h2>
         ${hits.length ? `<div class="list" style="margin-top:12px">${hits.slice(0, 15).map(([x, , d]) => { const sn = cleanProseSnip(x, d); return `<a class="row" href="#/doc/${x.id}"><span class="d">${fmt(x.date)}</span><span class="tt"><span class="tag">${escH(x.section)}</span>${escH(cleanTitle(x.title))}</span>${sn ? `<span class="sm">${sn}</span>` : ''}</a>`; }).join('')}</div>` : '<p class="empty">No notes mention it yet.</p>'}
       </div>`;
